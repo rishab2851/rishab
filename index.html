@@ -513,16 +513,28 @@
                     <h3 class="text-lg font-semibold mb-3 text-white">Add Ledger Account</h3>
                     <form onsubmit="addAccount(event)" class="flex flex-col sm:flex-row gap-4 items-end" id="finance-form">
                         <div class="flex-1 w-full"><label class="block text-xs text-gray-400 mb-1">Account Name</label><input type="text" id="acc-name" required class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
-                        <div class="w-full sm:w-48"><label class="block text-xs text-gray-400 mb-1">Type</label><select id="acc-type" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"><optgroup label="Assets"><option value="bank">Bank account</option><option value="investment">Investment</option><option value="other_asset">Other asset</option></optgroup><optgroup label="Liabilities"><option value="credit_card">Credit card</option><option value="other_liability">Other liability</option></optgroup></select></div>
+                        <div class="w-full sm:w-48"><label class="block text-xs text-gray-400 mb-1">Type</label><select id="acc-type" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"><optgroup label="Assets"><option value="bank">Bank account</option><option value="investment">Investment</option><option value="other_asset">Other asset</option></optgroup><optgroup label="Liabilities"><option value="credit_card">Credit card</option><option value="other_liability">Other liability</option></optgroup><optgroup label="Reimbursements"><option value="reimbursement">Person (reimbursement)</option></optgroup></select></div>
                         <div class="w-full sm:w-48"><label class="block text-xs text-gray-400 mb-1">Balance (₹)</label><input type="number" id="acc-balance" required class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
                         <div class="w-full sm:w-44"><label class="block text-xs text-gray-400 mb-1">Group (optional)</label><input type="text" id="acc-group" placeholder="e.g. Mutual Funds" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
                         <button type="submit" class="w-full sm:w-auto bg-corp-600 hover:bg-corp-500 text-white px-6 py-2 rounded-lg text-sm font-medium transition h-[38px] shadow">Add</button>
                     </form>
+                    <p class="text-[11px] text-gray-500 mt-3">For a Person (reimbursement), enter a positive balance if the person owes you, and a negative balance if you owe the person. Leave the group blank.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg"><div class="bg-corp-900/50 p-4 border-b border-corp-700 font-bold text-green-400 tracking-wide text-sm uppercase">Assets & Bank Accounts</div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody id="asset-list" class="divide-y divide-corp-700"></tbody></table></div></div>
                     <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg"><div class="bg-corp-900/50 p-4 border-b border-corp-700 font-bold text-red-400 tracking-wide text-sm uppercase">Liabilities & Credit Cards</div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody id="liability-list" class="divide-y divide-corp-700"></tbody></table></div></div>
+                </div>
+
+                <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg mt-6">
+                    <div class="bg-corp-900/50 p-4 border-b border-corp-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-corp-400 tracking-wide text-sm uppercase">🤝 Reimbursements</div>
+                            <div id="reimb-summary" class="text-xs text-gray-400 mt-1"></div>
+                        </div>
+                        <button onclick="addPerson()" class="text-sm bg-corp-600 hover:bg-corp-500 text-white px-4 py-1.5 rounded-lg transition shadow whitespace-nowrap">+ Add person</button>
+                    </div>
+                    <div id="reimb-list" class="divide-y divide-corp-700"></div>
                 </div>
             </section>
 
@@ -538,6 +550,7 @@
                         <button type="button" id="btn-tx-inc" onclick="setTxType('income')" class="flex-1 bg-transparent text-gray-400 border border-transparent hover:text-gray-200 rounded-lg py-2 font-bold transition">📈 Income</button>
                         <button type="button" id="btn-tx-tra" onclick="setTxType('transfer')" class="flex-1 bg-transparent text-gray-400 border border-transparent hover:text-gray-200 rounded-lg py-2 font-bold transition">🔄 Transfer</button>
                     </div>
+                    <p id="tx-edit-note" class="hidden text-xs text-gray-400 bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 mb-6">🔒 You are editing an existing entry, so the Transfer tab is locked. To change this entry into a transfer, delete it and record it again as a transfer.</p>
                     <form id="tx-form" onsubmit="addTransaction(event)">
                         <div class="flex flex-col sm:flex-row gap-4 mb-6 items-end">
                             <div class="relative w-full sm:w-48 shrink-0"><label class="block text-xs text-gray-400 mb-1">Amount</label><span class="absolute left-3 bottom-3 text-gray-400 text-xl font-bold">₹</span><input type="number" id="tx-amount" required class="w-full bg-corp-900 border border-corp-700 rounded-xl pl-8 pr-3 py-3 text-2xl font-bold text-white outline-none focus:border-corp-500 focus:ring-1 focus:ring-corp-500 transition" placeholder="0" autocomplete="off"></div>
@@ -545,6 +558,18 @@
                             <div class="flex-1 w-full"><label class="block text-xs text-gray-400 mb-1" id="tx-desc-label">What was this for? (e.g. Swiggy)</label><input type="text" id="tx-desc" placeholder="..." class="w-full bg-corp-900 border border-corp-700 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-corp-500 transition" autocomplete="off"></div>
                         </div>
                         <div class="mb-6" id="tx-category-section"><label class="block text-xs text-gray-400 mb-2 uppercase tracking-wide font-semibold">Select Category</label><div id="tx-chips-container" class="flex flex-wrap gap-2"></div><input type="hidden" id="tx-category" value="Food"><input type="hidden" id="tx-emoji" value="🍔"><div id="custom-cat-wrapper" class="hidden mt-3 max-w-sm"><input type="text" id="custom-cat-input" placeholder="Enter custom category name..." class="w-full bg-corp-900 border border-corp-700 rounded-lg px-4 py-2 text-sm text-white outline-none focus:border-corp-500 transition" autocomplete="off"></div></div>
+                        <div class="mb-6 hidden" id="tx-split-section">
+                            <label class="inline-flex items-center gap-2 text-sm text-gray-200 cursor-pointer font-medium"><input type="checkbox" id="tx-split-on" onchange="onSplitToggle()" class="w-4 h-4 accent-corp-500 rounded"> ✂️ Split this bill</label>
+                            <div id="tx-split-body" class="hidden mt-3 bg-corp-900 border border-corp-700 rounded-xl p-4">
+                                <p class="text-[11px] text-gray-500 mb-3 leading-snug">The Amount above is the total bill, and Mode of Payment is whoever paid it, you or a person. Your share is logged as your expense. If you paid, each person's share is moved to their reimbursement ledger as money they owe you. If a person paid, only your share is recorded, as money you owe them.</p>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <label for="tx-split-method" class="text-xs text-gray-400">Split method</label>
+                                    <select id="tx-split-method" onchange="renderSplitRows()" class="bg-corp-800 border border-corp-700 rounded-lg px-3 py-1.5 text-sm text-white outline-none focus:border-corp-500 transition cursor-pointer"><option value="equal">Equally</option><option value="exact">Exact amounts</option><option value="shares">By shares</option></select>
+                                </div>
+                                <div id="tx-split-rows" class="space-y-2"></div>
+                                <p id="tx-split-summary" class="text-xs mt-3 text-gray-400"></p>
+                            </div>
+                        </div>
                         <div class="mb-6 hidden" id="tx-transfer-section"><label class="block text-xs text-gray-400 mb-2 uppercase tracking-wide font-semibold">Move Money Between Accounts</label><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label class="block text-xs text-gray-400 mb-1">From</label><select id="tx-from" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white outline-none focus:border-corp-500 transition"></select></div><div><label class="block text-xs text-gray-400 mb-1">To</label><select id="tx-to" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white outline-none focus:border-corp-500 transition"></select></div></div><p class="text-[11px] text-gray-500 mt-2">A transfer moves money between your own accounts. It is never counted as income or expense. Sending to a credit card settles that outstanding.</p></div>
                         <div class="flex flex-col sm:flex-row items-end gap-4 border-t border-corp-700 pt-6"><div class="w-full sm:w-1/3" id="tx-mode-wrap"><label class="block text-xs text-gray-400 mb-1" id="tx-mode-label">Mode of Payment</label><select id="tx-mode" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></select></div><div class="flex-1 w-full"><label class="block text-xs text-gray-400 mb-1">Pivot Tags (Optional, comma split)</label><input type="text" id="tx-tags" placeholder="e.g. GIES-Closure, Audit" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition" autocomplete="off"></div><button type="submit" id="btn-tx-submit" class="w-full sm:w-auto bg-red-600 hover:bg-red-500 text-white px-10 py-2 rounded-lg font-medium transition shadow h-[38px]">Log Expense</button></div>
                     </form>
@@ -942,7 +967,15 @@
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
                         <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">🔄</span><h3 class="font-bold text-white">Recurring tracker</h3></div>
-                        <p class="text-sm text-gray-400 leading-relaxed">Anything that repeats sits here, rent, subscriptions, a monthly SIP, or a credit card bill. Tick an item as paid and it posts to your ledger and creates next month's copy on its own. For an Investments type you pick which holding it feeds through Invest into, so your investment grows as your bank falls.</p>
+                        <p class="text-sm text-gray-400 leading-relaxed">Anything that repeats sits here, rent, subscriptions, a monthly SIP, or a credit card bill. Tick an item as paid and it posts to your ledger and creates next month's copy on its own. For an Investments type you pick which holding it feeds through Invest into, so your investment grows as your bank falls. A bill due on the 29th, 30th or 31st stays at month end, falling on the last day of shorter months.</p>
+                        <div class="mt-3 bg-corp-900 border border-yellow-600/50 rounded-lg p-2.5 text-xs text-gray-300"><span class="font-bold text-yellow-400">Important, credit card bills.</span> Name the recurring bill exactly as the credit card account is named in the Financial Dashboard, with the same spelling, capitals and spaces. Only then will marking it paid reduce both your bank balance and the card outstanding. If the names differ, only the bank balance falls.</div>
+                    </div>
+
+                    <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
+                        <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">🤝</span><h3 class="font-bold text-white">Reimbursements and split bills</h3></div>
+                        <p class="text-sm text-gray-400 leading-relaxed">Each friend gets one ledger under Reimbursements on the Financial Dashboard. A green balance means the person owes you, a red balance means you owe the person. When a friend pays for you, record the expense with that friend as the Mode of Payment. When you pay on a friend's behalf, record a Transfer from your account to the friend. When money is settled, record a Transfer in the direction the money moved. Transfers never count as income or expense.</p>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">For a shared bill, tick Split this bill on an expense. Enter the total, choose who paid, tick who shared it, and split equally, by exact amounts or by shares. Only your share counts as your expense and in your budget. To correct a split, delete it and record it again. Deleting any part removes the whole split and reverses every balance it changed.</p>
+                        <div class="mt-3 bg-corp-900 border border-corp-700 rounded-lg p-2.5 text-xs text-gray-400">Example. You pay ₹3,000 for dinner from HDFC, split equally with Bhavesh and Rahul. Your expense is ₹1,000, and each of them owes you ₹1,000.</div>
                     </div>
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
@@ -1115,7 +1148,7 @@
                         <button type="button" data-fmt="json" onclick="exSetFormat('json')" class="ex-fmt text-left bg-corp-900 border border-corp-600 rounded-lg p-2.5 transition"><span class="block text-sm font-semibold text-gray-100">JSON</span><span class="block text-[11px] text-gray-400 leading-snug">Full detail, for backup or tools</span></button>
                     </div>
                     <label class="flex items-start gap-2 mt-3 text-sm text-gray-200 cursor-pointer"><input type="checkbox" id="ex-balances" checked onchange="exRefresh()" class="mt-1"> <span>Add opening and closing balance for each selected account</span></label>
-                    <p class="text-[11px] text-gray-500 mt-1 ml-6">Balances follow the account view: they are worked back from today's balance using day to day entries. Paid recurring bills and manual balance edits are not rolled back, so treat these as indicative.</p>
+                    <p class="text-[11px] text-gray-500 mt-1 ml-6">Balances follow the account view: they are worked back from today's balance using day to day entries and paid recurring bills. Manual balance edits are not rolled back, so treat these as indicative.</p>
                 </div>
             </div>
 
@@ -1374,7 +1407,21 @@
         // ==========================================
         // COMMON ENGINE CORE & SIDEBAR LOGIC
         // ==========================================
-        const TODAY = new Date();
+        // TODAY is read fresh from the clock every time it is used, so an app left open overnight never shows a stale date.
+        Object.defineProperty(window, 'TODAY', { get: function () { return new Date(); }, configurable: true });
+        // Formats a date as YYYY-MM-DD from local calendar fields, never through UTC.
+        function localYMD(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+        // Next monthly due date that keeps the intended due day. A day beyond the month's length uses that month's last day,
+        // so the 31st gives 28 or 29 February, 31 March, 30 April, and so on, without drifting.
+        function nextMonthlyDate(dateStr, anchorDay) {
+            const p = String(dateStr).slice(0, 10).split('-').map(Number);
+            let y = p[0], m = p[1];
+            const anchor = Number(anchorDay) || p[2];
+            m += 1; if (m > 12) { m = 1; y += 1; }
+            const last = new Date(y, m, 0).getDate();
+            return y + '-' + String(m).padStart(2, '0') + '-' + String(Math.min(anchor, last)).padStart(2, '0');
+        }
+        function dayOfDate(dateStr) { return Number(String(dateStr || '').slice(8, 10)) || 0; }
         // Returns an ISO style string for TODAY using local calendar fields, so the date stays correct in IST even after midnight.
         function todayISO() {
             const d = TODAY;
@@ -1523,7 +1570,7 @@
         // ==========================================
         let accounts = [];
 
-        function addAccount(e) { e.preventDefault(); const grp = (document.getElementById('acc-group').value || '').trim(); const st = document.getElementById('acc-type').value; accounts.push({ id: 'acc_' + Date.now(), name: document.getElementById('acc-name').value, subtype: st, type: parentOf(st), balance: Number(document.getElementById('acc-balance').value), group: grp }); document.getElementById('finance-form').reset(); renderAccounts(); populateModeDropdown(); scheduleSave(); }
+        function addAccount(e) { e.preventDefault(); const grp = (document.getElementById('acc-group').value || '').trim(); const st = document.getElementById('acc-type').value; accounts.push({ id: 'acc_' + Date.now(), name: document.getElementById('acc-name').value, subtype: st, type: parentOf(st), balance: Number(document.getElementById('acc-balance').value), group: st === 'reimbursement' ? '' : grp }); document.getElementById('finance-form').reset(); renderAccounts(); populateModeDropdown(); scheduleSave(); }
         function updateAccount(id, field, value) { const acc = accounts.find(a => a.id === id); if(acc) acc[field] = field === 'balance' ? Number(value) : value; renderAccounts(); renderRecTable(); renderCashflowAnalytics(); renderHomeWidgets(); }
         function delAccount(id) {
             const idx = accounts.findIndex(a => a.id === id); if (idx === -1) return;
@@ -1544,8 +1591,11 @@
         // ----- Account subcategories -----
         const SUBTYPE_ORDER_ASSET = ['bank', 'investment', 'other_asset'];
         const SUBTYPE_ORDER_LIAB = ['credit_card', 'other_liability'];
-        const SUBTYPE_LABEL = { bank: 'Bank Accounts', investment: 'Investments', other_asset: 'Other Assets', credit_card: 'Credit Cards', other_liability: 'Other Liabilities' };
-        const SUBTYPE_SINGULAR = { bank: 'Bank account', investment: 'Investment', other_asset: 'Other asset', credit_card: 'Credit card', other_liability: 'Other liability' };
+        const SUBTYPE_LABEL = { bank: 'Bank Accounts', investment: 'Investments', other_asset: 'Other Assets', credit_card: 'Credit Cards', other_liability: 'Other Liabilities', reimbursement: 'Reimbursements' };
+        const SUBTYPE_SINGULAR = { bank: 'Bank account', investment: 'Investment', other_asset: 'Other asset', credit_card: 'Credit card', other_liability: 'Other liability', reimbursement: 'Person (reimbursement)' };
+        // A person's reimbursement ledger is one signed balance. Positive means the person owes you, negative means you owe the person.
+        // It is held as an asset type account so the existing expense, income and transfer rules move it correctly.
+        function isPersonAcc(a) { return !!a && a.subtype === 'reimbursement'; }
         function parentOf(st) { return SUBTYPE_ORDER_LIAB.includes(st) ? 'liability' : 'asset'; }
         // Bring older accounts up to the new model, and keep type in step with subtype.
         function migrateAccounts() {
@@ -1593,9 +1643,10 @@
         function renderAccounts() {
             migrateAccounts();
             let ast = 0, liab = 0; const alist = document.getElementById('asset-list'); const llist = document.getElementById('liability-list'); alist.innerHTML = ''; llist.innerHTML = '';
-            accounts.forEach(a => { if (a.type === 'asset') ast += a.balance; else liab += a.balance; });
+            accounts.forEach(a => { if (isPersonAcc(a)) { if (a.balance >= 0) ast += a.balance; else liab += -a.balance; } else if (a.type === 'asset') ast += a.balance; else liab += a.balance; });
             renderSubtypeSections(alist, SUBTYPE_ORDER_ASSET);
             renderSubtypeSections(llist, SUBTYPE_ORDER_LIAB);
+            renderReimbursements();
             if (!alist.children.length) alist.innerHTML = `<tr><td class="p-4 text-sm text-gray-500 italic">No assets yet. Add a bank account or an investment using the form above.</td></tr>`;
             if (!llist.children.length) llist.innerHTML = `<tr><td class="p-4 text-sm text-gray-500 italic">No liabilities yet. Add a credit card or a loan above to track it here.</td></tr>`;
             document.getElementById('calc-assets').innerText = `₹ ${formatMoney(ast)}`; document.getElementById('calc-liabilities').innerText = `₹ ${formatMoney(liab)}`; document.getElementById('calc-networth').innerText = `₹ ${formatMoney(ast - liab)}`;
@@ -1606,7 +1657,7 @@
         function processTransaction(item, isReversal) {
             const acc = accounts.find(a => a.id === item.modeId); if(!acc) { showToast('Payment mode missing in the ledger.', 'warning'); return false; }
             let amt = Number(item.amount); if(isReversal) amt = -amt;
-            if(!isReversal && acc.type === 'asset' && acc.balance < amt) { showToast(`Insufficient funds in ${acc.name}. Requires ₹${formatMoney(amt)}, available ₹${formatMoney(acc.balance)}.`, 'warning'); return false; }
+            if(!isReversal && acc.type === 'asset' && !isPersonAcc(acc) && acc.balance < amt) { showToast(`Insufficient funds in ${acc.name}. Requires ₹${formatMoney(amt)}, available ₹${formatMoney(acc.balance)}.`, 'warning'); return false; }
             
             if(acc.type === 'asset') acc.balance -= amt; else acc.balance += amt; 
             if(item.type === 'Investments') { let dest = item.destId ? accounts.find(a => a.id === item.destId) : accounts.find(a => a.name.toLowerCase().includes('mutual')); if(dest) dest.balance += amt; } else if (item.type === 'Credit card') { let cc = accounts.find(a => a.name === item.name); if(cc) cc.balance -= amt; }
@@ -1704,16 +1755,18 @@
 
         function accountKebab(ev, id) {
             const acc = accounts.find(a => a.id === id); if (!acc) return;
+            const person = isPersonAcc(acc);
             openKebab(ev, [
                 { label: 'Rename', icon: '✏️', onClick: () => showPrompt('Rename this account', { title: 'Rename account', value: acc.name, confirmLabel: 'Save', onSubmit: v => { if (v) { updateAccount(id, 'name', v); scheduleSave(); } } }) },
-                { label: 'Edit balance', icon: '₹', onClick: () => showPrompt('Update the balance', { title: 'Edit balance', value: String(acc.balance), confirmLabel: 'Save', onSubmit: v => { if (v !== '') { updateAccount(id, 'balance', v); scheduleSave(); } } }) },
-                { label: 'Set group', icon: '🗂️', onClick: () => showPrompt('Group label, for example Mutual Funds or Shares. Leave blank for none.', { title: 'Account group', value: acc.group || '', placeholder: 'Group label', confirmLabel: 'Save', onSubmit: v => { acc.group = (v || '').trim(); renderAccounts(); scheduleSave(); } }) },
+                { label: 'Edit balance', icon: '₹', onClick: () => showPrompt(person ? 'Update the balance. Positive if the person owes you, negative if you owe the person.' : 'Update the balance', { title: 'Edit balance', value: String(acc.balance), confirmLabel: 'Save', onSubmit: v => { if (v !== '') { updateAccount(id, 'balance', v); scheduleSave(); } } }) },
+                ...(person ? [] : [{ label: 'Set group', icon: '🗂️', onClick: () => showPrompt('Group label, for example Mutual Funds or Shares. Leave blank for none.', { title: 'Account group', value: acc.group || '', placeholder: 'Group label', confirmLabel: 'Save', onSubmit: v => { acc.group = (v || '').trim(); renderAccounts(); scheduleSave(); } }) }]),
                 { label: 'Move to category', icon: '🔀', onClick: () => showChoice('Move account', `Move "${acc.name}" to`, [
                     { label: 'Bank account', onClick: () => moveAccount(id, 'bank') },
                     { label: 'Investment', onClick: () => moveAccount(id, 'investment') },
                     { label: 'Other asset', onClick: () => moveAccount(id, 'other_asset') },
                     { label: 'Credit card', onClick: () => moveAccount(id, 'credit_card') },
-                    { label: 'Other liability', onClick: () => moveAccount(id, 'other_liability') }
+                    { label: 'Other liability', onClick: () => moveAccount(id, 'other_liability') },
+                    { label: 'Person (reimbursement)', onClick: () => { acc.group = ''; moveAccount(id, 'reimbursement'); } }
                 ]) },
                 { label: 'View transactions', icon: '📄', onClick: () => openAccountTransactions(id) },
                 { divider: true },
@@ -1804,30 +1857,48 @@
         function openAccountTransactions(id) { const acc = accounts.find(a => a.id === id); if (!acc) return; acctTxId = id; acctTxMonth = todayISO().slice(0, 7); document.getElementById('acct-tx-panel').classList.remove('hidden'); renderAccountTx(); }
         function closeAccountTx() { acctTxId = null; const p = document.getElementById('acct-tx-panel'); if (p) p.classList.add('hidden'); }
         function setAcctTxMonth(v) { acctTxMonth = v; renderAccountTx(); }
+        // Full history of one account: day to day entries where it was used, plus paid recurring items that moved it.
+        // Each line carries its effect on this account and the running balance after it, worked back from today's balance.
+        function accountHistory(acc) {
+            const items = [];
+            transactionsDB.forEach(t => {
+                if (t.modeId === acc.id || (t.type === 'transfer' && t.toId === acc.id)) items.push({ kind: 'tx', t, date: String(t.date || ''), sortId: Number(t.id) || 0, e: effectOnAccount(t, acc) });
+            });
+            recDB.forEach(r => {
+                if (!r.done || !r.date) return;
+                const linked = recLinkedAccount(r);
+                if (r.modeId !== acc.id && !(linked && linked.id === acc.id)) return;
+                items.push({ kind: 'rec', t: r, date: String(r.date), sortId: Number(r.id) || 0, e: recEffectOnAccount(r, acc) });
+            });
+            items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.sortId - b.sortId));
+            const totalEffect = items.reduce((s, x) => s + x.e, 0);
+            let running = acc.balance - totalEffect;
+            items.forEach(x => { running += x.e; x.run = running; });
+            return items;
+        }
         function renderAccountTx() {
             if (!acctTxId) return;
             const acc = accounts.find(a => a.id === acctTxId); if (!acc) { closeAccountTx(); return; }
-            const allTxs = transactionsDB.filter(t => t.modeId === acctTxId || (t.type === 'transfer' && t.toId === acctTxId));
             // Running balance is computed across all time so each line shows the true balance after it.
-            const asc = allTxs.slice().sort((a, b) => new Date(a.date) - new Date(b.date) || a.id - b.id);
-            const totalEffect = asc.reduce((s, t) => s + effectOnAccount(t, acc), 0);
-            let running = acc.balance - totalEffect;
-            const withRun = asc.map(t => { running += effectOnAccount(t, acc); return { t, run: running }; });
+            const withRun = accountHistory(acc);
             // Month dropdown: All months plus every month with activity, and always the current month.
             const cur = todayISO().slice(0, 7);
-            const monthSet = new Set(allTxs.map(t => String(t.date).slice(0, 7)).filter(Boolean));
+            const monthSet = new Set(withRun.map(x => x.date.slice(0, 7)).filter(Boolean));
             monthSet.add(cur);
             const months = [...monthSet].sort().reverse();
             if (acctTxMonth !== 'all' && !months.includes(acctTxMonth)) acctTxMonth = cur;
             const monthSel = document.getElementById('acct-tx-month');
             if (monthSel) { monthSel.innerHTML = '<option value="all">All months</option>' + months.map(m => `<option value="${m}">${monthLabelFromStr(m)}</option>`).join(''); monthSel.value = acctTxMonth; }
             // Apply the month filter for display and for the In and Out totals.
-            let shown = (acctTxMonth === 'all') ? withRun : withRun.filter(x => String(x.t.date).startsWith(acctTxMonth));
+            let shown = (acctTxMonth === 'all') ? withRun : withRun.filter(x => x.date.startsWith(acctTxMonth));
             shown = shown.slice().reverse();
             let totalIn = 0, totalOut = 0;
-            shown.forEach(({ t }) => { const e = effectOnAccount(t, acc); if (e >= 0) totalIn += e; else totalOut += (-e); });
+            shown.forEach(({ e }) => { if (e >= 0) totalIn += e; else totalOut += (-e); });
             document.getElementById('acct-tx-title').textContent = acc.name;
-            document.getElementById('acct-tx-sub').textContent = `Current balance ₹ ${formatMoney(acc.balance)}`;
+            const b = Number(acc.balance) || 0;
+            document.getElementById('acct-tx-sub').textContent = isPersonAcc(acc)
+                ? (b > 0 ? `Owes you ₹ ${formatMoney(b)}` : (b < 0 ? `You owe ₹ ${formatMoney(-b)}` : 'Settled, nothing outstanding'))
+                : `Current balance ₹ ${formatMoney(acc.balance)}`;
             document.getElementById('acct-tx-in').textContent = `₹ ${formatMoney(totalIn)}`;
             document.getElementById('acct-tx-out').textContent = `₹ ${formatMoney(totalOut)}`;
             const list = document.getElementById('acct-tx-list'); list.innerHTML = '';
@@ -1835,43 +1906,47 @@
                 const msg = (acctTxMonth === 'all') ? 'No transactions recorded against this account yet.' : `No transactions for this account in ${monthLabelFromStr(acctTxMonth)}.`;
                 list.innerHTML = `<div class="text-center text-sm text-gray-500 italic py-10">${msg}</div>`; return;
             }
-            shown.forEach(({ t, run }) => {
-                const e = effectOnAccount(t, acc); const pos = e >= 0;
+            shown.forEach(({ kind, t, e, run }) => {
+                const pos = e >= 0;
                 let label, sub;
-                if (t.type === 'transfer') {
+                if (kind === 'rec') {
+                    label = `🔄 ${esc(t.name)}`;
+                    sub = `${t.date} · ${esc(t.type)} · Recurring, managed in the Recurring tracker`;
+                } else if (t.type === 'transfer') {
                     const other = accounts.find(a => a.id === (t.fromId === acctTxId ? t.toId : t.fromId));
                     label = `🔄 ${t.fromId === acctTxId ? 'To ' : 'From '}${other ? esc(other.name) : '?'}`;
-                    sub = `${t.date} · Transfer`;
+                    sub = `${t.date} · Transfer${t.desc ? ' · ' + esc(t.desc) : ''}`;
                 } else {
                     label = `${t.emoji || ''} ${esc(t.desc || t.category)}`;
                     sub = `${t.date}${t.category ? (' · ' + esc(t.category)) : ''}`;
                 }
+                if (kind === 'tx' && t.splitId) sub += ' · ✂️ Split';
+                const runText = isPersonAcc(acc) ? (run > 0 ? `owes you ₹${formatMoney(run)}` : (run < 0 ? `you owe ₹${formatMoney(-run)}` : 'settled')) : `bal ₹${formatMoney(run)}`;
                 const row = document.createElement('div');
                 row.className = 'flex items-center justify-between bg-corp-900 border border-corp-700 rounded-lg p-3';
-                row.innerHTML = `<div class="min-w-0"><div class="text-sm font-medium text-gray-200 truncate">${label}</div><div class="text-[11px] text-gray-500">${sub}</div></div><div class="text-right shrink-0 ml-2"><div class="${pos ? 'text-green-400' : 'text-red-400'} text-sm font-bold">${pos ? '+' : '-'} ₹${formatMoney(Math.abs(e))}</div><div class="text-[11px] text-gray-500">bal ₹${formatMoney(run)}</div></div>`;
+                row.innerHTML = `<div class="min-w-0"><div class="text-sm font-medium text-gray-200 truncate">${label}</div><div class="text-[11px] text-gray-500">${sub}</div></div><div class="text-right shrink-0 ml-2"><div class="${pos ? 'text-green-400' : 'text-red-400'} text-sm font-bold">${pos ? '+' : '-'} ₹${formatMoney(Math.abs(e))}</div><div class="text-[11px] text-gray-500">${runText}</div></div>`;
                 list.appendChild(row);
             });
         }
         function exportAccountTxCSV() {
             if (!acctTxId) return; const acc = accounts.find(a => a.id === acctTxId); if (!acc) return;
-            // Same selection as the on screen view: entries paid from this account plus transfers received into it.
-            const allTxs = transactionsDB.filter(t => t.modeId === acctTxId || (t.type === 'transfer' && t.toId === acctTxId));
-            const asc = allTxs.slice().sort((a, b) => new Date(a.date) - new Date(b.date) || a.id - b.id);
-            // Running balance across all time, exactly as the account view works it out.
-            const totalEffect = asc.reduce((s, t) => s + effectOnAccount(t, acc), 0);
-            let running = acc.balance - totalEffect;
-            let withRun = asc.map(t => { running += effectOnAccount(t, acc); return { t, run: running }; });
-            if (acctTxMonth !== 'all') withRun = withRun.filter(x => String(x.t.date).startsWith(acctTxMonth));
+            // Same selection as the on screen view, including paid recurring items, with the same running balance.
+            let withRun = accountHistory(acc);
+            if (acctTxMonth !== 'all') withRun = withRun.filter(x => x.date.startsWith(acctTxMonth));
             if (!withRun.length) { showToast('No transactions to export for this view.', 'info'); return; }
             const nameOf = id => { if (!id) return ''; const a = accounts.find(x => x.id === id); return a ? a.name : 'Unknown'; };
-            const rows = [['Date', 'Type', 'Category', 'Description', 'Amount (INR)', 'Direction', 'From account', 'To account', 'Balance after (INR)', 'Tags']];
-            withRun.forEach(({ t, run }) => {
-                const e = effectOnAccount(t, acc);
+            const rows = [['Date', 'Type', 'Category', 'Description', 'Amount (INR)', 'Direction', 'From account', 'To account', 'Balance after (INR)', 'Tags', 'Source']];
+            withRun.forEach(({ kind, t, e, run }) => {
+                if (kind === 'rec') {
+                    const linked = recLinkedAccount(t);
+                    rows.push([t.date, recNature(t).toLowerCase(), t.type || '', t.name || '', Number(t.amount) || 0, e >= 0 ? 'In' : 'Out', nameOf(t.modeId), linked ? linked.name : '', Math.round(run * 100) / 100, (t.tags || []).join(', '), 'Recurring']);
+                    return;
+                }
                 let from = '', to = '';
                 if (t.type === 'transfer') { from = nameOf(t.fromId); to = nameOf(t.toId); }
                 else if (t.type === 'income') to = acc.name;
                 else from = acc.name;
-                rows.push([t.date, t.type, t.type === 'transfer' ? 'Transfer' : (t.category || ''), t.desc || '', Number(t.amount) || 0, e >= 0 ? 'In' : 'Out', from, to, Math.round(run * 100) / 100, (t.tags || []).join(', ')]);
+                rows.push([t.date, t.type, t.type === 'transfer' ? 'Transfer' : (t.category || ''), t.desc || '', Number(t.amount) || 0, e >= 0 ? 'In' : 'Out', from, to, Math.round(run * 100) / 100, (t.tags || []).join(', '), 'Day to day']);
             });
             const suffix = acctTxMonth === 'all' ? 'all' : acctTxMonth;
             downloadCSV(`Transactions_${acc.name.replace(/[^a-z0-9]+/gi, '_')}_${suffix}.csv`, rows);
@@ -2041,6 +2116,8 @@
             document.getElementById('tx-tags').value = '';
             document.getElementById('custom-cat-input').value = '';
             document.getElementById('custom-cat-wrapper').classList.add('hidden');
+            setRecordEditLock(false);
+            resetSplit();
             renderRecordForm();
             setTxType(currTxType || 'expense');
             document.getElementById('record').classList.remove('hidden');
@@ -2052,7 +2129,11 @@
         function openRecordForEdit(id) {
             const tx = transactionsDB.find(t => t.id === id);
             if (!tx) return;
+            if (tx.type === 'transfer') { showToast('Transfers cannot be edited. Delete the transfer and record it again.', 'info'); return; }
+            if (tx.splitId) { showToast('This entry is part of a split bill. Delete the split and record it again to correct it.', 'info'); return; }
             editingTxId = id;
+            resetSplit();
+            setRecordEditLock(true);
             populateModeDropdown();
             setTxType(tx.type);
             document.getElementById('tx-amount').value = tx.amount;
@@ -2090,9 +2171,17 @@
                 if (ov) ov.classList.add('hidden');
             }
         }
-        function closeRecord() { editingTxId = null; document.getElementById('record').classList.add('hidden'); }
+        function closeRecord() { editingTxId = null; setRecordEditLock(false); resetSplit(); document.getElementById('record').classList.add('hidden'); }
+
+        // While an existing entry is being edited, the Transfer tab is locked so an edit can never create a duplicate transfer.
+        function setRecordEditLock(on) {
+            const btn = document.getElementById('btn-tx-tra');
+            if (btn) { btn.disabled = !!on; btn.style.opacity = on ? '0.35' : ''; btn.style.cursor = on ? 'not-allowed' : ''; btn.title = on ? 'Locked while editing an entry' : ''; }
+            const note = document.getElementById('tx-edit-note'); if (note) note.classList.toggle('hidden', !on);
+        }
 
         function setTxType(type) {
+            if (type === 'transfer' && editingTxId != null) { showToast('The Transfer tab is locked while editing. Delete this entry and record it again as a transfer.', 'info'); return; }
             currTxType = type;
             const btnExp = document.getElementById('btn-tx-exp'); const btnInc = document.getElementById('btn-tx-inc'); const btnTra = document.getElementById('btn-tx-tra'); const submitBtn = document.getElementById('btn-tx-submit'); const descLabel = document.getElementById('tx-desc-label');
             const catSec = document.getElementById('tx-category-section'); const modeWrap = document.getElementById('tx-mode-wrap'); const transSec = document.getElementById('tx-transfer-section'); const modeLabel = document.getElementById('tx-mode-label');
@@ -2118,6 +2207,7 @@
                 populateTransferDropdowns();
             }
             document.getElementById('custom-cat-wrapper').classList.add('hidden');
+            updateSplitVisibility();
         }
         function populateTransferDropdowns() {
             const opts = accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
@@ -2143,12 +2233,13 @@
         // A transfer moves money between your own accounts. Net worth does not change and it is
         // never counted as income or expense. Sending to a credit card settles that outstanding.
         function handleTransfer(amt) {
+            if (editingTxId != null) { showToast('The Transfer tab is locked while editing. Delete this entry and record it again as a transfer.', 'info'); return; }
             const fromId = document.getElementById('tx-from').value; const toId = document.getElementById('tx-to').value;
             const from = accounts.find(a => a.id === fromId); const to = accounts.find(a => a.id === toId);
             if (!from || !to) { showToast('Choose both a From and a To account.', 'warning'); return; }
             if (fromId === toId) { showToast('From and To must be different accounts.', 'warning'); return; }
             if (!(amt > 0)) { showToast('Enter an amount greater than zero.', 'warning'); return; }
-            if (from.type === 'asset' && from.balance < amt) { showToast(`Insufficient funds in ${from.name}. Requires ₹${formatMoney(amt)}, available ₹${formatMoney(from.balance)}.`, 'warning'); return; }
+            if (from.type === 'asset' && !isPersonAcc(from) && from.balance < amt) { showToast(`Insufficient funds in ${from.name}. Requires ₹${formatMoney(amt)}, available ₹${formatMoney(from.balance)}.`, 'warning'); return; }
             if (from.type === 'asset') from.balance -= amt; else from.balance += amt;
             if (to.type === 'asset') to.balance += amt; else to.balance -= amt;
             const item = { id: Date.now(), type: 'transfer', amount: amt, fromId: fromId, toId: toId, modeId: fromId, desc: document.getElementById('tx-desc').value, date: document.getElementById('tx-date').value, tags: parseTags(document.getElementById('tx-tags').value) };
@@ -2162,6 +2253,7 @@
         function addTransaction(e) {
             e.preventDefault(); const amt = Number(document.getElementById('tx-amount').value);
             if (currTxType === 'transfer') { handleTransfer(amt); return; }
+            if (currTxType === 'expense' && editingTxId == null && splitIsOn()) { handleSplit(amt); return; }
             const modeId = document.getElementById('tx-mode').value; const acc = accounts.find(a => a.id === modeId);
             if (!acc) { showToast('Add an account first, then you can record against it. Opening Finance now.', 'warning'); closeRecord(); switchTab('finance'); return; }
 
@@ -2176,7 +2268,7 @@
                 }
             }
 
-            if (currTxType === 'expense' && acc && acc.type === 'asset' && acc.balance < amt) {
+            if (currTxType === 'expense' && acc && acc.type === 'asset' && !isPersonAcc(acc) && acc.balance < amt) {
                 // Restore the old effect before bailing out, so nothing is left half changed.
                 if (editing && oldTx && oldAcc) { if (oldTx.type === 'income') { if (oldAcc.type === 'asset') oldAcc.balance += oldTx.amount; else oldAcc.balance -= oldTx.amount; } else { if (oldAcc.type === 'asset') oldAcc.balance -= oldTx.amount; else oldAcc.balance += oldTx.amount; } }
                 showToast(`Insufficient funds in ${acc.name}. Requires ₹${formatMoney(amt)}, available ₹${formatMoney(acc.balance)}.`, 'warning');
@@ -2231,6 +2323,7 @@
         function delTransaction(id) {
             const idx = transactionsDB.findIndex(e => e.id === id); if (idx === -1) return;
             const tx = transactionsDB[idx];
+            if (tx.splitId) { deleteSplit(tx.splitId); return; }
             if (tx.type === 'transfer') {
                 const from = accounts.find(a => a.id === tx.fromId); const to = accounts.find(a => a.id === tx.toId);
                 if (from) { if (from.type === 'asset') from.balance += tx.amount; else from.balance -= tx.amount; }
@@ -2439,7 +2532,7 @@
                 let dayHtml = `<div class="mb-4"><h3 class="text-gray-400 font-bold mb-3 border-b border-corp-700 pb-1 text-sm tracking-wide uppercase">📅 ${displayDate}</h3><div class="space-y-2">`;
                 dayData.items.forEach(item => {
                     const acc = accounts.find(a => a.id === item.modeId); const isInc = item.type === 'income'; const isTransfer = item.type === 'transfer'; const isInv = item.isRec && (item.type === 'Investments' || (item.tags && item.tags.includes('Investments'))); const isCard = item.isRec && item.type === 'Credit card'; const neutral = isTransfer || isInv || isCard; const amountStr = isTransfer ? `⇄ ₹${formatMoney(item.amount)}` : `${isInc ? '+' : '-'} ₹${formatMoney(item.amount)}`; const colorClass = isInc ? 'text-green-400' : (neutral ? 'text-corp-300' : 'text-red-400'); let title; if (isTransfer) { const _f = accounts.find(a => a.id === item.fromId); const _t = accounts.find(a => a.id === item.toId); title = `Transfer: ${_f ? esc(_f.name) : '?'} → ${_t ? esc(_t.name) : '?'}`; } else { title = item.isRec ? `${item.name} (${item.type})` : (item.desc || item.category); }
-                    dayHtml += `<div class="flex flex-col sm:flex-row sm:items-center justify-between bg-corp-900/50 p-3 rounded-lg border border-corp-700/50 hover:bg-corp-800 transition group gap-2"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-corp-800 flex items-center justify-center text-lg border border-corp-700 shrink-0 shadow-sm">${isTransfer ? '🔄' : item.emoji}</div><div><div class="font-medium text-gray-200 text-sm">${title}</div><div class="text-xs text-gray-500 flex gap-2 mt-0.5"><span>💳 ${acc?acc.name:'Unknown'}</span> ${item.isRec ? '<span class="text-corp-400">🔄 Recurring</span>' : ''}</div>${(item.tags && item.tags.length > 0) ? `<div class="mt-1 flex flex-wrap gap-1">${renderTagBadges(item.tags)}</div>` : ''}</div></div><div class="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-1 w-full sm:w-auto"><span class="${colorClass} font-bold text-sm tracking-wide">${amountStr}</span>${!item.isRec ? `<div class="flex items-center gap-3 opacity-100 sm:opacity-0 group-hover:opacity-100 transition">${!isTransfer ? `<button onclick="openRecordForEdit(${item.id})" class="text-gray-500 hover:text-corp-300 text-xs font-medium">Edit</button>` : ''}<button onclick="delTransaction(${item.id})" class="text-gray-500 hover:text-red-400 text-xs font-medium">${isTransfer ? 'Delete' : 'Refund & Delete'}</button></div>` : ''}</div></div>`;
+                    dayHtml += `<div class="flex flex-col sm:flex-row sm:items-center justify-between bg-corp-900/50 p-3 rounded-lg border border-corp-700/50 hover:bg-corp-800 transition group gap-2"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-corp-800 flex items-center justify-center text-lg border border-corp-700 shrink-0 shadow-sm">${isTransfer ? '🔄' : item.emoji}</div><div><div class="font-medium text-gray-200 text-sm">${title}</div><div class="text-xs text-gray-500 flex gap-2 mt-0.5"><span>💳 ${acc?esc(acc.name):'Unknown'}</span> ${item.isRec ? '<span class="text-corp-400">🔄 Recurring</span>' : ''}${item.splitId ? `<span class="text-corp-400" title="${esc(item.splitLabel || '')}">✂️ Split</span>` : ''}</div>${(item.tags && item.tags.length > 0) ? `<div class="mt-1 flex flex-wrap gap-1">${renderTagBadges(item.tags)}</div>` : ''}</div></div><div class="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-1 w-full sm:w-auto"><span class="${colorClass} font-bold text-sm tracking-wide">${amountStr}</span>${!item.isRec ? `<div class="flex items-center gap-3 opacity-100 sm:opacity-0 group-hover:opacity-100 transition">${(!isTransfer && !item.splitId) ? `<button onclick="openRecordForEdit(${item.id})" class="text-gray-500 hover:text-corp-300 text-xs font-medium">Edit</button>` : ''}<button onclick="delTransaction(${item.id})" class="text-gray-500 hover:text-red-400 text-xs font-medium">${item.splitId ? 'Delete split' : (isTransfer ? 'Delete' : 'Refund & Delete')}</button></div>` : ''}</div></div>`;
                 });
                 const netColor = dayData.net >= 0 ? 'text-green-400' : 'text-red-400'; const netSign = dayData.net >= 0 ? '+' : '';
                 dayHtml += `</div><div class="text-right mt-2 mr-2"><span class="text-xs text-gray-500 font-semibold uppercase tracking-wider mr-2">Daily Net:</span><span class="${netColor} font-bold text-sm bg-corp-900 px-2 py-1 rounded border border-corp-700 shadow-inner">${netSign}₹${formatMoney(dayData.net)}</span></div></div>`;
@@ -2579,7 +2672,7 @@
             document.getElementById('ex-category').innerHTML = '<option value="">All categories</option>' + [...cats].sort((a, b) => a.localeCompare(b)).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
 
             // Accounts, grouped in the same order as the Finance page.
-            const order = SUBTYPE_ORDER_ASSET.concat(SUBTYPE_ORDER_LIAB);
+            const order = SUBTYPE_ORDER_ASSET.concat(SUBTYPE_ORDER_LIAB).concat(['reimbursement']);
             const sorted = accounts.slice().sort((a, b) => order.indexOf(a.subtype) - order.indexOf(b.subtype) || String(a.name).localeCompare(String(b.name)));
             document.getElementById('ex-accounts').innerHTML = sorted.length
                 ? sorted.map(a => `<label class="flex items-center gap-2 bg-corp-900 border border-corp-700 rounded-lg px-2.5 py-1.5 text-sm text-gray-200 cursor-pointer min-w-0"><input type="checkbox" class="ex-acc" value="${esc(a.id)}" ${(!opts.accountId || opts.accountId === a.id) ? 'checked' : ''} onchange="exRefresh()"><span class="truncate">${esc(a.name)}</span><span class="ml-auto text-[10px] text-gray-500 shrink-0">${esc(SUBTYPE_SINGULAR[a.subtype] || '')}</span></label>`).join('')
@@ -2694,7 +2787,7 @@
                     date: String(t.date).slice(0, 10), sortId: Number(t.id) || 0,
                     type: t.type === 'transfer' ? 'Transfer' : (t.type === 'income' ? 'Income' : 'Expense'),
                     kind: t.type, category: t.type === 'transfer' ? 'Transfer' : (t.category || 'Uncategorised'),
-                    desc: t.desc || '', amount: amt, from, to, tags: (t.tags || []).join(', ')
+                    desc: t.desc || '', amount: amt, from, to, tags: (t.tags || []).join(', '), source: 'Day to day'
                 });
                 rawTx.push(t);
                 if (t.type === 'income') totals.income += amt; else if (t.type === 'transfer') totals.transfer += amt; else totals.expense += amt;
@@ -2703,7 +2796,8 @@
             if (f.includeRec) {
                 recDB.forEach(r => {
                     if (!r.done || !inRange(r.date)) return;
-                    if (f.accSet && !f.accSet.has(r.modeId) && !(r.destId && f.accSet.has(r.destId))) return;
+                    const linkedAcc = recLinkedAccount(r);
+                    if (f.accSet && !f.accSet.has(r.modeId) && !(linkedAcc && f.accSet.has(linkedAcc.id))) return;
                     if (f.category && (r.type || '') !== f.category) return;
                     if (!exTagsMatch(r.tags, f.tags)) return;
                     const amt = Number(r.amount) || 0;
@@ -2713,8 +2807,8 @@
                     else if (r.type === 'Credit card') { const cc = accounts.find(a => a.name === r.name); if (cc) to = cc.name; }
                     rows.push({
                         date: String(r.date).slice(0, 10), sortId: Number(r.id) || 0,
-                        type: 'Recurring bill', kind: 'recurring', category: r.type || 'Other',
-                        desc: r.name || '', amount: amt, from: exAccName(r.modeId), to, tags: (r.tags || []).join(', ')
+                        type: recNature(r), kind: 'recurring', category: r.type || 'Other',
+                        desc: r.name || '', amount: amt, from: exAccName(r.modeId), to, tags: (r.tags || []).join(', '), source: 'Recurring'
                     });
                     rawRec.push(r);
                     totals.rec += amt;
@@ -2729,7 +2823,7 @@
         // Opening and closing balance per account, worked back from today's balance on the same basis as the account view.
         function exBalances(range, f) {
             const list = f.accSet ? accounts.filter(a => f.accSet.has(a.id)) : accounts.slice();
-            const order = SUBTYPE_ORDER_ASSET.concat(SUBTYPE_ORDER_LIAB);
+            const order = SUBTYPE_ORDER_ASSET.concat(SUBTYPE_ORDER_LIAB).concat(['reimbursement']);
             list.sort((a, b) => order.indexOf(a.subtype) - order.indexOf(b.subtype) || String(a.name).localeCompare(String(b.name)));
             return list.map(acc => {
                 let after = 0, increase = 0, decrease = 0;
@@ -2738,6 +2832,14 @@
                     if (!(t.modeId === acc.id || (t.type === 'transfer' && t.toId === acc.id))) return;
                     const d = String(t.date).slice(0, 10);
                     const e = effectOnAccount(t, acc);
+                    if (d > range.to) after += e;
+                    else if (d >= range.from) { if (e >= 0) increase += e; else decrease += -e; }
+                });
+                recDB.forEach(r => {
+                    if (!r.done || !r.date) return;
+                    const e = recEffectOnAccount(r, acc);
+                    if (!e) return;
+                    const d = String(r.date).slice(0, 10);
                     if (d > range.to) after += e;
                     else if (d >= range.from) { if (e >= 0) increase += e; else decrease += -e; }
                 });
@@ -2822,8 +2924,8 @@
             }
         }
 
-        const EX_HEAD = ['Date', 'Type', 'Category', 'Description', 'Amount (INR)', 'From account', 'To account', 'Tags'];
-        function exRowArray(r) { return [r.date, r.type, r.category, r.desc, exRound(r.amount), r.from, r.to, r.tags]; }
+        const EX_HEAD = ['Date', 'Type', 'Category', 'Description', 'Amount (INR)', 'From account', 'To account', 'Tags', 'Source'];
+        function exRowArray(r) { return [r.date, r.type, r.category, r.desc, exRound(r.amount), r.from, r.to, r.tags, r.source || '']; }
 
         function exBuildCSV(data) {
             const out = [EX_HEAD];
@@ -2843,7 +2945,7 @@
             exFilterSummary(data.f).forEach(p => out.push(['Filter', p]));
             if (data.f.balances) {
                 out.push([]);
-                out.push(['Account balances (worked back from current balance, day to day entries only)']);
+                out.push(['Account balances (worked back from current balance, day to day entries and paid recurring bills)']);
                 out.push(['Account', 'Account type', 'Opening balance (INR)', 'Increase in balance (INR)', 'Decrease in balance (INR)', 'Closing balance (INR)']);
                 exBalances(data.range, data.f).forEach(b => out.push([b.name, b.group, b.opening, b.increase, b.decrease, b.closing]));
             }
@@ -2881,7 +2983,7 @@
             const X = await exLoadXlsx();
             const wb = X.utils.book_new();
             const t = data.totals;
-            const txCols = [{ wch: 11 }, { wch: 14 }, { wch: 18 }, { wch: 32 }, { wch: 14 }, { wch: 20 }, { wch: 20 }, { wch: 22 }];
+            const txCols = [{ wch: 11 }, { wch: 14 }, { wch: 18 }, { wch: 32 }, { wch: 14 }, { wch: 20 }, { wch: 20 }, { wch: 22 }, { wch: 12 }];
 
             // Sheet 1: every entry.
             const ws1 = X.utils.aoa_to_sheet([EX_HEAD].concat(data.rows.map(exRowArray)));
@@ -2922,7 +3024,7 @@
                 const bAoa = [['Account', 'Account type', 'Opening balance (INR)', 'Increase in balance (INR)', 'Decrease in balance (INR)', 'Closing balance (INR)']];
                 exBalances(data.range, data.f).forEach(b => bAoa.push([b.name, b.group, b.opening, b.increase, b.decrease, b.closing]));
                 bAoa.push([]);
-                bAoa.push(['Balances are worked back from the current balance using day to day entries only. For credit cards and loans, an increase means more is owed. Paid recurring bills and manual balance edits are not rolled back.']);
+                bAoa.push(['Balances are worked back from the current balance using day to day entries and paid recurring bills. For credit cards and loans, an increase means more is owed. Manual balance edits are not rolled back.']);
                 const ws4 = X.utils.aoa_to_sheet(bAoa);
                 ws4['!cols'] = [{ wch: 24 }, { wch: 16 }, { wch: 20 }, { wch: 16 }, { wch: 16 }, { wch: 20 }];
                 exSheetMoney(X, ws4, 1);
@@ -2956,7 +3058,7 @@
             let owner = '';
             try { owner = typeof displayName === 'function' ? (displayName() || '') : ''; } catch (e) { owner = ''; }
             const balRows = data.f.balances ? exBalances(data.range, data.f) : [];
-            const txRows = data.rows.map(r => `<tr><td class="nw">${exFmtDate(r.date)}</td><td>${esc(r.desc || r.category)}${r.desc && r.category ? `<div class="sub">${esc(r.category)}</div>` : ''}</td><td>${esc(r.type)}</td><td>${esc(r.from)}</td><td>${esc(r.to)}</td><td class="num ${r.kind === 'income' ? 'pos' : (r.kind === 'transfer' ? '' : 'neg')}">${exInr(r.amount)}</td></tr>`).join('');
+            const txRows = data.rows.map(r => `<tr><td class="nw">${exFmtDate(r.date)}</td><td>${esc(r.desc || r.category)}${r.desc && r.category ? `<div class="sub">${esc(r.category)}</div>` : ''}</td><td>${esc(r.type)}${r.source === 'Recurring' ? '<div class="sub">Recurring</div>' : ''}</td><td>${esc(r.from)}</td><td>${esc(r.to)}</td><td class="num ${r.kind === 'income' ? 'pos' : (r.type === 'Transfer' ? '' : 'neg')}">${exInr(r.amount)}</td></tr>`).join('');
             const summary = [['Income', t.income, 'pos'], ['Expenses', t.expense, 'neg']];
             if (data.f.includeRec) summary.push(['Paid recurring bills', t.rec, 'neg']);
             summary.push(['Net cash flow', exNetCash(t), exNetCash(t) >= 0 ? 'pos' : 'neg']);
@@ -2996,7 +3098,7 @@
 ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><th>Type</th><th class="num">Opening (₹)</th><th class="num">Increase (₹)</th><th class="num">Decrease (₹)</th><th class="num">Closing (₹)</th></tr></thead><tbody>${balRows.map(b => `<tr><td>${esc(b.name)}</td><td>${esc(b.group)}</td><td class="num">${exInr(b.opening)}</td><td class="num pos">${exInr(b.increase)}</td><td class="num neg">${exInr(b.decrease)}</td><td class="num">${exInr(b.closing)}</td></tr>`).join('')}</tbody></table>` : ''}
 <h2>Entries</h2>
 <table><thead><tr><th>Date</th><th>Particulars</th><th>Type</th><th>From</th><th>To</th><th class="num">Amount (₹)</th></tr></thead><tbody>${txRows}</tbody></table>
-<p class="note">${balRows.length ? 'Account balances are worked back from the current balance using day to day entries only. Paid recurring bills and manual balance edits are not rolled back, so these balances are indicative. ' : ''}Transfers move money between your own accounts and are not counted as income or expense.</p>
+<p class="note">${balRows.length ? 'Account balances are worked back from the current balance using day to day entries and paid recurring bills. Manual balance edits are not rolled back, so these balances are indicative. ' : ''}Transfers move money between your own accounts and are not counted as income or expense.</p>
 </body></html>`;
 
             const w = window.open('', '_blank');
@@ -3030,7 +3132,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 filters: exFilterSummary(data.f),
                 summary: { entries: t.count, income: exRound(t.income), expenses: exRound(t.expense), paidRecurringBills: exRound(t.rec), transfers: exRound(t.transfer), netCashFlow: exNetCash(t) },
                 accountBalances: data.f.balances ? exBalances(data.range, data.f) : undefined,
-                entries: data.rows.map(r => ({ date: r.date, type: r.type, category: r.category, description: r.desc, amount: exRound(r.amount), fromAccount: r.from, toAccount: r.to, tags: r.tags })),
+                entries: data.rows.map(r => ({ date: r.date, type: r.type, category: r.category, description: r.desc, amount: exRound(r.amount), fromAccount: r.from, toAccount: r.to, tags: r.tags, source: r.source || '' })),
                 raw: { transactions: data.rawTx, recurringBills: data.rawRec }
             };
             const name = exFileName(data, 'json');
@@ -3044,7 +3146,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         function renderHomeWidgets() {
             const todayStr = todayISO().split('T')[0];
             const tomorrow = new Date(TODAY); tomorrow.setDate(tomorrow.getDate() + 1);
-            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            const tomorrowStr = localYMD(tomorrow);
             const currMonth = todayISO().slice(0,7);
 
             const folderSelect = document.getElementById('scratch-folder');
@@ -3291,7 +3393,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             }
             const success = processTransaction(item, !isChecked); if(!success) { renderRecTable(); return; }
             item.done = isChecked; item.status = isChecked ? 'Paid' : evalRecStatus(item.date);
-            if(isChecked && item.recurring) { const newId = Date.now() + Math.floor(Math.random()*100); let oldD = new Date(item.date); oldD.setMonth(oldD.getMonth() + 1); recDB.push({ ...item, id: newId, date: oldD.toISOString().split('T')[0], done: false, status: 'Upcoming', custom: {...item.custom}, spawnParent: item.id, spawnChild: undefined }); item.spawnChild = newId; } else if (!isChecked && item.spawnChild) { const ci = recDB.findIndex(r => r.id === item.spawnChild); if (ci !== -1 && !recDB[ci].done) recDB.splice(ci, 1); item.spawnChild = undefined; }
+            if(isChecked && item.recurring) { const newId = Date.now() + Math.floor(Math.random()*100); const anchor = item.anchorDay || dayOfDate(item.date); item.anchorDay = anchor; recDB.push({ ...item, id: newId, date: nextMonthlyDate(item.date, anchor), anchorDay: anchor, done: false, status: 'Upcoming', custom: {...item.custom}, spawnParent: item.id, spawnChild: undefined }); item.spawnChild = newId; } else if (!isChecked && item.spawnChild) { const ci = recDB.findIndex(r => r.id === item.spawnChild); if (ci !== -1 && !recDB[ci].done) recDB.splice(ci, 1); item.spawnChild = undefined; }
             renderAccounts(); renderRecTable(); renderCashflowAnalytics(); renderHomeWidgets();
             if (isChecked && isSpend) {
                 const month = String(item.date).slice(0, 7);
@@ -3299,7 +3401,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 if (lim > 0) { const info = budgetSpend(month); const spent = info.perCat[item.type] || 0; if (spent > lim) showBudgetCategoryWarning(item.type, lim, spent - lim, month); }
             }
         }
-        function updateRecField(id, field, val) { const item = recDB.find(r => r.id === id); if(!item) return; if(field === 'status') { if(val === 'Paid' && !item.done) { toggleRecPaid(id, true); return; } else if (val !== 'Paid' && item.done) { toggleRecPaid(id, false); item.status = val; renderRecTable(); renderCashflowAnalytics(); return; } item.status = val; } else { item[field] = val; if(field === 'date' && !item.done) item.status = evalRecStatus(val); } if(field === 'tags' || field === 'status' || field === 'date' || field === 'amount') { renderRecTable(); renderCashflowAnalytics(); renderHomeWidgets(); } }
+        function updateRecField(id, field, val) { const item = recDB.find(r => r.id === id); if(!item) return; if(field === 'status') { if(val === 'Paid' && !item.done) { toggleRecPaid(id, true); return; } else if (val !== 'Paid' && item.done) { toggleRecPaid(id, false); item.status = val; renderRecTable(); renderCashflowAnalytics(); return; } item.status = val; } else { item[field] = val; if(field === 'date') item.anchorDay = dayOfDate(val); if(field === 'date' && !item.done) item.status = evalRecStatus(val); } if(field === 'tags' || field === 'status' || field === 'date' || field === 'amount') { renderRecTable(); renderCashflowAnalytics(); renderHomeWidgets(); } }
         function delRec(id) {
             const idx = recDB.findIndex(r => r.id === id); if (idx === -1) return;
             const item = recDB[idx];
@@ -3397,8 +3499,8 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         let tDB = [];
 
         function addTask(e) { e.preventDefault(); const tagsIn = document.getElementById('task-tags-input').value; tDB.push({ id: Date.now(), name: document.getElementById('task-name').value, client_name: document.getElementById('task-client-name').value || "-", category: document.getElementById('task-category').value, tags: parseTags(tagsIn), date: document.getElementById('task-date').value, status: document.getElementById('task-status').value, recurring: document.getElementById('task-recurring').checked, done: (document.getElementById('task-status').value === "Done"), customData: {} }); document.getElementById('task-form').reset(); renderTaskTable(); renderHomeWidgets(); }
-        function toggleTaskDone(id) { const t = tDB.find(x => x.id === id); if(!t) return; t.done = !t.done; t.status = t.done ? "Done" : "Not started"; if(t.done && t.recurring) { const newId = Date.now() + Math.floor(Math.random()*100); let old = new Date(t.date); old.setMonth(old.getMonth()+1); tDB.push({...t, id:newId, date:old.toISOString().split('T')[0], done:false, status:"Not started", customData:{...t.customData}, spawnParent:t.id, spawnChild:undefined}); t.spawnChild = newId; } else if (!t.done && t.spawnChild) { const ci = tDB.findIndex(x => x.id === t.spawnChild); if (ci !== -1 && !tDB[ci].done) tDB.splice(ci, 1); t.spawnChild = undefined; } renderTaskTable(); renderHomeWidgets(); }
-        function updateTaskField(id, f, v) { const t = tDB.find(x => x.id === id); if(t) { t[f] = v; if(f === 'status') t.done = (v === 'Done'); if(f === 'status' || f === 'date' || f === 'tags') { renderTaskTable(); renderHomeWidgets(); } } }
+        function toggleTaskDone(id) { const t = tDB.find(x => x.id === id); if(!t) return; t.done = !t.done; t.status = t.done ? "Done" : "Not started"; if(t.done && t.recurring) { const newId = Date.now() + Math.floor(Math.random()*100); const anchor = t.anchorDay || dayOfDate(t.date); t.anchorDay = anchor; tDB.push({...t, id:newId, date:nextMonthlyDate(t.date, anchor), anchorDay:anchor, done:false, status:"Not started", customData:{...t.customData}, spawnParent:t.id, spawnChild:undefined}); t.spawnChild = newId; } else if (!t.done && t.spawnChild) { const ci = tDB.findIndex(x => x.id === t.spawnChild); if (ci !== -1 && !tDB[ci].done) tDB.splice(ci, 1); t.spawnChild = undefined; } renderTaskTable(); renderHomeWidgets(); }
+        function updateTaskField(id, f, v) { const t = tDB.find(x => x.id === id); if(t) { t[f] = v; if(f === 'date') t.anchorDay = dayOfDate(v); if(f === 'status') t.done = (v === 'Done'); if(f === 'status' || f === 'date' || f === 'tags') { renderTaskTable(); renderHomeWidgets(); } } }
         function delTask(id) {
             const idx = tDB.findIndex(x => x.id === id); if (idx === -1) return;
             const item = tDB[idx];
@@ -3757,11 +3859,251 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             migrateAccounts();
             const payAccs = accounts.filter(a => a.subtype === 'bank' || a.subtype === 'credit_card');
             const opts = payAccs.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
-            const tx = document.getElementById('tx-mode'); if (tx) tx.innerHTML = opts;
+            const persons = accounts.filter(isPersonAcc);
+            const personOpts = persons.length ? `<optgroup label="Reimbursements, person ledgers">${persons.map(a => `<option value="${a.id}">🤝 ${esc(a.name)}</option>`).join('')}</optgroup>` : '';
+            const tx = document.getElementById('tx-mode'); if (tx) tx.innerHTML = opts + personOpts;
             const rec = document.getElementById('rec-mode'); if (rec) rec.innerHTML = opts;
             const dest = document.getElementById('rec-dest'); if (dest) dest.innerHTML = '<option value="">Choose holding...</option>' + accounts.filter(a => a.subtype === 'investment').map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
             populateTransferDropdowns();
         }
+        // ==========================================================
+        // REIMBURSEMENTS: one signed ledger per person
+        // ==========================================================
+        function renderReimbursements() {
+            const list = document.getElementById('reimb-list'); if (!list) return;
+            const persons = accounts.filter(isPersonAcc).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+            let owedToYou = 0, youOwe = 0;
+            persons.forEach(p => { const b = Number(p.balance) || 0; if (b > 0) owedToYou += b; else youOwe += -b; });
+            const sum = document.getElementById('reimb-summary');
+            if (sum) sum.innerHTML = persons.length ? `Others owe you <span class="text-green-400 font-bold">₹ ${formatMoney(owedToYou)}</span> · You owe others <span class="text-red-400 font-bold">₹ ${formatMoney(youOwe)}</span>` : 'Track money friends paid for you, or you paid for them.';
+            if (!persons.length) { list.innerHTML = `<div class="p-4 text-sm text-gray-500 italic">No people yet. Add a person, then choose them as Mode of Payment when they pay for you, or transfer to them when you pay on their behalf.</div>`; return; }
+            list.innerHTML = '';
+            persons.forEach(p => {
+                const b = Number(p.balance) || 0;
+                const status = b > 0 ? `<span class="text-green-400">Owes you</span>` : (b < 0 ? `<span class="text-red-400">You owe</span>` : `<span class="text-gray-500">Settled</span>`);
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 px-4 py-3 cursor-pointer hover:bg-corp-700/40 transition';
+                row.onclick = () => openAccountTransactions(p.id);
+                row.innerHTML = `<div class="min-w-0 flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-corp-700 flex items-center justify-center text-sm font-bold text-white shrink-0">${esc((String(p.name).trim()[0] || '?').toUpperCase())}</span><div class="min-w-0"><div class="text-sm font-medium text-gray-200 truncate">${esc(p.name)}</div><div class="text-[11px]">${status}</div></div></div><div class="flex items-center gap-2 shrink-0"><span class="text-sm font-bold ${b > 0 ? 'text-green-400' : (b < 0 ? 'text-red-400' : 'text-gray-500')}">₹ ${formatMoney(Math.abs(b))}</span><button onclick="accountKebab(event,'${p.id}')" class="text-gray-500 hover:text-white transition leading-none px-1 text-lg" title="Options">⋮</button></div>`;
+                list.appendChild(row);
+            });
+        }
+        function addPerson() {
+            showPrompt('Name of the person, for example Bhavesh', { title: 'Add person', placeholder: 'Name', confirmLabel: 'Next', onSubmit: name => {
+                if (!name) return;
+                showPrompt('Opening balance in ₹. Positive if they owe you, negative if you owe them. Leave blank for zero.', { title: 'Opening balance', placeholder: '0', confirmLabel: 'Add', onSubmit: val => {
+                    accounts.push({ id: 'acc_' + Date.now(), name: name, subtype: 'reimbursement', type: 'asset', balance: Number(val) || 0, group: '' });
+                    renderAccounts(); populateModeDropdown(); renderCashflowAnalytics(); renderHomeWidgets(); scheduleSave();
+                    showToast(`${name} added to Reimbursements.`, 'success');
+                } });
+            } });
+        }
+
+        // Applies (sign 1) or reverses (sign -1) an entry's effect on balances, exactly as recording and deleting already do.
+        function applyTxEffect(tx, sign) {
+            const amt = (Number(tx.amount) || 0) * sign;
+            if (tx.type === 'transfer') {
+                const from = accounts.find(a => a.id === tx.fromId); const to = accounts.find(a => a.id === tx.toId);
+                if (from) { if (from.type === 'asset') from.balance -= amt; else from.balance += amt; }
+                if (to) { if (to.type === 'asset') to.balance += amt; else to.balance -= amt; }
+                return;
+            }
+            const acc = accounts.find(a => a.id === tx.modeId); if (!acc) return;
+            if (tx.type === 'income') { if (acc.type === 'asset') acc.balance += amt; else acc.balance -= amt; }
+            else { if (acc.type === 'asset') acc.balance -= amt; else acc.balance += amt; }
+        }
+
+        // ==========================================================
+        // SPLIT BILLS
+        // ==========================================================
+        function splitIsOn() { const c = document.getElementById('tx-split-on'); const sec = document.getElementById('tx-split-section'); return !!(c && c.checked && sec && !sec.classList.contains('hidden')); }
+        function updateSplitVisibility() {
+            const sec = document.getElementById('tx-split-section'); if (!sec) return;
+            const show = currTxType === 'expense' && editingTxId == null;
+            sec.classList.toggle('hidden', !show);
+        }
+        function resetSplit() {
+            const c = document.getElementById('tx-split-on'); if (c) c.checked = false;
+            const body = document.getElementById('tx-split-body'); if (body) body.classList.add('hidden');
+            const m = document.getElementById('tx-split-method'); if (m) m.value = 'equal';
+            const rows = document.getElementById('tx-split-rows'); if (rows) rows.innerHTML = '';
+        }
+        function onSplitToggle() {
+            const on = document.getElementById('tx-split-on').checked;
+            if (on && !accounts.some(isPersonAcc)) {
+                document.getElementById('tx-split-on').checked = false;
+                showToast('Add at least one person under Reimbursements on the Financial Dashboard, then you can split bills with them.', 'info');
+                return;
+            }
+            document.getElementById('tx-split-body').classList.toggle('hidden', !on);
+            if (on) renderSplitRows();
+        }
+        // Builds one row for you and one for each person, keeping earlier ticks and figures when the method changes.
+        function renderSplitRows() {
+            const box = document.getElementById('tx-split-rows'); if (!box) return;
+            const prev = {};
+            box.querySelectorAll('[data-split-id]').forEach(r => { prev[r.getAttribute('data-split-id')] = { on: r.querySelector('.sp-on').checked, val: r.querySelector('.sp-val') ? r.querySelector('.sp-val').value : '' }; });
+            const method = document.getElementById('tx-split-method').value;
+            const people = [{ id: 'me', name: 'Me' }].concat(accounts.filter(isPersonAcc).map(a => ({ id: a.id, name: a.name })));
+            box.innerHTML = people.map(p => {
+                const pv = prev[p.id];
+                const on = pv ? pv.on : (p.id === 'me');
+                const val = pv && pv.val !== undefined ? pv.val : (method === 'shares' ? '1' : '');
+                const input = method === 'equal' ? '' : `<input type="number" step="${method === 'shares' ? '1' : '0.01'}" min="0" value="${esc(val)}" oninput="updateSplitPreview()" placeholder="${method === 'shares' ? 'Shares' : '₹'}" class="sp-val w-24 bg-corp-800 border border-corp-600 rounded-lg px-2 py-1 text-sm text-white outline-none focus:border-corp-500 text-right">`;
+                return `<div data-split-id="${esc(p.id)}" class="flex items-center gap-3 bg-corp-800 border border-corp-700 rounded-lg px-3 py-2"><label class="flex items-center gap-2 flex-1 min-w-0 cursor-pointer"><input type="checkbox" class="sp-on w-4 h-4 accent-corp-500" ${on ? 'checked' : ''} onchange="updateSplitPreview()"><span class="text-sm text-gray-200 truncate">${p.id === 'me' ? '🙋 Me' : '🤝 ' + esc(p.name)}</span></label>${input}<span class="sp-share text-sm font-bold text-gray-300 w-24 text-right shrink-0"></span></div>`;
+            }).join('');
+            updateSplitPreview();
+        }
+        // Works out each share in paise so the shares always add up exactly to the bill.
+        function computeSplit() {
+            const total = Number(document.getElementById('tx-amount').value) || 0;
+            const payerId = document.getElementById('tx-mode').value;
+            const payer = accounts.find(a => a.id === payerId);
+            const method = document.getElementById('tx-split-method').value;
+            const rows = [];
+            document.querySelectorAll('#tx-split-rows [data-split-id]').forEach(r => {
+                if (!r.querySelector('.sp-on').checked) return;
+                const id = r.getAttribute('data-split-id');
+                const acc = id === 'me' ? null : accounts.find(a => a.id === id);
+                rows.push({ id, name: id === 'me' ? 'Me' : (acc ? acc.name : '?'), val: r.querySelector('.sp-val') ? Number(r.querySelector('.sp-val').value) || 0 : 0, share: 0 });
+            });
+            const res = { ok: false, msg: '', total, payer, rows, method };
+            if (!(total > 0)) { res.msg = 'Enter the total bill in Amount.'; return res; }
+            if (!payer) { res.msg = 'Choose who paid under Mode of Payment.'; return res; }
+            if (rows.length < 2 || !rows.some(r => r.id !== 'me')) { res.msg = 'Tick at least two participants, including at least one person.'; return res; }
+            const totalP = Math.round(total * 100);
+            let shareP;
+            if (method === 'exact') {
+                shareP = rows.map(r => Math.round(r.val * 100));
+                if (shareP.some(x => x < 0)) { res.msg = 'Amounts cannot be negative.'; return res; }
+                const sum = shareP.reduce((a, b) => a + b, 0);
+                if (sum !== totalP) { res.msg = `The amounts add up to ₹${formatMoney(sum / 100)}, but the bill is ₹${formatMoney(total)}. Difference ₹${formatMoney(Math.abs(totalP - sum) / 100)}.`; rows.forEach((r, i) => r.share = shareP[i] / 100); return res; }
+            } else {
+                const w = method === 'shares' ? rows.map(r => r.val) : rows.map(() => 1);
+                if (w.some(x => !(x > 0))) { res.msg = 'Every ticked participant needs a share greater than zero.'; return res; }
+                const W = w.reduce((a, b) => a + b, 0);
+                shareP = w.map(x => Math.floor(totalP * x / W));
+                const left = totalP - shareP.reduce((a, b) => a + b, 0);
+                // Leftover paise go to the payer's share: the payer if they take part, otherwise you, otherwise the first participant.
+                let k = rows.findIndex(r => r.id === payer.id);
+                if (k === -1) k = rows.findIndex(r => r.id === 'me');
+                if (k === -1) k = 0;
+                shareP[k] += left;
+            }
+            rows.forEach((r, i) => r.share = shareP[i] / 100);
+            res.ok = true;
+            return res;
+        }
+        function updateSplitPreview() {
+            if (!splitIsOn()) return;
+            const c = computeSplit();
+            document.querySelectorAll('#tx-split-rows [data-split-id]').forEach(r => {
+                const id = r.getAttribute('data-split-id'); const hit = c.rows.find(x => x.id === id);
+                r.querySelector('.sp-share').textContent = hit && hit.share ? `₹ ${formatMoney(hit.share)}` : '';
+            });
+            const out = document.getElementById('tx-split-summary'); if (!out) return;
+            if (!c.ok) { out.className = 'text-xs mt-3 text-yellow-400'; out.textContent = c.msg; return; }
+            const me = c.rows.find(r => r.id === 'me');
+            const others = c.rows.filter(r => r.id !== 'me');
+            out.className = 'text-xs mt-3 text-gray-300 leading-snug';
+            if (isPersonAcc(c.payer)) {
+                const extra = others.some(r => r.id !== c.payer.id) ? ' The shares of the others are between them and ' + c.payer.name + ', so they are not recorded here.' : '';
+                out.textContent = me && me.share > 0 ? `${c.payer.name} paid. Your share of ₹${formatMoney(me.share)} is logged as your expense, and you will owe ${c.payer.name} that amount.${extra}` : `${c.payer.name} paid and you are not part of this split, so nothing will be recorded for you.`;
+            } else {
+                const owe = others.map(r => `${r.name} owes you ₹${formatMoney(r.share)}`).join(', ');
+                out.textContent = `You paid ₹${formatMoney(c.total)} from ${c.payer.name}. ${me && me.share > 0 ? 'Your expense is ₹' + formatMoney(me.share) + '. ' : 'You have no share, so no expense is logged. '}${owe}.`;
+            }
+        }
+        function handleSplit(amt) {
+            const c = computeSplit();
+            if (!c.ok) { showToast(c.msg, 'warning'); return; }
+            const payer = c.payer; const payerIsPerson = isPersonAcc(payer);
+            let finalCat = document.getElementById('tx-category').value; if (finalCat === 'Other') { const custom = document.getElementById('custom-cat-input').value.trim(); finalCat = custom !== '' ? custom : 'Other'; }
+            const emoji = document.getElementById('tx-emoji').value;
+            const date = document.getElementById('tx-date').value || todayISO().split('T')[0];
+            const tags = parseTags(document.getElementById('tx-tags').value);
+            const label = (document.getElementById('tx-desc').value || '').trim() || finalCat;
+            const me = c.rows.find(r => r.id === 'me');
+            const myShare = me ? me.share : 0;
+            const n = c.rows.length;
+            const splitId = 'sp_' + Date.now();
+            const splitLabel = `${label}, ₹${Number(c.total).toLocaleString('en-IN')} split ${n} ways`;
+            const baseId = Date.now();
+            const entries = [];
+            if (myShare > 0) entries.push({ type: 'expense', amount: myShare, category: finalCat, emoji: emoji, desc: `${label} (your share, split ${n} ways)`, modeId: payer.id });
+            if (!payerIsPerson) {
+                c.rows.filter(r => r.id !== 'me' && r.share > 0).forEach(r => entries.push({ type: 'transfer', amount: r.share, fromId: payer.id, toId: r.id, modeId: payer.id, desc: `Share of ${label}` }));
+            }
+            if (!entries.length) { showToast('There is nothing to record for you in this split.', 'info'); return; }
+            const outflow = entries.reduce((s, e) => s + e.amount, 0);
+            if (!payerIsPerson && payer.type === 'asset' && payer.balance < outflow) { showToast(`Insufficient funds in ${payer.name}. Requires ₹${formatMoney(outflow)}, available ₹${formatMoney(payer.balance)}.`, 'warning'); return; }
+            // Budget checks apply to your share only.
+            let categoryWarn = null;
+            if (myShare > 0) {
+                if (!userBudget.categories[finalCat]) { userBudget.categories[finalCat] = 0; localStorage.setItem('rishab_budget', JSON.stringify(userBudget)); }
+                const month = String(date).slice(0, 7);
+                const info = budgetSpend(month);
+                const overall = Number(userBudget.global) || 0;
+                if (overall > 0 && (info.total + myShare) > overall) { showBudgetBlock(overall, info.total, myShare, monthLabelFromStr(month)); return; }
+                const catLimit = Number(userBudget.categories[finalCat]) || 0;
+                const catAfter = (info.perCat[finalCat] || 0) + myShare;
+                if (catLimit > 0 && catAfter > catLimit) categoryWarn = { cat: finalCat, limit: catLimit, over: catAfter - catLimit, month: month };
+            }
+            entries.forEach((e, i) => {
+                const item = Object.assign({ id: baseId + i, date: date, tags: tags.slice(), splitId: splitId, splitLabel: splitLabel }, e);
+                applyTxEffect(item, 1);
+                transactionsDB.push(item);
+            });
+            document.getElementById('tx-amount').value = ''; document.getElementById('tx-desc').value = ''; document.getElementById('tx-tags').value = ''; document.getElementById('custom-cat-input').value = '';
+            resetSplit();
+            renderAccounts(); renderCashflowAnalytics(); renderHomeWidgets(); if (typeof renderCashflowReport === "function") renderCashflowReport();
+            closeRecord();
+            const parts = payerIsPerson ? `You owe ${payer.name} ₹${formatMoney(myShare)}.` : c.rows.filter(r => r.id !== 'me').map(r => `${r.name} owes you ₹${formatMoney(r.share)}`).join(', ') + '.';
+            showToast(`Split recorded. ${myShare > 0 ? 'Your share ₹' + formatMoney(myShare) + '. ' : ''}${parts}`, 'success');
+            if (categoryWarn) showBudgetCategoryWarning(categoryWarn.cat, categoryWarn.limit, categoryWarn.over, categoryWarn.month);
+        }
+        // Deleting any entry of a split removes the whole split and reverses every balance it changed. Undo puts it all back.
+        function deleteSplit(splitId) {
+            const parts = transactionsDB.filter(t => t.splitId === splitId);
+            if (!parts.length) return;
+            const label = parts[0].splitLabel || 'this split';
+            showConfirm(`This entry is part of the split "${label}". Deleting it removes all ${parts.length} ${parts.length === 1 ? 'entry' : 'entries'} of the split together and reverses every account balance they changed, including the person ledgers.`, { title: 'Delete split bill', confirmLabel: 'Delete split', danger: true, onConfirm: () => {
+                const removed = [];
+                for (let i = transactionsDB.length - 1; i >= 0; i--) { if (transactionsDB[i].splitId === splitId) removed.unshift({ idx: i, tx: transactionsDB[i] }); }
+                removed.forEach(r => applyTxEffect(r.tx, -1));
+                transactionsDB = transactionsDB.filter(t => t.splitId !== splitId);
+                renderAccounts(); renderCashflowAnalytics(); renderHomeWidgets(); if (typeof renderCashflowReport === "function") renderCashflowReport();
+                showToast('Split deleted. All affected balances have been reversed.', 'warning', { persist: true, actionLabel: 'Undo', onAction: () => {
+                    removed.forEach(r => { applyTxEffect(r.tx, 1); transactionsDB.splice(Math.min(r.idx, transactionsDB.length), 0, r.tx); });
+                    renderAccounts(); renderCashflowAnalytics(); renderHomeWidgets(); if (typeof renderCashflowReport === "function") renderCashflowReport();
+                    showToast('Split restored.', 'success');
+                } });
+            } });
+        }
+        // Keep the split preview current while the amount or the payer changes.
+        (function () {
+            const a = document.getElementById('tx-amount'); if (a) a.addEventListener('input', updateSplitPreview);
+            const m = document.getElementById('tx-mode'); if (m) m.addEventListener('change', updateSplitPreview);
+        })();
+
+        // ==========================================================
+        // PAID RECURRING ITEMS IN ACCOUNT HISTORY
+        // These mirror exactly what processTransaction did when the item was ticked as paid.
+        // ==========================================================
+        function recLinkedAccount(r) {
+            if (r.type === 'Investments') return r.destId ? accounts.find(a => a.id === r.destId) : accounts.find(a => a.name.toLowerCase().includes('mutual'));
+            if (r.type === 'Credit card') return accounts.find(a => a.name === r.name);
+            return null;
+        }
+        function recEffectOnAccount(r, acc) {
+            const amt = Number(r.amount) || 0; let e = 0;
+            if (r.modeId === acc.id) e += acc.type === 'asset' ? -amt : amt;
+            const linked = recLinkedAccount(r);
+            if (linked && linked.id === acc.id) { if (r.type === 'Investments') e += amt; else if (r.type === 'Credit card') e -= amt; }
+            return e;
+        }
+        // Nature of a recurring item for exports: bills are expenses, investments and card payments move money between your own accounts.
+        function recNature(r) { return (r.type === 'Investments' || r.type === 'Credit card') ? 'Transfer' : 'Expense'; }
         function toggleRecDest() { const t = document.getElementById('rec-type').value; const wrap = document.getElementById('rec-dest-wrap'); if (wrap) wrap.classList.toggle('hidden', t !== 'Investments'); }
 
         // ==========================================================
@@ -4171,7 +4513,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         function loadDemoData() {
             const m = todayISO().slice(0, 7);
             const d = (day) => `${m}-${String(day).padStart(2, '0')}`;
-            const plus = (days) => { const t = new Date(TODAY); t.setDate(t.getDate() + days); return t.toISOString().split('T')[0]; };
+            const plus = (days) => { const t = new Date(TODAY); t.setDate(t.getDate() + days); return localYMD(t); };
             const cbCls = 'note-cb mr-2 w-4 h-4 accent-corp-600 rounded bg-corp-900 border-corp-700 align-middle cursor-pointer';
             accounts = [
                 { id: 'd_hdfc', name: 'HDFC Bank Current', subtype: 'bank', type: 'asset', balance: 185400, group: '' },
@@ -4181,7 +4523,9 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 { id: 'd_mf1', name: 'HDFC Flexicap Fund', subtype: 'investment', type: 'asset', balance: 146200, group: 'Mutual Funds' },
                 { id: 'd_mf2', name: 'Nippon Small Cap Fund', subtype: 'investment', type: 'asset', balance: 88900, group: 'Mutual Funds' },
                 { id: 'd_stk', name: 'Zerodha Equity', subtype: 'investment', type: 'asset', balance: 131500, group: 'Shares' },
-                { id: 'd_loan', name: 'Home Loan', subtype: 'other_liability', type: 'liability', balance: 1842000, group: '' }
+                { id: 'd_loan', name: 'Home Loan', subtype: 'other_liability', type: 'liability', balance: 1842000, group: '' },
+                { id: 'd_bhavesh', name: 'Bhavesh', subtype: 'reimbursement', type: 'asset', balance: -1500, group: '' },
+                { id: 'd_rahul', name: 'Rahul', subtype: 'reimbursement', type: 'asset', balance: 2000, group: '' }
             ];
             transactionsDB = [
                 { id: 1, type: 'income', amount: 145000, category: 'Professional Fees', emoji: '💼', desc: 'Audit fee, ABC Pvt Ltd', date: d(2), modeId: 'd_hdfc', tags: ['Audit'] },
@@ -4192,7 +4536,9 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 { id: 6, type: 'expense', amount: 4200, category: 'Fuel', emoji: '⛽', desc: 'Fuel', date: d(7), modeId: 'd_cc', tags: [] },
                 { id: 7, type: 'expense', amount: 1800, category: 'Food', emoji: '🍔', desc: 'Client lunch', date: d(9), modeId: 'd_cc', tags: [] },
                 { id: 8, type: 'expense', amount: 2600, category: 'Office', emoji: '🗂', desc: 'Stationery', date: d(10), modeId: 'd_icici', tags: [] },
-                { id: 9, type: 'transfer', amount: 12000, fromId: 'd_hdfc', toId: 'd_cc', modeId: 'd_hdfc', emoji: '⇄', desc: 'Part payment of card', category: 'Transfer', date: d(11), tags: [] }
+                { id: 9, type: 'transfer', amount: 12000, fromId: 'd_hdfc', toId: 'd_cc', modeId: 'd_hdfc', emoji: '⇄', desc: 'Part payment of card', category: 'Transfer', date: d(11), tags: [] },
+                { id: 10, type: 'expense', amount: 1500, category: 'Food', emoji: '🍔', desc: 'Team lunch, paid by Bhavesh', date: d(12), modeId: 'd_bhavesh', tags: [] },
+                { id: 11, type: 'transfer', amount: 2000, fromId: 'd_hdfc', toId: 'd_rahul', modeId: 'd_hdfc', emoji: '⇄', desc: "Paid Rahul's conference fee", category: 'Transfer', date: d(13), tags: [] }
             ];
             recDB = [
                 { id: 101, name: 'Office Rent', type: 'Rent', amount: 25000, date: d(3), modeId: 'd_hdfc', recurring: true, done: true, status: 'Paid', tags: [], custom: {} },
@@ -4462,6 +4808,28 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             window.addEventListener('focus', () => { if (cloudPaused && !useCloud && !reconnecting && !locked) { silentRetries = 0; googleAuth(false); } });
             setInterval(checkIdleLock, 20000);           // and a steady check covers idling on the page itself
         })();
+
+        // Day rollover watcher. When the calendar date changes while the app is open, refresh the screens that
+        // depend on today. A month selector moves forward only if it was showing the month that has just ended.
+        let lastSeenDay = todayISO().slice(0, 10);
+        function checkDayRollover() {
+            const now = todayISO().slice(0, 10);
+            if (now === lastSeenDay) return;
+            const oldMonth = lastSeenDay.slice(0, 7), newMonth = now.slice(0, 7);
+            lastSeenDay = now;
+            if (!appStarted) return;
+            if (oldMonth !== newMonth) {
+                const am = document.getElementById('analytics-month'); if (am && am.value === oldMonth) am.value = newMonth;
+                if (cfMonth === oldMonth) cfMonth = newMonth;
+            }
+            try {
+                updateGreeting(); renderHomeWidgets(); renderRecTable(); renderTaskTable(); renderDocs(); renderCashflowAnalytics();
+                if (typeof renderCashflowReport === 'function') renderCashflowReport();
+            } catch (e) { console.error('Day refresh failed', e); }
+        }
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDayRollover(); });
+        window.addEventListener('focus', checkDayRollover);
+        setInterval(checkDayRollover, 60000);
 
         // ==========================================================
         // SETTINGS PAGE RENDER
