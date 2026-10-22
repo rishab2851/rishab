@@ -842,7 +842,7 @@
                                 <option value="15">After 15 minutes</option>
                                 <option value="0">Never by inactivity</option>
                             </select>
-                            <p class="text-[11px] text-gray-500 mt-2">Time spent on another tab, in another app, or with your laptop locked all count toward this idle time. A plain refresh never asks for the PIN.</p>
+                            <p class="text-[11px] text-gray-500 mt-2">Time spent on another tab, in another app, or with your laptop locked all count toward this idle time. Opening the app also asks for the PIN, unless it was open less than a minute ago.</p>
                         </div>
 
                         <div id="fp-row" class="hidden mt-5 border-t border-corp-700 pt-5">
@@ -1000,12 +1000,13 @@
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
                         <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">🔒</span><h3 class="font-bold text-white">Privacy and security</h3></div>
-                        <p class="text-sm text-gray-400 leading-relaxed">Set a six digit PIN under Settings to lock the workspace, and add a fingerprint on a supported device for a quick unlock. The eye icon at the foot of the menu turns on Privacy Mode, which hides every figure across the app and stays on across a refresh. Your income can be kept hidden until you choose to reveal it.</p>
+                        <p class="text-sm text-gray-400 leading-relaxed">Set a six digit PIN under Settings to lock the workspace, and add a fingerprint on a supported device for a quick unlock. With a PIN set, the lock appears every time you open the app, unless it was open less than a minute ago, and unlocking also reconnects Google Drive when needed. The eye icon at the foot of the menu turns on Privacy Mode, which hides every figure across the app and stays on across a refresh. Your income can be kept hidden until you choose to reveal it.</p>
                     </div>
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
                         <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">☁️</span><h3 class="font-bold text-white">How it saves</h3></div>
-                        <p class="text-sm text-gray-400 leading-relaxed">Everything saves to a single private file in your Google Drive, inside a folder named Rishab OS. Discrete actions save at once, and typing saves a moment later. If the connection ever pauses, it retries on its own and reconnects on your next tap.</p>
+                        <p class="text-sm text-gray-400 leading-relaxed">Everything saves to a single private file in your Google Drive, inside a folder named Rishab OS. Discrete actions save at once, and typing saves a moment later. If the connection ever pauses, your changes stay safe on this device and are sent to Drive as soon as it reconnects, which happens on your next tap. While the app is open it checks Drive every 30 seconds, and whenever you return to it, so changes made on your other device appear on their own.</p>
+                        <div class="mt-3 bg-corp-900 border border-corp-700 rounded-lg p-2.5 text-xs text-gray-400">If this device and Google Drive both hold changes the other does not have, the app asks which version to keep. The version you do not keep is saved as a separate backup file in the Rishab OS folder, so nothing is ever lost.</div>
                     </div>
                 </div>
 
@@ -4137,6 +4138,21 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         let pinBusy = false;
         let wrongPinCount = 0;
         let lastActivity = Date.now();   // timestamp based idle tracking, robust across hidden tabs
+        // When the app was last open and unlocked on this device. Reopening within one minute skips the PIN;
+        // after that the lock appears before the dashboard. The stamp is cleared whenever the app locks.
+        const LAST_SEEN_KEY = 'rishab_last_seen';
+        const LOCK_GRACE_MS = 60 * 1000;
+        let lastSeenWritten = 0;
+        function stampLastSeen() {
+            if (locked || demoMode || !appStarted) return;
+            lastSeenWritten = Date.now();
+            try { localStorage.setItem(LAST_SEEN_KEY, String(lastSeenWritten)); } catch (e) {}
+        }
+        function clearLastSeen() { try { localStorage.removeItem(LAST_SEEN_KEY); } catch (e) {} }
+        function withinLockGrace() {
+            let t = 0; try { t = Number(localStorage.getItem(LAST_SEEN_KEY)) || 0; } catch (e) {}
+            return t > 0 && (Date.now() - t) < LOCK_GRACE_MS;
+        }
 
         // Profile shown in the sidebar. Google name, email and photo fill in after sign in,
         // and the user can override the name and photo manually.
@@ -4150,6 +4166,36 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 savedAt: new Date().toISOString()
             };
         }
+
+        // ---------- Sync record ----------
+        // The data that matters for sync, in a fixed order and without the savedAt time stamp, so that two
+        // identical states always give the same fingerprint. A redraw alone therefore never counts as a change.
+        const CORE_KEYS = ['accounts', 'transactionsDB', 'recDB', 'recCols', 'tDB', 'tCols', 'notesDB', 'folders', 'docsDB', 'userBudget', 'security', 'profile', 'isPrivate', 'scratchDraft', 'homeTodos'];
+        function coreJSON(state) { const o = {}; CORE_KEYS.forEach(k => { if (state && state[k] !== undefined) o[k] = state[k]; }); return JSON.stringify(o); }
+        // Short fingerprint of a long text (cyrb53). Used only to tell whether two copies of the data are the same.
+        function hashStr(str) {
+            let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+            for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + ':' + str.length;
+        }
+        function localFingerprint() { return hashStr(coreJSON(collectState())); }
+        // Remembers, on this device, which Drive version and which data fingerprint were last agreed with Google Drive.
+        // Anything on this device that differs from that fingerprint is work not yet uploaded, and is never overwritten.
+        const SYNC_META_KEY = 'rishab_sync_meta';
+        let syncMeta = (function () { try { return JSON.parse(localStorage.getItem(SYNC_META_KEY) || 'null') || {}; } catch (e) { return {}; } })();
+        function saveSyncMeta(version, hash) {
+            syncMeta = { fileId: driveFileId, version: String(version || ''), syncedHash: hash || '' };
+            try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)); } catch (e) {}
+        }
+        function agreedHash() { return (syncMeta.fileId && syncMeta.fileId === driveFileId) ? (syncMeta.syncedHash || '') : ''; }
+        function agreedVersion() { return (syncMeta.fileId && syncMeta.fileId === driveFileId) ? (syncMeta.version || '') : ''; }
+        // True when this device holds changes that Google Drive does not have yet.
+        function hasPendingLocal() { return !!syncMeta.syncedHash && localFingerprint() !== syncMeta.syncedHash; }
+        let bootHadLocal = false;     // whether this device already held a saved copy when the page opened
+        let syncHold = false;         // true while you are asked which version to keep; nothing uploads meanwhile
+        function setSavedStatus() { setSyncStatus('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })); }
 
         function applyState(d) {
             if (!d || typeof d !== 'object') return;
@@ -4208,9 +4254,9 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             targets.forEach(el => {
                 if (!el) return;
                 el.textContent = text;
-                el.classList.toggle('cursor-pointer', !!opts.reconnect);
-                el.classList.toggle('underline', !!opts.reconnect);
-                el.onclick = opts.reconnect ? reconnectCloud : null;
+                el.classList.toggle('cursor-pointer', !!(opts.reconnect || opts.action));
+                el.classList.toggle('underline', !!(opts.reconnect || opts.action));
+                el.onclick = opts.action ? opts.action : (opts.reconnect ? reconnectCloud : null);
             });
         }
 
@@ -4255,23 +4301,64 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             try { if (driveFileId) localStorage.setItem('rishab_drive', JSON.stringify({ folderId: driveFolderId, fileId: driveFileId })); } catch (e) {}
         }
 
+        // ----- Drive helpers -----
+        const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
+        function authExpired() {
+            cloudPaused = true;
+            setSyncStatus('Cloud paused, tap to reconnect', { reconnect: true });
+            armAutoReconnect(); startPausedAutoRetry();
+        }
+        async function driveGet(url) {
+            const res = await fetch(url, { headers: { Authorization: `Bearer ${googleToken}` } });
+            if (res.status === 401 || res.status === 403) { const e = new Error('Access expired'); e.auth = true; throw e; }
+            if (!res.ok) { const e = new Error('Drive request failed (' + res.status + ')'); e.status = res.status; throw e; }
+            return res.json();
+        }
+        function driveMeta() { return driveGet(`${DRIVE_API}/${driveFileId}?fields=id,version,trashed`); }
+        function driveDownload() { return driveGet(`${DRIVE_API}/${driveFileId}?alt=media`); }
+        // Uploads a JSON text. With a fileId it replaces that file; without one it creates a new file in the given folder.
+        function driveUploadJSON(payload, fileId, name, parents) {
+            const boundary = 'rishab_boundary_' + Date.now();
+            const metadata = { name: name, mimeType: 'application/json' };
+            if (!fileId && parents) metadata.parents = parents;
+            const delimiter = `\r\n--${boundary}\r\n`;
+            const closeDelimiter = `\r\n--${boundary}--`;
+            const body = new Blob([
+                delimiter, 'Content-Type: application/json; charset=UTF-8\r\n\r\n', JSON.stringify(metadata),
+                delimiter, 'Content-Type: application/json\r\n\r\n', new Blob([payload], { type: 'application/json' }),
+                closeDelimiter
+            ]);
+            const url = fileId
+                ? `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=multipart&fields=id,version`
+                : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,version`;
+            return fetch(url, {
+                method: fileId ? 'PATCH' : 'POST',
+                headers: { Authorization: `Bearer ${googleToken}`, 'Content-Type': `multipart/related; boundary=${boundary}` },
+                body: body
+            });
+        }
+        // Saves a copy as a separate dated file in the Rishab OS folder, used whenever one version is set aside.
+        async function driveSaveBackup(payload, label) {
+            const d = new Date();
+            const stamp = localYMD(d) + '_' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+            const res = await driveUploadJSON(payload, null, `backup_${stamp}_${label}.json`, [driveFolderId]);
+            if (res.status === 401 || res.status === 403) { const e = new Error('Access expired'); e.auth = true; throw e; }
+            if (!res.ok) throw new Error('Could not save the backup copy (' + res.status + ')');
+        }
+
         async function initializeCloudSync() {
             const headers = { Authorization: `Bearer ${googleToken}` };
 
-            // Fast path: if we remember the backup file, download it straight away.
+            // Fast path: if we remember the backup file, confirm it still exists and reconcile with it straight away.
             try {
                 const cached = JSON.parse(localStorage.getItem('rishab_drive') || 'null');
-                if (cached && cached.fileId) {
-                    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${cached.fileId}?alt=media`, { headers });
-                    if (res.ok) {
-                        const data = await res.json();
-                        driveFolderId = cached.folderId || null;
-                        driveFileId = cached.fileId;
-                        if (data && typeof data === 'object') { applyState(data); persistLocal(); lastSyncedJSON = JSON.stringify(collectState()); }
-                        return;
-                    }
+                if (cached && cached.fileId && cached.folderId) {
+                    driveFileId = cached.fileId;
+                    const m = await driveMeta();
+                    if (m && !m.trashed) { driveFolderId = cached.folderId; await reconcile(m); return; }
+                    driveFileId = null;
                 }
-            } catch (e) { /* fall through to the full search */ }
+            } catch (e) { if (e && e.auth) throw e; driveFileId = null; /* fall through to the full search */ }
 
             // Find or create the Rishab OS folder.
             const fQ = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent("name='" + DRIVE_FOLDER + "' and mimeType='application/vnd.google-apps.folder' and trashed=false")}&fields=files(id)`, { headers });
@@ -4292,64 +4379,130 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             if (bData.files && bData.files.length > 0) {
                 driveFileId = bData.files[0].id;
                 rememberDrive();
-                const cloudRes = await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`, { headers });
-                const cloudData = await cloudRes.json();
-                if (cloudData && typeof cloudData === 'object') {
-                    applyState(cloudData);
-                    persistLocal();
-                    lastSyncedJSON = JSON.stringify(collectState());
+                await reconcile();
+            }
+        }
+
+        // Applies the Drive copy on this device without triggering an upload in the middle of loading it.
+        function applyRemote(data, version, remoteHash, announce) {
+            const wasHydrating = hydrating;
+            hydrating = true;
+            try { applyState(data); } finally { hydrating = wasHydrating; }
+            persistLocal();
+            saveSyncMeta(version, remoteHash);
+            if (announce) showToast('Updated with the latest changes from your other device.', 'info');
+        }
+
+        // Compares this device with Google Drive and decides what to do. Nothing is ever overwritten silently:
+        //   same data on both            : nothing to do
+        //   only Drive changed           : take the Drive copy (changes from your other device)
+        //   only this device changed     : upload this device's copy (work done while offline or paused)
+        //   both changed                 : ask which version to keep, and save the other as a backup file
+        async function reconcile(knownMeta, announce) {
+            if (!googleToken || !driveFileId || syncHold || syncing) return;
+            syncing = true;
+            try {
+                const m = knownMeta || await driveMeta();
+                const base = agreedHash();
+                let remoteData = null, remoteHash;
+                if (base && agreedVersion() && String(m.version) === agreedVersion()) remoteHash = base;
+                else { remoteData = await driveDownload(); remoteHash = hashStr(coreJSON(remoteData)); }
+                const localHash = localFingerprint();
+                if (localHash === remoteHash) { saveSyncMeta(m.version, localHash); setSavedStatus(); return; }
+                if (!base) {
+                    // First sync on this device under this method (for example the first open after upgrading), so there is
+                    // no agreed copy to compare with. Drive's copy is taken, as before, but this device's copy is first
+                    // saved as a backup file in the Rishab OS folder, so nothing can be lost.
+                    if (bootHadLocal) await driveSaveBackup(JSON.stringify(collectState()), 'device_copy_before_first_sync');
+                    applyRemote(remoteData || await driveDownload(), m.version, remoteHash, false);
+                    setSavedStatus();
+                    return;
                 }
+                const remoteChanged = remoteHash !== base;
+                const localChanged = localHash !== base;
+                if (remoteChanged && !localChanged) {
+                    applyRemote(remoteData || await driveDownload(), m.version, remoteHash, announce);
+                    setSavedStatus();
+                    return;
+                }
+                if (!remoteChanged && localChanged) {
+                    saveSyncMeta(m.version, base);   // Drive still holds the agreed copy, so this device's work goes up next
+                    needsSync = true;
+                    return;
+                }
+                syncHold = true;
+                askWhichVersion(remoteData || await driveDownload(), m.version, remoteHash);
+            } catch (e) {
+                if (e && e.auth) authExpired();
+                else { console.error('Sync check error:', e); setSyncStatus('Sync check failed, tap to retry', { action: () => reconcile() }); }
+            } finally {
+                syncing = false;
+                if (needsSync && !cloudPaused && !syncHold) syncToCloud();
+            }
+        }
+
+        function askWhichVersion(remoteData, version, remoteHash) {
+            setSyncStatus('Sync on hold, tap to choose a version', { action: () => askWhichVersion(remoteData, version, remoteHash) });
+            showChoice('Two versions found',
+                'This device has changes that are not yet in Google Drive, and Google Drive also has newer changes from your other device. Choose the version to keep. The other version will be saved as a separate backup file in your Rishab OS folder on Google Drive, so nothing is lost.',
+                [
+                    { label: "📱 Keep this device's version", onClick: () => resolveVersion('device', remoteData, version, remoteHash) },
+                    { label: '☁️ Use the Google Drive version', onClick: () => resolveVersion('drive', remoteData, version, remoteHash) }
+                ]);
+            const cancel = document.getElementById('dlg-cancel');
+            const close = cancel.onclick;
+            cancel.textContent = 'Decide later';
+            cancel.onclick = () => { if (close) close(); showToast('Sync is on hold until you choose a version. Tap the sync status to choose.', 'warning'); };
+        }
+
+        async function resolveVersion(choice, remoteData, version, remoteHash) {
+            setSyncStatus('Saving backup copy...');
+            try {
+                if (choice === 'device') {
+                    await driveSaveBackup(JSON.stringify(remoteData), 'drive_version_set_aside');
+                    saveSyncMeta(version, remoteHash);    // Drive's copy is now backed up, so this device's copy replaces it
+                    syncHold = false;
+                    syncToCloud();
+                    showToast("This device's version is kept. The Google Drive version was saved as a backup file.", 'success');
+                } else {
+                    await driveSaveBackup(JSON.stringify(collectState()), 'device_version_set_aside');
+                    syncHold = false;
+                    applyRemote(remoteData, version, remoteHash, false);
+                    setSavedStatus();
+                    showToast("The Google Drive version is loaded. This device's version was saved as a backup file.", 'success');
+                }
+            } catch (e) {
+                syncHold = false;
+                if (e && e.auth) authExpired();
+                else { console.error('Backup error:', e); setSyncStatus('Sync on hold, tap to retry', { action: () => reconcile() }); }
             }
         }
 
         async function syncToCloud() {
             if (demoMode) return;
             if (!googleToken || !driveFolderId) return;
-            if (syncing) { needsSync = true; return; }
+            if (syncing || syncHold) { needsSync = true; return; }
 
-            // If nothing changed since the last successful upload, skip the network entirely.
-            const payload = JSON.stringify(collectState());
-            if (payload === lastSyncedJSON && driveFileId) {
-                setSyncStatus('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-                return;
-            }
+            // If nothing changed since the copy last agreed with Drive, skip the network entirely.
+            if (driveFileId && localFingerprint() === agreedHash()) { setSavedStatus(); return; }
 
             syncing = true; needsSync = false;
             setSyncStatus('Saving...');
+            let handOff = null;
             try {
-                const boundary = 'rishab_boundary_' + Date.now();
-                const metadata = { name: DRIVE_FILE, mimeType: 'application/json' };
-                if (!driveFileId) metadata.parents = [driveFolderId];
-
-                const blob = new Blob([payload], { type: 'application/json' });
-                const delimiter = `\r\n--${boundary}\r\n`;
-                const closeDelimiter = `\r\n--${boundary}--`;
-                const body = new Blob([
-                    delimiter,
-                    'Content-Type: application/json; charset=UTF-8\r\n\r\n',
-                    JSON.stringify(metadata),
-                    delimiter,
-                    'Content-Type: application/json\r\n\r\n',
-                    blob,
-                    closeDelimiter
-                ]);
-
-                const url = driveFileId
-                    ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart`
-                    : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
-
-                const res = await fetch(url, {
-                    method: driveFileId ? 'PATCH' : 'POST',
-                    headers: { Authorization: `Bearer ${googleToken}`, 'Content-Type': `multipart/related; boundary=${boundary}` },
-                    body: body
-                });
+                // Before replacing the Drive copy, make sure no other device has saved since the last agreement.
+                if (driveFileId) {
+                    const m = await driveMeta();
+                    if (!agreedVersion() || String(m.version) !== agreedVersion()) { handOff = m; return; }
+                }
+                const state = collectState();
+                const payload = JSON.stringify(state);
+                const sentHash = hashStr(coreJSON(state));
+                const res = await driveUploadJSON(payload, driveFileId, DRIVE_FILE, driveFileId ? null : [driveFolderId]);
 
                 if (res.status === 401 || res.status === 403) {
-                    // The access pass expired. Do not loop on a silent refresh, which Chrome often blocks.
-                    // Offer a clear one tap reconnect instead, which always works because the user starts it.
-                    cloudPaused = true;
-                    setSyncStatus('Cloud paused, tap to reconnect', { reconnect: true });
-                    armAutoReconnect(); startPausedAutoRetry();
+                    // The access pass expired. Changes stay safe on this device and go up after reconnecting.
+                    authExpired();
                     return;
                 }
                 if (!res.ok) { const er = await res.json().catch(() => ({})); throw new Error((er.error && er.error.message) || 'Sync failed'); }
@@ -4357,19 +4510,56 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 const data = await res.json();
                 if (data.id) {
                     driveFileId = data.id;
+                    saveSyncMeta(data.version, sentHash);
                     lastSyncedJSON = payload;
                     cloudPaused = false;
                     rememberDrive();
-                    setSyncStatus('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+                    setSavedStatus();
                 }
             } catch (e) {
-                console.error('Sync Error:', e);
-                setSyncStatus('Save pending, tap to retry', { reconnect: true });
+                if (e && e.auth) authExpired();
+                else { console.error('Sync Error:', e); setSyncStatus('Save pending, tap to retry', { reconnect: true }); }
             } finally {
                 syncing = false;
-                if (needsSync && !cloudPaused) syncToCloud();
+                if (handOff) reconcile(handOff, true);
+                else if (needsSync && !cloudPaused) syncToCloud();
             }
         }
+
+        // Picks up changes saved from your other device: a very small version check every 30 seconds
+        // while the app is on screen, and whenever you come back to it.
+        let lastRemoteCheck = 0;
+        async function checkRemote(force) {
+            if (demoMode || !useCloud || !googleToken || !driveFileId || syncing || syncHold || locked || cloudPaused || hydrating) return;
+            if (!force && Date.now() - lastRemoteCheck < 5000) return;
+            lastRemoteCheck = Date.now();
+            try {
+                const m = await driveMeta();
+                if (syncing || syncHold) return;
+                if (String(m.version) !== agreedVersion()) reconcile(m, true);
+            } catch (e) { if (e && e.auth) authExpired(); }
+        }
+        setInterval(() => { if (document.visibilityState === 'visible') checkRemote(true); }, 30000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) checkRemote(); });
+        window.addEventListener('focus', () => checkRemote());
+
+        // Google's access pass lasts about an hour. Shortly before it ends, the next ordinary tap renews it,
+        // because Chrome allows the Google window only right after a tap.
+        let tokenExpiresAt = 0;
+        let renewArmed = false;
+        function tokenNearExpiry() { return !!tokenExpiresAt && Date.now() > tokenExpiresAt - 5 * 60 * 1000; }
+        function armRenewOnTap() {
+            if (renewArmed) return;
+            renewArmed = true;
+            const h = () => {
+                document.removeEventListener('pointerdown', h, true);
+                renewArmed = false;
+                if (locked || reconnecting || demoMode) return;   // unlocking renews instead
+                if ((useCloud && tokenNearExpiry()) || cloudPaused) reconnectCloud();
+            };
+            document.addEventListener('pointerdown', h, true);
+        }
+        setInterval(() => { if (useCloud && !demoMode && tokenNearExpiry()) armRenewOnTap(); }, 60000);
 
         // ----- Authentication (OAuth token client, can reach Drive) -----
         function whenGoogleReady(cb, tries) {
@@ -4403,6 +4593,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                         return;
                     }
                     googleToken = res.access_token;
+                    tokenExpiresAt = Date.now() + (Number(res.expires_in) || 3600) * 1000;
                     cloudPaused = false; silentRetries = 0; stopPausedAutoRetry();
                     localStorage.setItem('rishab_cloud', 'true');
                     const firstStart = !appStarted;
@@ -4460,14 +4651,14 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 if (googleToken) { useCloud = true; await initializeCloudSync(); }
             } catch (e) {
                 console.error('Cloud init error:', e);
-                setSyncStatus('Cloud error, using local copy');
+                if (e && e.auth) authExpired(); else setSyncStatus('Cloud error, using local copy');
             } finally {
                 populateModeDropdown();
                 hydrating = false;
                 persistLocal();
                 if (useCloud) {
                     if (!driveFileId) { syncToCloud(); }   // create backup.json on first ever login
-                    else { setSyncStatus('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })); }
+                    else if (!syncHold && !cloudPaused && !syncing) { if (agreedHash() && localFingerprint() !== agreedHash()) syncToCloud(); else setSavedStatus(); }
                 } else {
                     setSyncStatus('Local only');
                 }
@@ -4579,12 +4770,15 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         }
 
         function logout() {
-            showConfirm('Log out and lock this workspace on this device? Your data stays safe in your Google Drive and returns when you sign in again.', { title: 'Log out', confirmLabel: 'Log out', danger: true, onConfirm: () => {
+            const unsent = !demoMode && hasPendingLocal();
+            showConfirm(unsent ? 'This device has changes that have not reached Google Drive yet. If you log out now, those changes will be lost. Reconnect and let the status show Saved before logging out, unless you are sure.' : 'Log out and lock this workspace on this device? Your data stays safe in your Google Drive and returns when you sign in again.', { title: 'Log out', confirmLabel: unsent ? 'Log out anyway' : 'Log out', danger: true, onConfirm: () => {
                 try { if (googleToken && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(googleToken, () => {}); } catch (e) {}
                 locked = false;
                 localStorage.removeItem(LOCAL_KEY);
                 localStorage.removeItem('rishab_cloud');
                 localStorage.removeItem('rishab_budget');
+                localStorage.removeItem(SYNC_META_KEY);
+                localStorage.removeItem(LAST_SEEN_KEY);
                 googleToken = null;
                 location.reload();
             } });
@@ -4674,6 +4868,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             opts = opts || {};
             if (!security.pinEnabled || locked) return;
             locked = true;
+            clearLastSeen();
             const ls = document.getElementById('lock-screen');
             if (!ls) return;
             ls.classList.remove('hidden');
@@ -4698,6 +4893,11 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             const ls = document.getElementById('lock-screen');
             if (ls) ls.classList.add('hidden');
             markActivity();
+            stampLastSeen();
+            // Unlock first, then Google: the unlock counts as the tap Chrome needs, so a paused or
+            // expiring Drive connection is renewed straight away.
+            const wasCloud = localStorage.getItem('rishab_cloud') === 'true';
+            if (wasCloud && !demoMode && !reconnecting && (!useCloud || cloudPaused || tokenNearExpiry())) reconnectCloud();
             runPendingAction();
         }
 
@@ -4777,9 +4977,9 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             } });
         }
 
-        // The lock now appears only on the first interactive sign in, on idle timeout, or on the Lock button.
-        // A plain refresh never locks. Forgot PIN still runs its reset through pendingAfterAuth in finalizeCloud.
-        function markActivity() { lastActivity = Date.now(); }
+        // The lock appears when the app is opened (after a one minute grace), on the first interactive sign in,
+        // on idle timeout, or on the Lock button. Forgot PIN still runs its reset through pendingAfterAuth in finalizeCloud.
+        function markActivity() { lastActivity = Date.now(); if (Date.now() - lastSeenWritten > 10000) stampLastSeen(); }
 
         function idleThresholdMs() {
             const m = Number(security.lockMinutes);
@@ -4799,7 +4999,10 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             ['mousemove', 'keydown', 'mousedown', 'touchstart', 'click', 'scroll', 'wheel'].forEach(ev => {
                 window.addEventListener(ev, () => { if (!locked) markActivity(); }, { passive: true });
             });
+            window.addEventListener('pagehide', stampLastSeen);
+            setInterval(() => { if (document.visibilityState === 'visible') stampLastSeen(); }, 20000);
             document.addEventListener('visibilitychange', () => {
+                if (document.hidden) { stampLastSeen(); return; }
                 if (!document.hidden) {
                     checkIdleLock();   // returning to the page checks how long you were away
                     if (cloudPaused && !useCloud && !reconnecting && !locked) { silentRetries = 0; setSyncStatus('Reconnecting to Drive...'); googleAuth(false); }
@@ -5178,6 +5381,17 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             return base;
         }
 
+        // Inline edits that do not redraw the screen are saved as soon as they are committed. If nothing actually
+        // changed, the fingerprint check makes this a no op, so no upload happens.
+        function onInlineEdit(e) {
+            if (hydrating || demoMode || !appStarted || locked) return;
+            const t = e && e.target;
+            if (t && t.closest && t.closest('#lock-screen, #app-dialog')) return;
+            setTimeout(() => scheduleSave(false), 0);
+        }
+        document.addEventListener('change', onInlineEdit);
+        document.addEventListener('focusout', onInlineEdit);
+
         // ==========================================================
         // AUTO SAVE: wrap the existing render functions so every data
         // change is persisted. Calculations are untouched; we only add
@@ -5216,6 +5430,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             hydrating = true;
             try {
                 const cached = localStorage.getItem(LOCAL_KEY);
+                bootHadLocal = !!cached;
                 if (cached) applyState(JSON.parse(cached));
             } catch (e) {}
 
@@ -5226,8 +5441,10 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             const wasCloud = localStorage.getItem('rishab_cloud') === 'true';
             if (wasCloud) {
                 // Returning user: skip the sign in screen and restore the Drive session silently.
-                // A refresh does not lock; the PIN only returns on idle timeout or the Lock button.
+                // With a PIN set, the lock appears before the dashboard, unless the app was open less than a minute ago.
+                if (security.pinEnabled && !withinLockGrace()) showLock();
                 revealApp();
+                if (!locked) stampLastSeen();
                 setSyncStatus('Reconnecting to Drive...');
                 googleAuth(false);
                 // Safety net: if the silent restore stalls, unlock local saving and offer a one tap reconnect.
