@@ -185,6 +185,28 @@
         
         #note-editor { font-family: ui-sans-serif, system-ui, sans-serif; min-height: 50vh; }
         #note-editor:focus { outline: none; }
+        /* ===== Card details: realistic card faces with a 3D flip ===== */
+        .cc-scene { width: 100%; max-width: 380px; aspect-ratio: 85.6 / 54; perspective: 1200px; cursor: pointer; }
+        .cc-inner { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+        .cc-scene.flipped .cc-inner { transform: rotateY(180deg); }
+        .cc-face { position: absolute; inset: 0; border-radius: 4.2% / 6.6%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 14px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08); }
+        .cc-back { transform: rotateY(180deg); }
+        .cc-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+        .cc-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.10) 45%, rgba(0,0,0,.50) 100%); pointer-events: none; }
+        .cc-content { position: absolute; inset: 0; padding: 5.5% 6.5%; display: flex; flex-direction: column; justify-content: space-between; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        .cc-light { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+        .cc-dark { color: #111827; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+        .cc-num { font-family: "OCR A Std", "Courier New", ui-monospace, monospace; font-weight: 700; letter-spacing: .12em; font-size: clamp(14px, 5.3cqw, 22px); white-space: nowrap; }
+        .cc-scene { container-type: inline-size; }
+        .cc-small { font-size: clamp(8px, 2.5cqw, 11px); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+        .cc-name { font-size: clamp(10px, 3.6cqw, 15px); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cc-bank { font-size: clamp(11px, 4.2cqw, 18px); font-weight: 800; letter-spacing: .02em; }
+        .cc-chip { width: 13%; aspect-ratio: 1.3; border-radius: 18%; background: linear-gradient(135deg, #f6e27a 0%, #d4af37 45%, #b8892b 100%); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); position: relative; }
+        .cc-chip:before { content: ''; position: absolute; inset: 22% 30%; border: 1px solid rgba(0,0,0,.28); border-radius: 3px; }
+        .cc-stripe { position: absolute; left: 0; right: 0; top: 9%; height: 19%; background: #111; }
+        .cc-sign { position: absolute; left: 6.5%; right: 6.5%; top: 36%; height: 15%; display: flex; align-items: center; }
+        .cc-sign-strip { flex: 1; height: 100%; background: repeating-linear-gradient(90deg, #f3f4f6 0 6px, #e5e7eb 6px 12px); border-radius: 3px 0 0 3px; }
+        .cc-cvv { height: 100%; min-width: 22%; background: #fff; color: #111; font-family: "Courier New", ui-monospace, monospace; font-weight: 800; font-style: italic; display: flex; align-items: center; justify-content: center; font-size: clamp(12px, 4.4cqw, 18px); border-radius: 0 3px 3px 0; padding: 0 6px; }
         [contenteditable][placeholder]:empty:before { content: attr(placeholder); color: #64748b; pointer-events: none; display: block; }
         .task-text { transition: all 0.2s; }
         input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -315,6 +337,38 @@
         </div>
     </div>
 
+    <!-- Card Vault screen: shown instantly when Card details is opened, before any card is decrypted or drawn. -->
+    <div id="vault-screen" class="hidden fixed inset-0 z-[190] flex items-center justify-center bg-corp-900 p-4">
+        <div class="bg-corp-800 p-8 md:p-10 rounded-2xl shadow-2xl border border-corp-700 flex flex-col items-center w-full max-w-sm">
+            <div class="w-16 h-16 bg-corp-900 rounded-full flex items-center justify-center border border-corp-700 shadow-inner mb-5"><span class="text-3xl">💳</span></div>
+            <h1 class="text-xl font-bold text-white mb-1 tracking-tight">Card Vault</h1>
+            <div id="vault-unlock-form" class="w-full flex flex-col items-center">
+                <p id="vault-msg" class="text-corp-400 text-sm mb-6 text-center font-medium">Enter your vault passcode to view your cards</p>
+                <input id="vault-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')unlockVault()" class="w-full bg-corp-900 border border-corp-600 rounded-lg px-3 py-3 text-center text-lg tracking-[0.2em] text-white outline-none focus:border-corp-500 transition mb-4" placeholder="Vault passcode">
+                <button id="vault-unlock-btn" onclick="unlockVault()" class="w-full bg-corp-600 hover:bg-corp-500 text-white font-semibold py-3 px-4 rounded-lg shadow transition mb-4">Unlock vault</button>
+                <div class="flex items-center justify-between w-full text-xs">
+                    <button onclick="vaultForgot()" class="text-gray-400 hover:text-white transition font-medium">Forgot passcode</button>
+                    <button onclick="switchTab('finance')" class="text-gray-400 hover:text-white transition font-medium">Close</button>
+                </div>
+            </div>
+            <div id="vault-setup-msg" class="hidden w-full flex flex-col items-center">
+                <p class="text-gray-400 text-sm mb-6 text-center leading-relaxed">Your cards are protected by a separate vault passcode. Set it up once in Settings, under Card Vault, and then you can add your cards here.</p>
+                <button onclick="switchTab('settings'); setTimeout(openVaultSetup, 50)" class="w-full bg-corp-600 hover:bg-corp-500 text-white font-semibold py-3 px-4 rounded-lg shadow transition mb-4">Set up in Settings</button>
+                <button onclick="switchTab('finance')" class="text-xs text-gray-400 hover:text-white transition font-medium">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Covers the workspace while the Google window is open at start, so nothing shows around it on a desktop. -->
+    <div id="connect-curtain" class="hidden fixed inset-0 z-[180] flex items-center justify-center bg-corp-900 p-4">
+        <div class="bg-corp-800 p-8 md:p-10 rounded-2xl shadow-2xl border border-corp-700 flex flex-col items-center w-full max-w-sm text-center">
+            <div class="w-8 h-8 border-2 border-corp-600 border-t-corp-300 rounded-full animate-spin mb-4"></div>
+            <h1 class="text-lg font-bold text-white mb-1">Connecting to Google Drive</h1>
+            <p class="text-gray-400 text-sm mb-6">Please finish signing in through the Google window.</p>
+            <button onclick="hideConnectCurtain()" class="text-xs text-gray-400 hover:text-white transition font-medium">Continue without connecting</button>
+        </div>
+    </div>
+
     <div id="main-app" class="hidden h-full flex overflow-hidden">
         
         <div class="md:hidden fixed top-0 left-0 w-full bg-corp-800 border-b border-corp-700 p-4 flex justify-between items-center z-40">
@@ -344,6 +398,7 @@
                     </div>
                     <div id="acc-wealth" class="flex flex-col ml-7 mt-1 border-l border-corp-700 pl-2 gap-1 hidden">
                         <button onclick="switchTab('finance')" id="nav-finance" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Financial Dashboard</button>
+                        <button onclick="switchTab('cards')" id="nav-cards" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Card details</button>
                         <button onclick="openRecord()" id="nav-record" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Record Transactions</button>
                         <button onclick="switchTab('analytics')" id="nav-analytics" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Transactions</button>
                         <button onclick="switchTab('cashflow')" id="nav-cashflow" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Cashflow Analytics</button>
@@ -576,6 +631,67 @@
                 </div>
               </div>
             </div>
+
+            <section id="cards" class="hidden w-full max-w-6xl p-4 md:p-10 mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mb-1">Card details</h2>
+                        <p class="text-gray-400 text-sm">Every credit and debit card in one place. All details are encrypted with your vault passcode.</p>
+                    </div>
+                    <button onclick="switchTab('finance')" class="self-start sm:self-auto text-sm text-gray-300 hover:text-white bg-corp-800 border border-corp-700 rounded-lg px-4 py-2 transition">🔒 Lock vault</button>
+                </div>
+
+                <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5 md:p-6 mb-8 shadow-lg">
+                    <h3 id="cf-title" class="text-base font-bold text-white mb-4">➕ Add a card</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                        <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-xs text-gray-400 mb-1">Bank</label><input id="cf-bank" type="text" autocomplete="off" placeholder="e.g. HDFC Bank" oninput="updateCardPreview()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
+                            <div><label class="block text-xs text-gray-400 mb-1">Card name</label><input id="cf-name" type="text" autocomplete="off" placeholder="e.g. Millennia" oninput="updateCardPreview()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
+                            <div><label class="block text-xs text-gray-400 mb-1">Card type</label><select id="cf-type" onchange="onCardTypeChange()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition cursor-pointer"><option>Credit</option><option>Debit</option><option>Prepaid</option><option>Forex</option></select></div>
+                            <div><label class="block text-xs text-gray-400 mb-1">Network</label><select id="cf-network" onchange="this.dataset.manual='1'; updateCardPreview()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition cursor-pointer"><option value="">Detect from number</option><option>Visa</option><option>Mastercard</option><option>RuPay</option><option>American Express</option><option>Diners Club</option><option>Discover</option><option>JCB</option><option>Other</option></select></div>
+                            <div class="sm:col-span-2"><label class="block text-xs text-gray-400 mb-1">Card number</label><input id="cf-number" type="text" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" oninput="onCardNumberInput()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-base tracking-widest text-white outline-none focus:border-corp-500 transition font-mono"><p id="cf-number-note" class="text-[11px] mt-1 text-gray-500"></p></div>
+                            <div class="sm:col-span-2"><label class="block text-xs text-gray-400 mb-1">Name on card</label><input id="cf-holder" type="text" autocomplete="off" placeholder="As printed on the card" oninput="updateCardPreview()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition uppercase"></div>
+                            <div><label class="block text-xs text-gray-400 mb-1">Valid thru (MM/YY)</label><input id="cf-expiry" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY" oninput="onCardExpiryInput()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition font-mono"></div>
+                            <div><label class="block text-xs text-gray-400 mb-1">CVV</label><input id="cf-cvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="•••" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); updateCardPreview()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition font-mono"></div>
+                            <div class="sm:col-span-2"><label class="block text-xs text-gray-400 mb-1">Customer care number</label><input id="cf-helpline" type="tel" autocomplete="off" placeholder="e.g. 1800 202 6161" oninput="updateCardPreview()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
+                            <div id="cf-cycle-wrap" class="sm:col-span-2 grid grid-cols-2 gap-3">
+                                <div><label class="block text-xs text-gray-400 mb-1">Statement generation date</label><select id="cf-stmt" onchange="updateCardPreview()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition cursor-pointer"></select></div>
+                                <div><label class="block text-xs text-gray-400 mb-1">Payment due date</label><select id="cf-due" onchange="updateCardPreview()" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition cursor-pointer"></select></div>
+                            </div>
+                            <div class="sm:col-span-2 border-t border-corp-700 pt-3 mt-1">
+                                <label class="block text-xs text-gray-400 mb-2">Card design</label>
+                                <div class="flex flex-wrap items-center gap-2 mb-3">
+                                    <label class="text-sm bg-corp-900 hover:bg-corp-700 border border-corp-600 text-gray-200 px-3 py-1.5 rounded-lg cursor-pointer transition">🖼️ Choose background image<input id="cf-img" type="file" accept="image/*" class="hidden" onchange="onCardImage(this)"></label>
+                                    <button id="cf-img-remove" type="button" onclick="removeCardImage()" class="hidden text-xs text-red-400 hover:text-red-300 px-2 py-1.5">Remove image</button>
+                                    <select id="cf-color" onchange="updateCardPreview()" class="bg-corp-900 border border-corp-700 rounded-lg px-3 py-1.5 text-sm text-white outline-none cursor-pointer" title="Colour used when there is no image"><option value="midnight">Midnight</option><option value="royal">Royal blue</option><option value="emerald">Emerald</option><option value="ruby">Ruby</option><option value="gold">Gold</option><option value="graphite">Graphite</option><option value="rose">Rose</option></select>
+                                    <select id="cf-text" onchange="updateCardPreview()" class="bg-corp-900 border border-corp-700 rounded-lg px-3 py-1.5 text-sm text-white outline-none cursor-pointer" title="Text colour on the card"><option value="light">Light text</option><option value="dark">Dark text</option></select>
+                                </div>
+                                <div id="cf-img-controls" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="text-[11px] text-gray-400">Zoom<input id="cf-zoom" type="range" min="100" max="250" value="100" oninput="updateCardPreview()" class="w-full accent-corp-500"></label>
+                                    <label class="text-[11px] text-gray-400">Move left and right<input id="cf-posx" type="range" min="0" max="100" value="50" oninput="updateCardPreview()" class="w-full accent-corp-500"></label>
+                                    <label class="text-[11px] text-gray-400">Move up and down<input id="cf-posy" type="range" min="0" max="100" value="50" oninput="updateCardPreview()" class="w-full accent-corp-500"></label>
+                                    <label class="sm:col-span-3 inline-flex items-center gap-2 text-xs text-gray-300"><input id="cf-shade" type="checkbox" checked onchange="updateCardPreview()" class="w-4 h-4 accent-corp-500"> Darken the lower part for clearer text</label>
+                                </div>
+                                <p class="text-[11px] text-gray-500 mt-2">Use a picture of the card design, for example from the bank's website. Avoid a photo of your own card, which would show its real number. Images are resized and compressed automatically.</p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 flex flex-col items-center gap-3 order-first lg:order-none lg:sticky lg:top-6 self-start w-full">
+                            <div class="text-[11px] text-gray-500 uppercase tracking-wide self-start lg:self-center">Live preview, tap to flip</div>
+                            <div id="cf-preview" class="w-full flex justify-center"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 mt-5">
+                        <button id="cf-save" onclick="saveCard()" class="bg-corp-600 hover:bg-corp-500 text-white px-6 py-2 rounded-lg text-sm font-medium transition shadow">Add card</button>
+                        <button id="cf-cancel" onclick="resetCardForm()" class="hidden text-sm text-gray-400 hover:text-white transition px-2 py-2">Cancel edit</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-bold text-gray-300 uppercase tracking-wide">My cards <span id="cards-count" class="text-gray-500 font-medium normal-case"></span></h3>
+                    <span class="text-[11px] text-gray-500">Tap a card to see its back</span>
+                </div>
+                <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8 justify-items-center"></div>
+            </section>
 
             <section id="analytics" class="hidden w-full max-w-6xl p-4 md:p-10 mx-auto">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
@@ -857,6 +973,28 @@
                     </div>
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5 md:p-6">
+                        <h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">💳 Card Vault</h3>
+                        <p class="text-gray-400 text-xs mb-4">A separate passcode that protects Card details. Card numbers, CVV and every other card detail are encrypted with it before they are saved or synced. Use at least 8 characters, mixing letters and numbers. It cannot be recovered if forgotten.</p>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span id="vault-state" class="text-sm font-medium text-gray-200">Card Vault is not set up</span>
+                            <button id="vault-set-btn" onclick="openVaultSetup()" class="bg-corp-600 hover:bg-corp-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow">Set up passcode</button>
+                            <button id="vault-reset-btn" onclick="resetVault()" class="hidden text-sm font-medium text-red-400 hover:text-red-300 transition px-2 py-2">Reset vault</button>
+                        </div>
+                        <div id="vault-setup-wrap" class="hidden bg-corp-900 border border-corp-700 rounded-xl p-4 mt-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div id="vault-cur-wrap" class="sm:col-span-2"><label class="block text-xs text-gray-400 mb-1">Current vault passcode</label><input id="vault-cur" type="password" autocomplete="off" class="w-full bg-corp-800 border border-corp-600 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
+                                <div><label class="block text-xs text-gray-400 mb-1">New vault passcode</label><input id="vault-new" type="password" autocomplete="new-password" class="w-full bg-corp-800 border border-corp-600 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
+                                <div><label class="block text-xs text-gray-400 mb-1">Confirm new passcode</label><input id="vault-confirm" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')saveVaultSetup()" class="w-full bg-corp-800 border border-corp-600 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
+                            </div>
+                            <p id="vault-setup-err" class="hidden text-red-400 text-xs mt-2 font-medium"></p>
+                            <div class="flex items-center gap-3 mt-4">
+                                <button id="vault-save-btn" onclick="saveVaultSetup()" class="bg-corp-600 hover:bg-corp-500 text-white px-5 py-2 rounded-lg text-sm font-medium transition shadow">Save passcode</button>
+                                <button onclick="cancelVaultSetup()" class="text-sm text-gray-400 hover:text-white transition px-2 py-2">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5 md:p-6">
                         <h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">☁️ Sync</h3>
                         <p class="text-gray-400 text-xs mb-4">Your data is saved to a private Rishab OS folder in your Google Drive.</p>
                         <div class="flex flex-wrap items-center gap-3">
@@ -976,6 +1114,12 @@
                         <p class="text-sm text-gray-400 leading-relaxed">Each friend gets one ledger under Reimbursements on the Financial Dashboard. A green balance means the person owes you, a red balance means you owe the person. When a friend pays for you, record the expense with that friend as the Mode of Payment. When you pay on a friend's behalf, record a Transfer from your account to the friend. When money is settled, record a Transfer in the direction the money moved. Transfers never count as income or expense.</p>
                         <p class="text-sm text-gray-400 leading-relaxed mt-2">For a shared bill, tick Split this bill on an expense. Enter the total, choose who paid, tick who shared it, and split equally, by exact amounts or by shares. Only your share counts as your expense and in your budget. To correct a split, delete it and record it again. Deleting any part removes the whole split and reverses every balance it changed.</p>
                         <div class="mt-3 bg-corp-900 border border-corp-700 rounded-lg p-2.5 text-xs text-gray-400">Example. You pay ₹3,000 for dinner from HDFC, split equally with Bhavesh and Rahul. Your expense is ₹1,000, and each of them owes you ₹1,000.</div>
+                    </div>
+
+                    <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
+                        <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">💳</span><h3 class="font-bold text-white">Card details</h3></div>
+                        <p class="text-sm text-gray-400 leading-relaxed">All your credit and debit cards in one place, each drawn like the real card. First set a vault passcode in Settings, under Card Vault. Every time you open Card details, the vault asks for that passcode, and it locks again as soon as you leave the section or the app locks. Every card detail is encrypted with the passcode before it is saved or synced, so the passcode cannot be recovered if forgotten.</p>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">Add a card with the form at the top and watch the live preview fill in. Choose a background image of the card design, then adjust zoom and position. Tap any card to flip it and see the CVV, customer care number, statement date and payment due date. Privacy Mode masks the number and CVV.</p>
                     </div>
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
@@ -1470,7 +1614,10 @@
         }
 
         function switchTab(tabId) {
-            ['home', 'finance', 'analytics', 'cashflow', 'recurring', 'tasks', 'notes', 'documents', 'settings'].forEach(id => {
+            // Card details: the vault screen goes up first, so nothing of the section is ever seen unlocked.
+            if (tabId === 'cards') { if (!vaultKey) showVaultScreen(); }
+            else if (vaultKey || cardEditId || !document.getElementById('vault-screen').classList.contains('hidden')) vaultLock();
+            ['home', 'finance', 'cards', 'analytics', 'cashflow', 'recurring', 'tasks', 'notes', 'documents', 'settings'].forEach(id => {
                 const sec = document.getElementById(id); if(sec) sec.classList.add('hidden');
                 const navEl = document.getElementById(`nav-${id}`);
                 if(navEl) {
@@ -1485,7 +1632,7 @@
                 else { targetNav.classList.replace('hover:bg-corp-700', 'bg-corp-700'); }
             }
 
-            if(['finance', 'record', 'analytics', 'cashflow', 'recurring'].includes(tabId)) forceOpenAccordion('acc-wealth');
+            if(['finance', 'cards', 'record', 'analytics', 'cashflow', 'recurring'].includes(tabId)) forceOpenAccordion('acc-wealth');
             if(['tasks'].includes(tabId)) forceOpenAccordion('acc-prof');
 
             if(tabId === 'home') { updateGreeting(); renderHomeWidgets(); }
@@ -1496,7 +1643,8 @@
             if(tabId === 'tasks') renderTaskTable();
             if(tabId === 'notes') renderNotesSidebar();
             if(tabId === 'documents') renderDocs();
-            if(tabId === 'settings') renderSettings();
+            if(tabId === 'settings') { renderSettings(); renderVaultSettings(); }
+            if(tabId === 'cards' && vaultKey) renderCards();
             
             // Auto close sidebar on mobile after clicking tab
             if(window.innerWidth <= 768) {
@@ -1511,6 +1659,7 @@
             applyPrivacyUI();
             renderAccounts(); renderRecTable(); renderCashflowAnalytics(); renderHomeWidgets();
             if (typeof renderCashflowReport === 'function') renderCashflowReport();
+            if (vaultKey) { renderCards(); updateCardPreview(); }
             scheduleSave();
         }
         // Keep the eye indicator in step with the privacy state, on toggle and after a refresh.
@@ -4163,6 +4312,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 accounts, transactionsDB, recDB, recCols, tDB, tCols,
                 notesDB, folders, docsDB, userBudget, security, profile,
                 isPrivate, scratchDraft, homeTodos,
+                cardsDB, cardVault,
                 savedAt: new Date().toISOString()
             };
         }
@@ -4170,8 +4320,16 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         // ---------- Sync record ----------
         // The data that matters for sync, in a fixed order and without the savedAt time stamp, so that two
         // identical states always give the same fingerprint. A redraw alone therefore never counts as a change.
-        const CORE_KEYS = ['accounts', 'transactionsDB', 'recDB', 'recCols', 'tDB', 'tCols', 'notesDB', 'folders', 'docsDB', 'userBudget', 'security', 'profile', 'isPrivate', 'scratchDraft', 'homeTodos'];
-        function coreJSON(state) { const o = {}; CORE_KEYS.forEach(k => { if (state && state[k] !== undefined) o[k] = state[k]; }); return JSON.stringify(o); }
+        const CORE_KEYS = ['accounts', 'transactionsDB', 'recDB', 'recCols', 'tDB', 'tCols', 'notesDB', 'folders', 'docsDB', 'userBudget', 'security', 'profile', 'isPrivate', 'scratchDraft', 'homeTodos', 'cardsDB', 'cardVault'];
+        function coreJSON(state) {
+            const o = {};
+            CORE_KEYS.forEach(k => {
+                if (!state || state[k] === undefined) return;
+                if ((k === 'cardsDB' && !(state[k] || []).length) || (k === 'cardVault' && !state[k])) return;   // nothing saved yet
+                o[k] = state[k];
+            });
+            return JSON.stringify(o);
+        }
         // Short fingerprint of a long text (cyrb53). Used only to tell whether two copies of the data are the same.
         function hashStr(str) {
             let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -4218,6 +4376,10 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             if (typeof d.isPrivate === 'boolean') isPrivate = d.isPrivate;
             if (typeof d.scratchDraft === 'string') scratchDraft = d.scratchDraft;
             if (Array.isArray(d.homeTodos)) homeTodos = d.homeTodos;
+            if (Array.isArray(d.cardsDB)) cardsDB = d.cardsDB;
+            if ('cardVault' in d) cardVault = d.cardVault || null;
+            if (typeof refreshVaultCards === 'function' && vaultKey) refreshVaultCards();
+            if (typeof renderVaultSettings === 'function') renderVaultSettings();
             applyPrivacyUI();
             applyScratchDraft();
             renderHomeTodos();
@@ -4271,7 +4433,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             setSyncStatus('Reconnecting...');
             googleAuth(true);
             // Safety net: if the popup is blocked or dismissed and no callback returns, do not stay stuck.
-            setTimeout(() => { if (reconnecting && !useCloud) { reconnecting = false; if (cloudPaused) armAutoReconnect(); } }, 12000);
+            setTimeout(() => { if (reconnecting && !useCloud) { reconnecting = false; hideConnectCurtain(); if (cloudPaused) armAutoReconnect(); } }, 12000);
         }
         // While paused, quietly retry the silent restore every half minute and whenever the app regains focus,
         // so a temporary block clears on its own without needing a tap.
@@ -4290,7 +4452,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             const h = () => {
                 document.removeEventListener('pointerdown', h, true);
                 autoReconnectArmed = false;
-                if (cloudPaused && !useCloud && !locked && !reconnecting) reconnectCloud();
+                if (cloudPaused && !useCloud && !locked && !reconnecting) { if (!everConnected) showConnectCurtain(); reconnectCloud(); }
             };
             document.addEventListener('pointerdown', h, true);
         }
@@ -4574,7 +4736,13 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             tokenClient = google.accounts.oauth2.initTokenClient({
                 client_id: CLIENT_ID,
                 scope: SCOPES,
+                // Called when the Google window could not open or was closed without signing in.
+                error_callback: () => {
+                    hideConnectCurtain();
+                    if (reconnecting) { reconnecting = false; if (cloudPaused) armAutoReconnect(); }
+                },
                 callback: async (res) => {
+                    hideConnectCurtain();
                     reconnecting = false;
                     if (res && res.error) {
                         if (authMode === 'silent') {
@@ -4593,6 +4761,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                         return;
                     }
                     googleToken = res.access_token;
+                    everConnected = true;
                     tokenExpiresAt = Date.now() + (Number(res.expires_in) || 3600) * 1000;
                     cloudPaused = false; silentRetries = 0; stopPausedAutoRetry();
                     localStorage.setItem('rishab_cloud', 'true');
@@ -4869,6 +5038,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             if (!security.pinEnabled || locked) return;
             locked = true;
             clearLastSeen();
+            if (vaultKey || isCardsOpen()) { vaultLock(); if (isCardsOpen()) showVaultScreen(); }
             const ls = document.getElementById('lock-screen');
             if (!ls) return;
             ls.classList.remove('hidden');
@@ -4897,7 +5067,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             // Unlock first, then Google: the unlock counts as the tap Chrome needs, so a paused or
             // expiring Drive connection is renewed straight away.
             const wasCloud = localStorage.getItem('rishab_cloud') === 'true';
-            if (wasCloud && !demoMode && !reconnecting && (!useCloud || cloudPaused || tokenNearExpiry())) reconnectCloud();
+            if (wasCloud && !demoMode && !reconnecting && (!useCloud || cloudPaused || tokenNearExpiry())) { if (!everConnected) showConnectCurtain(); reconnectCloud(); }
             runPendingAction();
         }
 
@@ -5379,6 +5549,419 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 if (!have.has(cat)) { base.splice(insertAt, 0, { cat: cat, emo: '🏷️' }); have.add(cat); }
             });
             return base;
+        }
+
+        // ==========================================================
+        // CARD DETAILS AND CARD VAULT
+        // Every card is stored only in encrypted form (AES 256 GCM). The key is derived from the vault passcode
+        // (PBKDF2, SHA 256) and is held in memory only while Card details is open. Leaving the section, or the
+        // app locking, forgets the key and clears every decrypted detail from the screen.
+        // ==========================================================
+        let cardsDB = [];        // [{ id, iv, ct }], each card encrypted as a whole
+        let cardVault = null;    // { salt, iter, check: { iv, ct } } once a vault passcode is set
+        let vaultKey = null;     // in memory only, while Card details is open
+        let vaultCards = [];     // decrypted cards, in memory only, while Card details is open
+        let vaultBusy = false, vaultWrong = 0, vaultCooldownUntil = 0;
+        let cardEditId = null;
+        let cardFormImg = '';
+        const VAULT_ITER = 310000;
+        const VAULT_CHECK = 'rishab-card-vault-v1';
+        const CARD_COLORS = {
+            midnight: 'linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%)',
+            royal: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #60a5fa 100%)',
+            emerald: 'linear-gradient(135deg, #064e3b 0%, #047857 60%, #34d399 100%)',
+            ruby: 'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 60%, #f87171 100%)',
+            gold: 'linear-gradient(135deg, #78350f 0%, #b45309 50%, #fbbf24 100%)',
+            graphite: 'linear-gradient(135deg, #111827 0%, #374151 60%, #6b7280 100%)',
+            rose: 'linear-gradient(135deg, #831843 0%, #be185d 60%, #f9a8d4 100%)'
+        };
+
+        function b64FromBuf(buf) { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+        function bufFromB64(str) { const s = atob(str); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+        async function vaultDeriveKey(pass, saltHex, iter) {
+            const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+            return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: _hexToBytes(saltHex), iterations: iter || VAULT_ITER, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+        }
+        async function vaultEncrypt(key, obj) {
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+            return { iv: _bytesToHex(iv), ct: b64FromBuf(ct) };
+        }
+        async function vaultDecrypt(key, blob) {
+            const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: _hexToBytes(blob.iv) }, key, bufFromB64(blob.ct));
+            return JSON.parse(new TextDecoder().decode(pt));
+        }
+        function isCardsOpen() { const s = document.getElementById('cards'); return !!s && !s.classList.contains('hidden'); }
+
+        // ----- Vault screen -----
+        function showVaultScreen() {
+            const vs = document.getElementById('vault-screen'); if (!vs) return;
+            const setup = !cardVault;
+            document.getElementById('vault-setup-msg').classList.toggle('hidden', !setup);
+            document.getElementById('vault-unlock-form').classList.toggle('hidden', setup);
+            const inp = document.getElementById('vault-input'); inp.value = ''; inp.disabled = Date.now() < vaultCooldownUntil;
+            const msg = document.getElementById('vault-msg');
+            if (Date.now() >= vaultCooldownUntil) { msg.textContent = 'Enter your vault passcode to view your cards'; msg.classList.remove('text-red-400'); }
+            vs.classList.remove('hidden');
+            if (!setup) { inp.focus(); setTimeout(() => inp.focus(), 50); }
+        }
+        function hideVaultScreen() { const vs = document.getElementById('vault-screen'); if (vs) vs.classList.add('hidden'); }
+        // Forgets the key and wipes every decrypted detail from memory and from the screen.
+        function vaultLock() {
+            vaultKey = null; vaultCards = [];
+            const g = document.getElementById('cards-grid'); if (g) g.innerHTML = '';
+            const c = document.getElementById('cards-count'); if (c) c.textContent = '';
+            resetCardForm(true);
+            hideVaultScreen();
+        }
+        async function unlockVault() {
+            if (vaultBusy || !cardVault) return;
+            if (Date.now() < vaultCooldownUntil) return;
+            const inp = document.getElementById('vault-input'); const msg = document.getElementById('vault-msg'); const btn = document.getElementById('vault-unlock-btn');
+            const pass = inp.value;
+            if (!pass) { inp.focus(); return; }
+            vaultBusy = true; btn.disabled = true; btn.textContent = 'Unlocking...';
+            msg.textContent = 'Checking passcode'; msg.classList.remove('text-red-400');
+            try {
+                const key = await vaultDeriveKey(pass, cardVault.salt, cardVault.iter);
+                const chk = await vaultDecrypt(key, cardVault.check);
+                if (chk !== VAULT_CHECK) throw new Error('Wrong passcode');
+                const list = [];
+                for (const c of cardsDB) { try { const d = await vaultDecrypt(key, c); d.id = c.id; list.push(d); } catch (e) { console.error('A card could not be opened', e); } }
+                inp.value = '';
+                if (!isCardsOpen() || locked) return;   // the section was left meanwhile, so keep nothing
+                vaultKey = key; vaultCards = list; vaultWrong = 0;
+                hideVaultScreen();
+                resetCardForm(true);
+                renderCards();
+            } catch (e) {
+                vaultWrong++;
+                inp.value = '';
+                if (vaultWrong >= 5) {
+                    vaultCooldownUntil = Date.now() + 30000; inp.disabled = true;
+                    const tick = () => {
+                        const left = Math.ceil((vaultCooldownUntil - Date.now()) / 1000);
+                        if (left > 0) { msg.textContent = `Too many attempts. Try again in ${left}s`; msg.classList.add('text-red-400'); setTimeout(tick, 1000); }
+                        else { vaultWrong = 0; inp.disabled = false; msg.textContent = 'Enter your vault passcode to view your cards'; msg.classList.remove('text-red-400'); inp.focus(); }
+                    };
+                    tick();
+                } else { msg.textContent = 'Incorrect passcode, please try again'; msg.classList.add('text-red-400'); inp.focus(); }
+            } finally { vaultBusy = false; btn.disabled = false; btn.textContent = 'Unlock vault'; }
+        }
+        function vaultForgot() {
+            showConfirm('The vault passcode cannot be recovered, because your cards are encrypted with it. You can reset the vault in Settings, under Card Vault. Resetting permanently deletes the saved cards, and you can then set a new passcode and add them again.', { title: 'Forgot vault passcode', confirmLabel: 'Open Settings', onConfirm: () => switchTab('settings') });
+        }
+        // If another device's changes arrive while the vault is open, decrypt the updated list again.
+        async function refreshVaultCards() {
+            if (!vaultKey) return;
+            const key = vaultKey; const list = [];
+            try {
+                const chk = cardVault ? await vaultDecrypt(key, cardVault.check) : null;
+                if (chk !== VAULT_CHECK) throw new Error('Vault changed');
+                for (const c of cardsDB) { try { const d = await vaultDecrypt(key, c); d.id = c.id; list.push(d); } catch (e) {} }
+                if (vaultKey !== key) return;
+                vaultCards = list; renderCards();
+            } catch (e) { vaultLock(); if (isCardsOpen()) showVaultScreen(); }
+        }
+
+        // ----- Settings: set up, change or reset the vault passcode -----
+        function renderVaultSettings() {
+            const st = document.getElementById('vault-state'); if (!st) return;
+            st.textContent = cardVault ? `Card Vault is ON, ${cardsDB.length} ${cardsDB.length === 1 ? 'card' : 'cards'} saved` : 'Card Vault is not set up';
+            document.getElementById('vault-set-btn').textContent = cardVault ? 'Change passcode' : 'Set up passcode';
+            document.getElementById('vault-reset-btn').classList.toggle('hidden', !cardVault);
+        }
+        function openVaultSetup() {
+            const w = document.getElementById('vault-setup-wrap'); if (!w) return;
+            w.classList.remove('hidden');
+            document.getElementById('vault-cur-wrap').classList.toggle('hidden', !cardVault);
+            ['vault-cur', 'vault-new', 'vault-confirm'].forEach(id => { document.getElementById(id).value = ''; });
+            document.getElementById('vault-setup-err').classList.add('hidden');
+            setTimeout(() => document.getElementById(cardVault ? 'vault-cur' : 'vault-new').focus(), 30);
+        }
+        function cancelVaultSetup() {
+            ['vault-cur', 'vault-new', 'vault-confirm'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            const w = document.getElementById('vault-setup-wrap'); if (w) w.classList.add('hidden');
+        }
+        async function saveVaultSetup() {
+            const err = document.getElementById('vault-setup-err'); const btn = document.getElementById('vault-save-btn');
+            const showErr = t => { err.textContent = t; err.classList.remove('hidden'); };
+            const cur = document.getElementById('vault-cur').value, nw = document.getElementById('vault-new').value, cf = document.getElementById('vault-confirm').value;
+            err.classList.add('hidden');
+            if (nw.length < 8) return showErr('The passcode needs at least 8 characters.');
+            if (!/[A-Za-z]/.test(nw) || !/[0-9]/.test(nw)) return showErr('Please mix letters and numbers in the passcode.');
+            if (nw !== cf) return showErr('The two new passcodes do not match.');
+            btn.disabled = true; btn.textContent = 'Saving...';
+            try {
+                let plain = [];
+                if (cardVault) {
+                    if (!cur) { showErr('Enter your current vault passcode.'); return; }
+                    let oldKey;
+                    try { oldKey = await vaultDeriveKey(cur, cardVault.salt, cardVault.iter); if (await vaultDecrypt(oldKey, cardVault.check) !== VAULT_CHECK) throw 0; }
+                    catch (e) { showErr('The current passcode is incorrect.'); return; }
+                    for (const c of cardsDB) plain.push({ id: c.id, data: await vaultDecrypt(oldKey, c) });
+                }
+                const salt = _randHex(16);
+                const key = await vaultDeriveKey(nw, salt, VAULT_ITER);
+                const check = await vaultEncrypt(key, VAULT_CHECK);
+                const enc = [];
+                for (const p of plain) enc.push(Object.assign({ id: p.id }, await vaultEncrypt(key, p.data)));
+                const changed = !!cardVault;
+                cardVault = { salt, iter: VAULT_ITER, check };
+                cardsDB = enc;
+                vaultLock();
+                cancelVaultSetup(); renderVaultSettings();
+                scheduleSave();
+                showToast(changed ? 'Vault passcode changed. Your cards were encrypted again with the new passcode.' : 'Card Vault is ready. Open Card details to add your cards.', 'success');
+            } catch (e) { console.error('Vault setup error', e); showErr('Something went wrong. Please try again.'); }
+            finally { btn.disabled = false; btn.textContent = 'Save passcode'; }
+        }
+        function resetVault() {
+            showConfirm(`Reset the Card Vault? This permanently deletes ${cardsDB.length} saved ${cardsDB.length === 1 ? 'card' : 'cards'} on every device. Use this only if the passcode is forgotten.`, { title: 'Reset Card Vault', confirmLabel: 'Delete cards and reset', danger: true, onConfirm: () => {
+                cardsDB = []; cardVault = null; vaultLock(); cancelVaultSetup(); renderVaultSettings(); scheduleSave();
+                showToast('Card Vault reset. Set a new passcode to add cards again.', 'info');
+            } });
+        }
+
+        // ----- Card helpers -----
+        function cardDigits(v) { return String(v || '').replace(/\D/g, ''); }
+        function detectNetwork(d) {
+            if (/^3[47]/.test(d)) return 'American Express';
+            if (/^(60|65|81|82|508|353|356)/.test(d)) return 'RuPay';
+            if (/^4/.test(d)) return 'Visa';
+            if (/^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(d)) return 'Mastercard';
+            if (/^3(0[0-5]|[689])/.test(d)) return 'Diners Club';
+            if (/^(6011|64[4-9])/.test(d)) return 'Discover';
+            if (/^35/.test(d)) return 'JCB';
+            return '';
+        }
+        // Standard checksum printed into every card number; catches most typing mistakes.
+        function luhnOk(d) {
+            if (d.length < 12) return false;
+            let sum = 0, alt = false;
+            for (let i = d.length - 1; i >= 0; i--) { let n = +d[i]; if (alt) { n *= 2; if (n > 9) n -= 9; } sum += n; alt = !alt; }
+            return sum % 10 === 0;
+        }
+        function formatCardNumber(d, network) {
+            if (network === 'American Express' || /^3[47]/.test(d)) return [d.slice(0, 4), d.slice(4, 10), d.slice(10, 15)].filter(Boolean).join(' ');
+            return (d.match(/.{1,4}/g) || []).join(' ');
+        }
+        function ordinalDay(n) { n = Number(n); if (!n) return ''; const s = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'); return n + s; }
+
+        // ----- The card face and back -----
+        function cardHTML(c, opts) {
+            opts = opts || {};
+            const d = cardDigits(c.number);
+            const net = c.network || detectNetwork(d);
+            let num = d ? formatCardNumber(d, net) : '•••• •••• •••• ••••';
+            if (isPrivate && d) num = formatCardNumber(d.replace(/\d(?=\d{4})/g, '•'), net);
+            const cvv = c.cvv ? (isPrivate ? '•'.repeat(c.cvv.length) : esc(c.cvv)) : '•••';
+            const txt = c.text === 'dark' ? 'cc-dark' : 'cc-light';
+            const bgCol = CARD_COLORS[c.color] || CARD_COLORS.midnight;
+            const z = (Number(c.imgZoom) || 100) / 100, x = c.imgX != null ? c.imgX : 50, y = c.imgY != null ? c.imgY : 50;
+            const img = c.img ? `<img class="cc-bg" alt="" src="${c.img}" style="object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%">` : '';
+            const backImg = c.img ? `<img class="cc-bg" alt="" src="${c.img}" style="object-position:${x}% ${y}%;transform:scale(${z * 1.15});transform-origin:${x}% ${y}%;filter:blur(6px) brightness(.45)">` : '';
+            const shade = c.img && c.shade !== false ? '<div class="cc-shade"></div>' : '';
+            const credit = (c.type || 'Credit') === 'Credit';
+            const tel = cardDigits(c.helpline);
+            const help = c.helpline ? (tel ? `<a href="tel:${tel}" onclick="event.stopPropagation()" class="underline decoration-dotted">${esc(c.helpline)}</a>` : esc(c.helpline)) : 'Not added';
+            const line = (label, val) => `<div class="flex items-baseline justify-between gap-2"><span class="cc-small">${label}</span><span style="font-size:clamp(10px,3.4cqw,14px);font-weight:600">${val}</span></div>`;
+            const front = `<div class="cc-face cc-front" style="background:${bgCol}">${img}${shade}
+                <div class="cc-content ${txt}">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0"><div class="cc-bank truncate">${esc(c.bank || 'Bank name')}</div><div class="cc-small truncate" style="text-transform:none;letter-spacing:.04em">${esc(c.name || 'Card name')}</div></div>
+                        <div class="cc-small text-right shrink-0">${esc(c.type || 'Credit')}</div>
+                    </div>
+                    <div><div class="cc-chip"></div></div>
+                    <div class="cc-num">${num}</div>
+                    <div class="flex items-end justify-between gap-3">
+                        <div class="min-w-0 flex-1"><div class="cc-small" style="font-size:clamp(7px,2cqw,9px)">Card holder</div><div class="cc-name">${esc(c.holder || 'Your name')}</div></div>
+                        <div class="shrink-0 text-center"><div class="cc-small" style="font-size:clamp(7px,2cqw,9px)">Valid thru</div><div class="cc-name font-mono">${esc(c.expiry || 'MM/YY')}</div></div>
+                        <div class="shrink-0 text-right cc-small" style="font-weight:700;opacity:.95">${esc(net || '')}</div>
+                    </div>
+                </div></div>`;
+            const back = `<div class="cc-face cc-back" style="background:${bgCol}">${backImg}
+                <div class="cc-stripe"></div>
+                <div class="cc-sign"><div class="cc-sign-strip"></div><div class="cc-cvv" title="CVV">${cvv}</div></div>
+                <div class="cc-light" style="position:absolute;left:6.5%;right:6.5%;top:56%;bottom:6%;display:flex;flex-direction:column;justify-content:space-between">
+                    ${line('Customer care', help)}
+                    ${credit ? line('Statement date', c.stmtDay ? ordinalDay(c.stmtDay) + ' of every month' : 'Not added') : ''}
+                    ${credit ? line('Payment due', c.dueDay ? ordinalDay(c.dueDay) + ' of every month' : 'Not added') : ''}
+                    <div class="cc-small" style="text-align:right;opacity:.7">${esc(c.bank || '')} ${esc(c.name || '')}</div>
+                </div></div>`;
+            return `<div class="cc-scene${opts.flipped ? ' flipped' : ''}" onclick="this.classList.toggle('flipped')" ${opts.id ? `data-card="${esc(opts.id)}"` : ''}><div class="cc-inner">${front}${back}</div></div>`;
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('cards-grid'); if (!grid) return;
+            if (!vaultKey) { grid.innerHTML = ''; return; }
+            const cnt = document.getElementById('cards-count'); if (cnt) cnt.textContent = vaultCards.length ? `(${vaultCards.length})` : '';
+            if (!vaultCards.length) { grid.innerHTML = `<div class="col-span-full text-sm text-gray-500 italic py-6">No cards yet. Add your first card using the form above.</div>`; return; }
+            const order = { Credit: 0, Debit: 1, Prepaid: 2, Forex: 3 };
+            const list = vaultCards.slice().sort((a, b) => (order[a.type] ?? 9) - (order[b.type] ?? 9) || String(a.bank).localeCompare(String(b.bank)));
+            grid.innerHTML = list.map(c => `<div class="w-full flex flex-col items-center gap-2">${cardHTML(c, { id: c.id })}
+                <div class="flex items-center gap-4 text-xs"><button onclick="editCard('${esc(c.id)}')" class="text-gray-400 hover:text-white transition">✏️ Edit</button><button onclick="deleteCard('${esc(c.id)}')" class="text-gray-400 hover:text-red-400 transition">🗑️ Delete</button></div></div>`).join('');
+        }
+
+        // ----- The add and edit form -----
+        function fillDaySelect(id) {
+            const el = document.getElementById(id); if (!el || el.options.length) return;
+            el.innerHTML = '<option value="">Select day</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${ordinalDay(i + 1)} of every month</option>`).join('');
+        }
+        function readCardForm() {
+            const v = id => document.getElementById(id).value;
+            const d = cardDigits(v('cf-number'));
+            return {
+                bank: v('cf-bank').trim(), name: v('cf-name').trim(), type: v('cf-type'),
+                network: v('cf-network') || detectNetwork(d), number: d,
+                holder: v('cf-holder').trim().toUpperCase(), expiry: v('cf-expiry').trim(), cvv: v('cf-cvv'),
+                helpline: v('cf-helpline').trim(), stmtDay: v('cf-stmt'), dueDay: v('cf-due'),
+                img: cardFormImg, imgZoom: Number(v('cf-zoom')) || 100, imgX: Number(v('cf-posx')), imgY: Number(v('cf-posy')),
+                shade: document.getElementById('cf-shade').checked, text: v('cf-text'), color: v('cf-color')
+            };
+        }
+        function updateCardPreview() {
+            const pv = document.getElementById('cf-preview'); if (!pv) return;
+            if (!vaultKey) { pv.innerHTML = ''; return; }
+            const wasFlipped = !!pv.querySelector('.cc-scene.flipped');
+            pv.innerHTML = cardHTML(readCardForm(), { flipped: wasFlipped });
+            document.getElementById('cf-img-controls').classList.toggle('hidden', !cardFormImg);
+            document.getElementById('cf-img-remove').classList.toggle('hidden', !cardFormImg);
+        }
+        function onCardTypeChange() { document.getElementById('cf-cycle-wrap').classList.toggle('hidden', document.getElementById('cf-type').value !== 'Credit'); updateCardPreview(); }
+        function onCardNumberInput() {
+            const el = document.getElementById('cf-number');
+            const d = cardDigits(el.value).slice(0, 19);
+            const net = document.getElementById('cf-network');
+            const auto = detectNetwork(d);
+            if (!net.dataset.manual) net.value = auto || '';
+            el.value = formatCardNumber(d, net.value || auto);
+            const note = document.getElementById('cf-number-note');
+            if (d.length >= 12 && !luhnOk(d)) { note.textContent = 'This number does not pass the standard card check. Please verify it.'; note.className = 'text-[11px] mt-1 text-yellow-400'; }
+            else if (d.length >= 12) { note.textContent = (auto ? auto + ' card number' : 'Card number') + ' looks valid.'; note.className = 'text-[11px] mt-1 text-green-400'; }
+            else { note.textContent = ''; }
+            updateCardPreview();
+        }
+        function onCardExpiryInput() {
+            const el = document.getElementById('cf-expiry');
+            let d = cardDigits(el.value).slice(0, 4);
+            el.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+            updateCardPreview();
+        }
+        function onCardImage(input) {
+            const f = input.files && input.files[0]; input.value = '';
+            if (!f) return;
+            if (!/^image\//.test(f.type)) { showToast('Please choose an image file.', 'warning'); return; }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const im = new Image();
+                im.onload = () => {
+                    // Resize to at most 1100 pixels on the longer side and compress, so sync stays light.
+                    const max = 1100, r = Math.min(1, max / Math.max(im.width, im.height));
+                    const cv = document.createElement('canvas'); cv.width = Math.round(im.width * r); cv.height = Math.round(im.height * r);
+                    const cx = cv.getContext('2d'); cx.fillStyle = '#1f2937'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height);
+                    let out = cv.toDataURL('image/jpeg', 0.85);
+                    if (out.length > 300000) out = cv.toDataURL('image/jpeg', 0.7);
+                    cardFormImg = out;
+                    document.getElementById('cf-zoom').value = 100; document.getElementById('cf-posx').value = 50; document.getElementById('cf-posy').value = 50;
+                    updateCardPreview();
+                };
+                im.onerror = () => showToast('That image could not be read. Please try another file.', 'warning');
+                im.src = reader.result;
+            };
+            reader.readAsDataURL(f);
+        }
+        function removeCardImage() { cardFormImg = ''; updateCardPreview(); }
+        function resetCardForm(silent) {
+            cardEditId = null; cardFormImg = '';
+            ['cf-bank', 'cf-name', 'cf-number', 'cf-holder', 'cf-expiry', 'cf-cvv', 'cf-helpline'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            fillDaySelect('cf-stmt'); fillDaySelect('cf-due');
+            set('cf-type', 'Credit'); set('cf-network', ''); set('cf-stmt', ''); set('cf-due', ''); set('cf-zoom', 100); set('cf-posx', 50); set('cf-posy', 50); set('cf-text', 'light'); set('cf-color', 'midnight');
+            const net = document.getElementById('cf-network'); if (net) delete net.dataset.manual;
+            const sh = document.getElementById('cf-shade'); if (sh) sh.checked = true;
+            const note = document.getElementById('cf-number-note'); if (note) note.textContent = '';
+            const cyc = document.getElementById('cf-cycle-wrap'); if (cyc) cyc.classList.remove('hidden');
+            const t = document.getElementById('cf-title'); if (t) t.textContent = '➕ Add a card';
+            const sb = document.getElementById('cf-save'); if (sb) sb.textContent = 'Add card';
+            const cb = document.getElementById('cf-cancel'); if (cb) cb.classList.add('hidden');
+            const ic = document.getElementById('cf-img-controls'); if (ic) ic.classList.add('hidden');
+            const ir = document.getElementById('cf-img-remove'); if (ir) ir.classList.add('hidden');
+            updateCardPreview();
+        }
+        function editCard(id) {
+            const c = vaultCards.find(x => x.id === id); if (!c || !vaultKey) return;
+            resetCardForm(true);
+            cardEditId = id; cardFormImg = c.img || '';
+            const set = (k, v) => { const el = document.getElementById(k); if (el) el.value = v == null ? '' : v; };
+            set('cf-bank', c.bank); set('cf-name', c.name); set('cf-type', c.type || 'Credit'); set('cf-holder', c.holder); set('cf-expiry', c.expiry); set('cf-cvv', c.cvv); set('cf-helpline', c.helpline);
+            set('cf-stmt', c.stmtDay || ''); set('cf-due', c.dueDay || ''); set('cf-zoom', c.imgZoom || 100); set('cf-posx', c.imgX != null ? c.imgX : 50); set('cf-posy', c.imgY != null ? c.imgY : 50);
+            set('cf-text', c.text || 'light'); set('cf-color', c.color || 'midnight');
+            const net = document.getElementById('cf-network'); net.value = c.network || ''; if (c.network && c.network !== detectNetwork(cardDigits(c.number))) net.dataset.manual = '1';
+            document.getElementById('cf-shade').checked = c.shade !== false;
+            document.getElementById('cf-number').value = c.number || '';
+            onCardNumberInput(); onCardTypeChange();
+            document.getElementById('cf-title').textContent = '✏️ Edit card';
+            document.getElementById('cf-save').textContent = 'Update card';
+            document.getElementById('cf-cancel').classList.remove('hidden');
+            const sec = document.getElementById('cf-title'); if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        async function saveCard() {
+            if (!vaultKey) { showVaultScreen(); return; }
+            const c = readCardForm();
+            if (!c.bank && !c.name) { showToast('Enter the bank or the card name.', 'warning'); return; }
+            if (c.number && (c.number.length < 12 || c.number.length > 19)) { showToast('A card number has 12 to 19 digits.', 'warning'); return; }
+            if (c.expiry && !/^(0[1-9]|1[0-2])\/\d{2}$/.test(c.expiry)) { showToast('Enter the expiry as MM/YY, for example 08/29.', 'warning'); return; }
+            if (c.cvv && !/^\d{3,4}$/.test(c.cvv)) { showToast('The CVV has 3 or 4 digits.', 'warning'); return; }
+            if (c.type !== 'Credit') { c.stmtDay = ''; c.dueDay = ''; }
+            const doSave = async () => {
+                const key = vaultKey; if (!key) return;
+                const blob = await vaultEncrypt(key, c);
+                if (vaultKey !== key) return;
+                if (cardEditId) {
+                    const i = cardsDB.findIndex(x => x.id === cardEditId);
+                    const rec = Object.assign({ id: cardEditId }, blob);
+                    if (i !== -1) cardsDB[i] = rec; else cardsDB.push(rec);
+                    const j = vaultCards.findIndex(x => x.id === cardEditId);
+                    if (j !== -1) vaultCards[j] = Object.assign({}, c, { id: cardEditId });
+                    showToast('Card updated.', 'success');
+                } else {
+                    const id = 'card_' + Date.now();
+                    cardsDB.push(Object.assign({ id }, blob));
+                    vaultCards.push(Object.assign({}, c, { id }));
+                    showToast('Card added.', 'success');
+                }
+                resetCardForm(true); renderCards(); scheduleSave();
+            };
+            if (c.number && !luhnOk(c.number)) {
+                showConfirm('This card number does not pass the standard card check, so it may have a typing mistake. Save it anyway?', { title: 'Check the card number', confirmLabel: 'Save anyway', onConfirm: doSave });
+                return;
+            }
+            await doSave();
+        }
+        function deleteCard(id) {
+            const c = vaultCards.find(x => x.id === id); if (!c) return;
+            showConfirm(`Delete ${[c.bank, c.name].filter(Boolean).join(' ') || 'this card'} from Card details? This removes it on every device.`, { title: 'Delete card', confirmLabel: 'Delete', danger: true, onConfirm: () => {
+                cardsDB = cardsDB.filter(x => x.id !== id); vaultCards = vaultCards.filter(x => x.id !== id);
+                if (cardEditId === id) resetCardForm(true);
+                renderCards(); scheduleSave(); showToast('Card deleted.', 'success');
+            } });
+        }
+
+        // ----- Google window cover at start -----
+        // On a desktop, Google's sign in opens as a small window and the workspace would show around it.
+        // This cover hides the workspace until Google answers, or until you choose to continue without it.
+        let everConnected = false;
+        let curtainTimer = null;
+        function showConnectCurtain() {
+            const c = document.getElementById('connect-curtain'); if (!c) return;
+            c.classList.remove('hidden');
+            if (curtainTimer) clearTimeout(curtainTimer);
+            curtainTimer = setTimeout(hideConnectCurtain, 20000);   // never leave the cover up indefinitely
+        }
+        function hideConnectCurtain() {
+            if (curtainTimer) { clearTimeout(curtainTimer); curtainTimer = null; }
+            const c = document.getElementById('connect-curtain'); if (c) c.classList.add('hidden');
         }
 
         // Inline edits that do not redraw the screen are saved as soon as they are committed. If nothing actually
