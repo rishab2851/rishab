@@ -185,6 +185,57 @@
         
         #note-editor { font-family: ui-sans-serif, system-ui, sans-serif; min-height: 50vh; }
         #note-editor:focus { outline: none; }
+        /* ===== Figures line up like a printed ledger ===== */
+        body, input, select, textarea, button, td, th { font-variant-numeric: tabular-nums; }
+
+        /* ===== One set of status colours everywhere: overdue red, due amber, upcoming blue, done green ===== */
+        .st-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; line-height: 1.6; padding: 0 8px; border-radius: 999px; white-space: nowrap; }
+        .st-overdue { color: #f87171; background: rgba(248,113,113,.14); }
+        .st-due { color: #fbbf24; background: rgba(251,191,36,.14); }
+        .st-upcoming { color: #60a5fa; background: rgba(96,165,250,.14); }
+        .st-done { color: #4ade80; background: rgba(74,222,128,.14); }
+        [data-theme="light"] .st-overdue { color: #c0392b; background: rgba(192,57,43,.10); }
+        [data-theme="light"] .st-due { color: #a16207; background: rgba(161,98,7,.12); }
+        [data-theme="light"] .st-upcoming { color: #2563eb; background: rgba(37,99,235,.10); }
+        [data-theme="light"] .st-done { color: #15803d; background: rgba(21,128,61,.12); }
+
+        /* ===== Current, Upcoming, Completed, All tabs ===== */
+        .view-tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: rgb(156 163 175); transition: background .15s, color .15s; white-space: nowrap; }
+        .view-tab:hover { color: rgb(229 231 235); background: rgb(var(--corp-700) / .6); }
+        .view-tab.active { background: rgb(var(--corp-600)); color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+        .view-count { font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 999px; background: rgb(var(--corp-900) / .55); }
+        .view-tab.active .view-count { background: rgba(255,255,255,.22); }
+        [data-theme="light"] .view-tab { color: #4b5563; }
+        [data-theme="light"] .view-tab:hover { color: #111827; }
+        [data-theme="light"] .view-tab.active { color: #fff; }
+        .month-chev { display: inline-block; transition: transform .2s; font-size: 10px; }
+        .month-chev.open { transform: rotate(90deg); }
+
+        /* ===== Small moments of reward ===== */
+        @keyframes tickPop { 0% { transform: translate(-50%,-50%) scale(.3); opacity: 0; } 30% { opacity: 1; transform: translate(-50%,-50%) scale(1.12); } 100% { transform: translate(-50%,-50%) scale(1.55); opacity: 0; } }
+        .tick-burst { position: fixed; z-index: 158; width: 40px; height: 40px; border-radius: 999px; background: #22c55e; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; pointer-events: none; animation: tickPop .7s ease-out forwards; box-shadow: 0 0 0 6px rgba(34,197,94,.25); }
+        @media (prefers-reduced-motion: reduce) { .tick-burst { display: none; } .month-chev, .view-tab { transition: none; } }
+
+        /* ===== Bottom navigation on phones ===== */
+        .bnav { padding-bottom: env(safe-area-inset-bottom); }
+        .bnav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 0 6px; font-size: 11px; font-weight: 500; color: rgb(156 163 175); }
+        .bnav-btn .bnav-ico { font-size: 19px; line-height: 1; filter: grayscale(.6); opacity: .8; transition: transform .15s; }
+        .bnav-btn.active { color: rgb(var(--corp-400)); font-weight: 700; }
+        .bnav-btn.active .bnav-ico { filter: none; opacity: 1; transform: translateY(-1px) scale(1.08); }
+        @media (max-width: 767px) { #demo-banner { bottom: 84px !important; } }
+
+        /* ===== Accent colour (Settings, Appearance). Only the highlight shades change; surfaces stay as they are. ===== */
+        html[data-accent="emerald"] { --corp-600: 5 150 105; --corp-500: 16 185 129; --corp-400: 52 211 153; --corp-300: 110 231 183; }
+        html[data-accent="violet"]  { --corp-600: 109 40 217; --corp-500: 124 58 237; --corp-400: 167 139 250; --corp-300: 196 181 253; }
+        html[data-accent="amber"]   { --corp-600: 180 83 9; --corp-500: 217 119 6; --corp-400: 251 191 36; --corp-300: 252 211 77; }
+        html[data-accent="rose"]    { --corp-600: 190 18 60; --corp-500: 225 29 72; --corp-400: 251 113 133; --corp-300: 253 164 175; }
+        html[data-accent="teal"]    { --corp-600: 15 118 110; --corp-500: 13 148 136; --corp-400: 45 212 191; --corp-300: 94 234 212; }
+        html[data-accent="emerald"][data-theme="light"] { --corp-600: 4 120 87; --corp-500: 5 150 105; --corp-400: 4 120 87; --corp-300: 6 95 70; }
+        html[data-accent="violet"][data-theme="light"]  { --corp-600: 109 40 217; --corp-500: 124 58 237; --corp-400: 91 33 182; --corp-300: 109 40 217; }
+        html[data-accent="amber"][data-theme="light"]   { --corp-600: 180 83 9; --corp-500: 217 119 6; --corp-400: 146 64 14; --corp-300: 180 83 9; }
+        html[data-accent="rose"][data-theme="light"]    { --corp-600: 190 18 60; --corp-500: 225 29 72; --corp-400: 159 18 57; --corp-300: 190 18 60; }
+        html[data-accent="teal"][data-theme="light"]    { --corp-600: 15 118 110; --corp-500: 13 148 136; --corp-400: 17 94 89; --corp-300: 15 118 110; }
+
         /* ===== Card details: realistic card faces with a 3D flip ===== */
         .cc-scene { width: 100%; max-width: 380px; aspect-ratio: 85.6 / 54; perspective: 1200px; cursor: pointer; }
         .cc-inner { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
@@ -257,6 +308,8 @@
                     resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
                 }
                 document.documentElement.setAttribute('data-theme', resolved);
+                var accent = localStorage.getItem('rishab_accent');
+                if (accent && accent !== 'blue') document.documentElement.setAttribute('data-accent', accent);
             } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
@@ -373,14 +426,18 @@
         
         <div class="md:hidden fixed top-0 left-0 w-full bg-corp-800 border-b border-corp-700 p-4 flex justify-between items-center z-40">
             <h1 class="text-lg font-bold text-white">Rishab OS</h1>
+            <div class="flex items-center gap-5">
+            <button onclick="openQuickJump()" class="text-white text-lg leading-none" aria-label="Quick jump">🔍</button>
             <button onclick="toggleMobileSidebar()" class="text-white focus:outline-none">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
+            </div>
         </div>
 
         <aside id="sidebar" class="w-64 bg-corp-800 border-r border-corp-700 flex flex-col flex-shrink-0 z-50 overflow-y-auto absolute md:relative h-full transition-transform duration-300 mobile-sidebar-hidden md:translate-x-0 mt-[60px] md:mt-0 pb-[210px] md:pb-[200px]">
             <div class="p-5 pb-2 hidden md:block">
                 <h1 class="text-xl font-bold text-white tracking-wide">Rishab OS</h1>
+                <button onclick="openQuickJump()" class="mt-4 w-full flex items-center gap-2 text-sm text-gray-400 bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 hover:text-white hover:border-corp-500 transition" title="Quick jump (Ctrl K)"><span>🔍</span><span class="flex-1 text-left">Quick jump</span><kbd class="text-[10px] font-sans border border-corp-700 rounded px-1.5 py-0.5">Ctrl K</kbd></button>
             </div>
             
             <nav class="flex flex-col gap-1 p-3 flex-1 select-none pb-36">
@@ -399,7 +456,6 @@
                     <div id="acc-wealth" class="flex flex-col ml-7 mt-1 border-l border-corp-700 pl-2 gap-1 hidden">
                         <button onclick="switchTab('finance')" id="nav-finance" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Financial Dashboard</button>
                         <button onclick="switchTab('cards')" id="nav-cards" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Card details</button>
-                        <button onclick="openRecord()" id="nav-record" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Record Transactions</button>
                         <button onclick="switchTab('analytics')" id="nav-analytics" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Transactions</button>
                         <button onclick="switchTab('cashflow')" id="nav-cashflow" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Cashflow Analytics</button>
                         <button onclick="switchTab('recurring')" id="nav-recurring" class="text-left px-3 py-1.5 rounded hover:bg-corp-700 transition text-gray-400 text-sm hover:text-gray-200">Recurring Tracker</button>
@@ -460,7 +516,7 @@
 
         <div id="sidebar-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
 
-        <main class="flex-1 overflow-y-auto overflow-x-hidden w-full relative bg-corp-900 pt-[60px] md:pt-0">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden w-full relative bg-corp-900 pt-[60px] pb-[76px] md:pt-0 md:pb-0">
 
             <section id="home" class="block w-full max-w-6xl p-4 md:p-10 mx-auto">
                 <h2 id="home-greeting" class="text-3xl md:text-4xl font-bold mb-6 text-white tracking-tight">Good morning.</h2>
@@ -787,6 +843,13 @@
                         <button type="submit" class="w-full md:w-auto bg-corp-600 hover:bg-corp-500 text-white px-5 py-2 rounded-lg text-sm font-medium h-[38px] shadow transition">Add</button>
                     </form>
                 </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div id="rec-views" class="inline-flex flex-wrap gap-1 bg-corp-800 border border-corp-700 rounded-xl p-1 shadow"></div>
+                    <div id="rec-month-ctl" class="hidden flex items-center gap-2 text-xs">
+                        <button onclick="setAllMonths('rec', true)" class="text-gray-300 hover:text-white bg-corp-800 border border-corp-700 rounded-lg px-3 py-1.5 transition">Expand all</button>
+                        <button onclick="setAllMonths('rec', false)" class="text-gray-300 hover:text-white bg-corp-800 border border-corp-700 rounded-lg px-3 py-1.5 transition">Collapse all</button>
+                    </div>
+                </div>
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 bg-corp-800 p-3 rounded-xl border border-corp-700 shadow gap-3">
                     <div class="flex items-center gap-4 px-2 w-full sm:w-1/2 bg-corp-900 rounded-lg p-2 border border-corp-700"><span class="text-gray-400 text-sm">🔍</span><input type="text" id="rec-search-filter" placeholder="Filter by tags, type, bill..." onkeyup="renderRecTable()" class="bg-transparent border-none focus:outline-none text-sm text-white w-full"></div>
                     <div class="flex flex-wrap gap-2 w-full sm:w-auto">
@@ -816,6 +879,13 @@
                         <div class="w-full md:w-20 flex items-center justify-start md:justify-center pb-2"><label class="flex items-center gap-2 cursor-pointer text-sm text-gray-300"><input type="checkbox" id="task-recurring" class="w-4 h-4 accent-corp-500 rounded bg-corp-900 border-corp-700"> Recur</label></div>
                         <button type="submit" class="w-full md:w-auto bg-corp-600 hover:bg-corp-500 text-white px-5 py-2 rounded-lg text-sm font-medium transition h-[38px] shadow">Add</button>
                     </form>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div id="task-views" class="inline-flex flex-wrap gap-1 bg-corp-800 border border-corp-700 rounded-xl p-1 shadow"></div>
+                    <div id="task-month-ctl" class="hidden flex items-center gap-2 text-xs">
+                        <button onclick="setAllMonths('task', true)" class="text-gray-300 hover:text-white bg-corp-800 border border-corp-700 rounded-lg px-3 py-1.5 transition">Expand all</button>
+                        <button onclick="setAllMonths('task', false)" class="text-gray-300 hover:text-white bg-corp-800 border border-corp-700 rounded-lg px-3 py-1.5 transition">Collapse all</button>
+                    </div>
                 </div>
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 bg-corp-800 p-3 rounded-xl border border-corp-700 shadow gap-3">
                     <div class="flex items-center gap-4 px-2 w-full sm:w-1/2 bg-corp-900 rounded-lg p-2 border border-corp-700"><span class="text-gray-400 text-sm">🔍</span><input type="text" id="task-search-filter" placeholder="Filter tasks, tags, clients..." onkeyup="renderTaskTable()" class="bg-transparent border-none focus:outline-none text-sm text-white w-full"></div>
@@ -919,6 +989,11 @@
                             <button onclick="setThemeMode('dark')" id="thm-dark" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 transition">🌙 Dark</button>
                             <button onclick="setThemeMode('system')" id="thm-system" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 transition">💻 System</button>
                         </div>
+                        <div class="mt-5">
+                            <label class="block text-xs text-gray-400 mb-2 font-bold tracking-wide uppercase">Accent colour</label>
+                            <div id="accent-picker" class="flex flex-wrap gap-3"></div>
+                            <p class="text-[11px] text-gray-500 mt-2">Sets the colour of buttons, links, highlights and progress rings. Saved on this device, like the theme.</p>
+                        </div>
                     </div>
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5 md:p-6">
@@ -1016,10 +1091,31 @@
 
         </main>
 
+        <nav id="bottom-nav" class="bnav md:hidden fixed bottom-0 inset-x-0 z-40 bg-corp-800 border-t border-corp-700 grid grid-cols-5 shadow-2xl" aria-label="Main sections">
+            <button id="bnav-home" class="bnav-btn" onclick="switchTab('home')"><span class="bnav-ico">🏠</span>Home</button>
+            <button id="bnav-wealth" class="bnav-btn" onclick="switchTab('finance')"><span class="bnav-ico">💰</span>Wealth</button>
+            <button id="bnav-tasks" class="bnav-btn" onclick="switchTab('tasks')"><span class="bnav-ico">✅</span>Tasks</button>
+            <button id="bnav-cards" class="bnav-btn" onclick="switchTab('cards')"><span class="bnav-ico">💳</span>Cards</button>
+            <button id="bnav-more" class="bnav-btn" onclick="toggleMobileSidebar()"><span class="bnav-ico">☰</span>More</button>
+        </nav>
+
         <button id="fab-record" onclick="openRecord()" title="Record a transaction" aria-label="Record a transaction"
-            class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-corp-600 hover:bg-corp-500 active:scale-95 text-white shadow-2xl flex items-center justify-center transition">
+            class="fixed bottom-[88px] md:bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-corp-600 hover:bg-corp-500 active:scale-95 text-white shadow-2xl flex items-center justify-center transition">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
+    </div>
+
+    <div id="quick-jump" class="hidden fixed inset-0 z-[165] flex items-start justify-center p-4 pt-[10vh]">
+        <div class="absolute inset-0 bg-corp-900/70 backdrop-blur-sm" onclick="closeQuickJump()"></div>
+        <div class="relative w-full max-w-lg bg-corp-800 border border-corp-700 rounded-2xl shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-3 px-4 py-3 border-b border-corp-700">
+                <span class="text-gray-400">🔍</span>
+                <input id="qj-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to a section, account, bill, task or note" oninput="qjIndex = 0; renderQuickJump()" onkeydown="qjKey(event)" class="flex-1 bg-transparent border-none outline-none text-white text-base placeholder-gray-500">
+                <button onclick="closeQuickJump()" class="text-[10px] text-gray-500 border border-corp-700 rounded px-1.5 py-0.5 hover:text-white">Esc</button>
+            </div>
+            <div id="qj-list" class="max-h-[55vh] overflow-y-auto py-2"></div>
+            <div class="hidden md:flex px-4 py-2 border-t border-corp-700 text-[11px] text-gray-500 gap-4"><span>↑ ↓ to move</span><span>Enter to open</span><span>Ctrl K from anywhere</span></div>
+        </div>
     </div>
 
     <div id="kebab-menu" class="hidden fixed z-[175] bg-corp-800 border border-corp-700 rounded-xl shadow-2xl py-1 min-w-[190px]"></div>
@@ -1106,6 +1202,7 @@
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
                         <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">🔄</span><h3 class="font-bold text-white">Recurring tracker</h3></div>
                         <p class="text-sm text-gray-400 leading-relaxed">Anything that repeats sits here, rent, subscriptions, a monthly SIP, or a credit card bill. Tick an item as paid and it posts to your ledger and creates next month's copy on its own. For an Investments type you pick which holding it feeds through Invest into, so your investment grows as your bank falls. A bill due on the 29th, 30th or 31st stays at month end, falling on the last day of shorter months.</p>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">The tracker opens on Current, which shows this month's bills and anything still unpaid from earlier months. Upcoming shows later months, Completed folds each past month into a bar you can open or close, with a ring showing how much was paid, and All shows everything at once. Search looks across every view.</p>
                         <div class="mt-3 bg-corp-900 border border-yellow-600/50 rounded-lg p-2.5 text-xs text-gray-300"><span class="font-bold text-yellow-400">Important, credit card bills.</span> Name the recurring bill exactly as the credit card account is named in the Financial Dashboard, with the same spelling, capitals and spaces. Only then will marking it paid reduce both your bank balance and the card outstanding. If the names differ, only the bank balance falls.</div>
                     </div>
 
@@ -1123,8 +1220,14 @@
                     </div>
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
+                        <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">🧭</span><h3 class="font-bold text-white">Getting around</h3></div>
+                        <p class="text-sm text-gray-400 leading-relaxed">Press Ctrl K on a computer, or tap 🔍, to open Quick jump. Type a few letters to go straight to any section, account, recurring bill, task or note, or to record a transaction, open the Export Centre or lock the app. On a phone, the bar at the bottom reaches Home, Wealth, Tasks and Cards in one tap, and More opens the full menu. Record a transaction with the + button. Choose your accent colour in Settings, under Appearance.</p>
+                    </div>
+
+                    <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
                         <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">✅</span><h3 class="font-bold text-white">Task tracker</h3></div>
                         <p class="text-sm text-gray-400 leading-relaxed">A flexible sheet for your client work. Drag a column edge to resize, use the three dots on any header to rename, sort, or delete a custom column, and add your own columns. Every task has an open icon that opens it as a full page with all its details, all editable, and a spacious Other Notes area for a long write up with checkboxes, images, and links.</p>
+                        <p class="text-sm text-gray-400 leading-relaxed mt-2">The tracker opens on Current, your open tasks due this month or overdue. Upcoming holds open tasks for later months. A task moves to Completed as soon as you tick it, filed under its month in a bar you can open or close.</p>
                     </div>
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
@@ -1615,6 +1718,8 @@
 
         function switchTab(tabId) {
             // Card details: the vault screen goes up first, so nothing of the section is ever seen unlocked.
+            if (tabId === 'recurring') recView = 'current';
+            if (tabId === 'tasks') tView = 'current';
             if (tabId === 'cards') { if (!vaultKey) showVaultScreen(); }
             else if (vaultKey || cardEditId || !document.getElementById('vault-screen').classList.contains('hidden')) vaultLock();
             ['home', 'finance', 'cards', 'analytics', 'cashflow', 'recurring', 'tasks', 'notes', 'documents', 'settings'].forEach(id => {
@@ -1643,9 +1748,10 @@
             if(tabId === 'tasks') renderTaskTable();
             if(tabId === 'notes') renderNotesSidebar();
             if(tabId === 'documents') renderDocs();
-            if(tabId === 'settings') { renderSettings(); renderVaultSettings(); }
+            if(tabId === 'settings') { renderSettings(); renderVaultSettings(); renderAccentPicker(); }
             if(tabId === 'cards' && vaultKey) renderCards();
             
+            updateBottomNav(tabId);
             // Auto close sidebar on mobile after clicking tab
             if(window.innerWidth <= 768) {
                 document.getElementById('sidebar').classList.add('mobile-sidebar-hidden');
@@ -3320,8 +3426,8 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                     const acc = accounts.find(a => a.id === r.modeId);
                     let dueText = ''; let dueClass = '';
                     if(r.date < todayStr) { dueText = 'OVERDUE'; dueClass = 'text-red-500 font-bold'; }
-                    else if(r.date === todayStr) { dueText = 'Due Today'; dueClass = 'text-orange-400 font-bold'; }
-                    else { dueText = 'Due Tomorrow'; dueClass = 'text-yellow-400'; }
+                    else if(r.date === todayStr) { dueText = 'Due Today'; dueClass = 'text-amber-400 font-bold'; }
+                    else { dueText = 'Due Tomorrow'; dueClass = 'text-blue-400'; }
                     
                     return `<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-corp-900/50 p-2.5 rounded border border-corp-700 gap-2"><div class="flex-1 w-full"><p class="text-sm text-gray-200 font-medium">${r.name}</p><p class="text-xs text-gray-500">💳 ${acc?acc.name:''} • <span class="${dueClass}">${dueText}</span></p></div><span class="text-red-400 font-bold text-sm">-₹${formatMoney(r.amount)}</span></div>`;
                 }).join('');
@@ -3341,8 +3447,8 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                     const expDate = new Date(d.expiry + 'T00:00:00'); const todayDate = new Date(todayStr + 'T00:00:00'); const diffDays = Math.round((expDate - todayDate) / (1000 * 60 * 60 * 24));
                     let expText = ''; let expClass = '';
                     if (diffDays < 0) { expText = 'Expired'; expClass = 'text-red-500 font-bold'; }
-                    else if (diffDays === 0) { expText = 'Expiring Today'; expClass = 'text-orange-500 font-bold'; }
-                    else { expText = `Exp in ${diffDays} days`; expClass = 'text-yellow-500 font-bold'; }
+                    else if (diffDays === 0) { expText = 'Expiring Today'; expClass = 'text-amber-400 font-bold'; }
+                    else { expText = `Exp in ${diffDays} days`; expClass = 'text-blue-400 font-bold'; }
                     return `<div class="flex items-center justify-between bg-corp-900/50 p-2.5 rounded border border-orange-900/30"><p class="text-sm text-gray-200 font-medium">${d.name}</p><span class="text-xs ${expClass} bg-corp-900 px-2 py-1 rounded border border-corp-700">${expText}</span></div>`;
                 }).join('');
             } else { docAlertsContainer.classList.add('hidden'); }
@@ -3608,15 +3714,30 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             const filterText = (document.getElementById('rec-search-filter').value || '').toLowerCase();
             let dRecs = recDB.filter(r => { let acc=accounts.find(a=>a.id===r.modeId); return r.name.toLowerCase().includes(filterText) || r.type.toLowerCase().includes(filterText) || r.status.toLowerCase().includes(filterText) || (r.tags&&r.tags.join(' ').toLowerCase().includes(filterText)) || (acc&&acc.name.toLowerCase().includes(filterText)); });
             dRecs.forEach(r => { if(!r.done) r.status = evalRecStatus(r.date); });
+            // Current, Upcoming, Completed or All. Only which rows are shown changes; the data is untouched.
+            const recCounts = viewCounts(dRecs, recViewsOf);
+            renderViewTabs('rec', recView, recCounts);
+            if (recView !== 'all') dRecs = dRecs.filter(r => recViewsOf(r).includes(recView));
             const grouped = {};
             if (recSortCol) { dRecs.sort((a,b)=>compareRows(a,b,recSortCol,recSortDir,'rec')); grouped['__sorted__'] = dRecs; }
             else { dRecs.sort((a,b) => recSortAscending ? new Date(a.date)-new Date(b.date) : new Date(b.date)-new Date(a.date)); dRecs.forEach(r => { const my = new Date(r.date).toLocaleString('en-US', {month:'long', year:'numeric'}); if(!grouped[my]) grouped[my]=[]; grouped[my].push(r); }); }
 
             const list = document.getElementById('rec-list'); list.innerHTML='';
-            if(Object.keys(grouped).length===0) { list.innerHTML=`<tr><td colspan="${recCols.length}" class="p-4 text-center text-gray-500 italic text-sm">No records.</td></tr>`; return; }
+            if(Object.keys(grouped).length===0) { list.innerHTML = emptyViewRow('rec', recCols.length, recView, recCounts, !!filterText); return; }
 
-            Object.keys(grouped).forEach(m => {
-                list.innerHTML += `<tr class="bg-corp-800 border-b border-corp-700 select-none"><td colspan="${recCols.length}" class="p-3 font-semibold text-corp-400 text-sm tracking-wide">${m==='__sorted__' ? ('↕ Sorted by ' + ((recCols.find(c=>c.id===recSortCol)||{}).label||'') + ' ' + (recSortDir==='asc'?'ascending':'descending') + '. Tap the arrow again to clear.') : ('🗓 ' + m)}</td></tr>`;
+            let recMonthKeys = Object.keys(grouped);
+            if (recView === 'completed' && !recSortCol && recSortAscending) recMonthKeys.reverse();   // newest past month first
+            const recOpen = openMonths('rec');
+            recMonthKeys.forEach(m => {
+                if (m === '__sorted__') {
+                    list.innerHTML += `<tr class="bg-corp-800 border-b border-corp-700 select-none"><td colspan="${recCols.length}" class="p-3 font-semibold text-corp-400 text-sm tracking-wide">${'↕ Sorted by ' + ((recCols.find(c=>c.id===recSortCol)||{}).label||'') + ' ' + (recSortDir==='asc'?'ascending':'descending') + '. Tap the arrow again to clear.'}</td></tr>`;
+                } else {
+                    const ym = String(grouped[m][0].date).slice(0, 7);
+                    const foldable = recView === 'completed';
+                    const isOpen = !foldable || recOpen.has(ym) || !!filterText;
+                    list.innerHTML += recMonthBar(m, ym, recCols.length, foldable, isOpen);
+                    if (!isOpen) return;
+                }
                 let mProj = 0, mSp = 0;
                 grouped[m].forEach(r => {
                     mProj += Number(r.amount); if(r.done) mSp += Number(r.amount);
@@ -3629,7 +3750,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                         else if(c.id==='type') td.innerHTML = `<select onchange="updateRecField(${r.id},'type',this.value)" class="bg-transparent border-none focus:outline-none w-full px-1 text-sm text-gray-300 cursor-pointer"><option class="bg-corp-900" ${r.type==='Rent'?'selected':''}>Rent</option><option class="bg-corp-900" ${r.type==='Utility'?'selected':''}>Utility</option><option class="bg-corp-900" ${r.type==='Subscription'?'selected':''}>Subscription</option><option class="bg-corp-900" ${r.type==='Investments'?'selected':''}>Investments</option><option class="bg-corp-900" ${r.type==='Credit card'?'selected':''}>Credit card</option></select>`;
                         else if(c.id==='amount') td.innerHTML = `<div class="flex items-center px-1">₹<input type="${isPrivate?'password':'number'}" value="${r.amount}" onchange="updateRecField(${r.id},'amount',this.value)" class="bg-transparent text-gray-200 border-none focus:outline-none w-full px-1 text-sm font-medium" ${isPrivate?'disabled':''}></div>`;
                         else if(c.id==='date') td.innerHTML = `<input type="date" value="${r.date}" onchange="updateRecField(${r.id},'date',this.value)" class="bg-transparent text-gray-200 border-none focus:outline-none w-full px-1 text-sm">`;
-                        else if(c.id==='status') td.innerHTML = `<select onchange="updateRecField(${r.id},'status',this.value)" class="bg-transparent border-none focus:outline-none w-full px-1 text-sm ${r.status==='Paid'?'text-green-400':r.status==='Overdue'?'text-red-400 font-bold':r.status==='Due'?'text-yellow-400':'text-gray-400'} cursor-pointer font-medium"><option class="bg-corp-900 text-gray-400" ${r.status==='Upcoming'?'selected':''}>Upcoming</option><option class="bg-corp-900 text-yellow-400" ${r.status==='Due'?'selected':''}>Due</option><option class="bg-corp-900 text-red-400" ${r.status==='Overdue'?'selected':''}>Overdue</option><option class="bg-corp-900 text-green-400" ${r.status==='Paid'?'selected':''}>Paid</option></select>`;
+                        else if(c.id==='status') td.innerHTML = `<select onchange="updateRecField(${r.id},'status',this.value)" class="bg-transparent border-none focus:outline-none w-full px-1 text-sm ${r.status==='Paid'?'text-green-400':r.status==='Overdue'?'text-red-400 font-bold':r.status==='Due'?'text-amber-400':'text-blue-400'} cursor-pointer font-medium"><option class="bg-corp-900 text-blue-400" ${r.status==='Upcoming'?'selected':''}>Upcoming</option><option class="bg-corp-900 text-amber-400" ${r.status==='Due'?'selected':''}>Due</option><option class="bg-corp-900 text-red-400" ${r.status==='Overdue'?'selected':''}>Overdue</option><option class="bg-corp-900 text-green-400" ${r.status==='Paid'?'selected':''}>Paid</option></select>`;
                         else if(c.id==='mode') td.innerHTML = `<select onchange="updateRecField(${r.id},'modeId',this.value)" class="bg-transparent border-none focus:outline-none w-full px-1 text-sm text-gray-300 cursor-pointer">${accounts.map(a=>`<option value="${a.id}" class="bg-corp-900" ${r.modeId===a.id?'selected':''}>${a.name}</option>`).join('')}</select>`;
                         else if(c.id==='recurring') td.innerHTML = `<div class="text-center"><input type="checkbox" ${r.recurring?'checked':''} onchange="updateRecField(${r.id},'recurring',this.checked)" class="w-4 h-4 accent-corp-500 rounded bg-corp-900 border-corp-700 cursor-pointer"></div>`;
                         else if(c.id==='actions') td.innerHTML = `<div class="text-center"><button onclick="delRec(${r.id})" class="text-gray-500 hover:text-red-400">✕</button></div>`;
@@ -3705,14 +3826,29 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
 
             const fTxt = (document.getElementById('task-search-filter').value || '').toLowerCase();
             let dTs = tDB.filter(t => t.name.toLowerCase().includes(fTxt) || t.client_name.toLowerCase().includes(fTxt) || t.category.toLowerCase().includes(fTxt) || t.status.toLowerCase().includes(fTxt) || (t.tags&&t.tags.join(' ').toLowerCase().includes(fTxt)));
+            const tCounts = viewCounts(dTs, taskViewsOf);
+            renderViewTabs('task', tView, tCounts);
+            if (tView !== 'all') dTs = dTs.filter(t => taskViewsOf(t).includes(tView));
             const gTs = {};
             if (tSortCol) { dTs.sort((a,b)=>compareRows(a,b,tSortCol,tSortDir,'task')); gTs['__sorted__'] = dTs; }
             else { dTs.sort((a,b) => tSortAsc ? new Date(a.date)-new Date(b.date) : new Date(b.date)-new Date(a.date)); dTs.forEach(t => { const my = new Date(t.date).toLocaleString('en-US', {month:'long', year:'numeric'}); if(!gTs[my]) gTs[my]=[]; gTs[my].push(t); }); }
             const list = document.getElementById('task-list'); list.innerHTML='';
-            if(Object.keys(gTs).length===0) { list.innerHTML=`<tr><td colspan="${tCols.length}" class="p-4 text-center text-gray-500 italic text-sm">No tasks found.</td></tr>`; return; }
+            if(Object.keys(gTs).length===0) { list.innerHTML = emptyViewRow('task', tCols.length, tView, tCounts, !!fTxt); return; }
 
-            Object.keys(gTs).forEach(m => {
-                list.innerHTML += `<tr class="bg-corp-800 border-b border-corp-700 select-none"><td colspan="${tCols.length}" class="p-3 font-semibold text-corp-400 text-sm tracking-wide">${m==='__sorted__' ? ('↕ Sorted by ' + ((tCols.find(c=>c.id===tSortCol)||{}).label||'') + ' ' + (tSortDir==='asc'?'ascending':'descending') + '. Tap the arrow again to clear.') : ('🗓 ' + m)}</td></tr>`;
+            let tMonthKeys = Object.keys(gTs);
+            if (tView === 'completed' && !tSortCol && tSortAsc) tMonthKeys.reverse();   // newest month first
+            const tOpen = openMonths('task');
+            const todayStrT = todayISO().slice(0, 10);
+            tMonthKeys.forEach(m => {
+                if (m === '__sorted__') {
+                    list.innerHTML += `<tr class="bg-corp-800 border-b border-corp-700 select-none"><td colspan="${tCols.length}" class="p-3 font-semibold text-corp-400 text-sm tracking-wide">${'↕ Sorted by ' + ((tCols.find(c=>c.id===tSortCol)||{}).label||'') + ' ' + (tSortDir==='asc'?'ascending':'descending') + '. Tap the arrow again to clear.'}</td></tr>`;
+                } else {
+                    const ym = String(gTs[m][0].date).slice(0, 7);
+                    const foldable = tView === 'completed';
+                    const isOpen = !foldable || tOpen.has(ym) || !!fTxt;
+                    list.innerHTML += taskMonthBar(m, ym, tCols.length, foldable, isOpen);
+                    if (!isOpen) return;
+                }
                 gTs[m].forEach(t => {
                     const tr = document.createElement('tr'); tr.className = `hover:bg-corp-800/80 transition border-b border-corp-700 ${t.done?'opacity-50':''}`;
                     tCols.forEach(c => {
@@ -3722,7 +3858,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                         else if(c.id==='client_name') td.innerHTML = `<input type="text" value="${t.client_name}" onchange="updateTaskField(${t.id},'client_name',this.value)" class="bg-transparent text-gray-200 border-none focus:outline-none w-full px-2 text-sm">`;
                         else if(c.id==='tags') td.innerHTML = `<div class="px-1 py-1 flex flex-col gap-1"><div class="flex flex-wrap gap-1">${renderTagBadges(t.tags)}</div><input type="text" value="${(t.tags||[]).join(', ')}" onchange="updateTaskField(${t.id},'tags',parseTags(this.value))" class="bg-transparent text-gray-500 hover:text-gray-300 focus:text-white border-none focus:outline-none w-full text-xs placeholder-gray-600" placeholder="+ add tags"></div>`;
                         else if(c.id==='category') td.innerHTML = `<select onchange="updateTaskField(${t.id},'category',this.value)" class="bg-transparent border-none focus:outline-none w-full px-1 text-sm text-gray-200 cursor-pointer"><option class="bg-corp-900" ${t.category==='Work'?'selected':''}>Work</option><option class="bg-corp-900" ${t.category==='Personal'?'selected':''}>Personal</option><option class="bg-corp-900" ${t.category==='Office'?'selected':''}>Office</option></select>`;
-                        else if(c.id==='date') td.innerHTML = `<input type="date" value="${t.date}" onchange="updateTaskField(${t.id},'date',this.value)" class="bg-transparent text-gray-200 border-none focus:outline-none w-full px-1 text-sm">`;
+                        else if(c.id==='date') td.innerHTML = `<input type="date" value="${t.date}" title="${!t.done && t.date < todayStrT ? 'Overdue' : (!t.done && t.date === todayStrT ? 'Due today' : '')}" onchange="updateTaskField(${t.id},'date',this.value)" class="bg-transparent ${!t.done && t.date < todayStrT ? 'text-red-400 font-semibold' : (!t.done && t.date === todayStrT ? 'text-amber-400 font-semibold' : 'text-gray-200')} border-none focus:outline-none w-full px-1 text-sm">`;
                         else if(c.id==='status') td.innerHTML = `<select onchange="updateTaskField(${t.id},'status',this.value)" class="bg-transparent border-none focus:outline-none w-full px-1 text-sm ${getTColClass(t.status)} cursor-pointer font-medium"><option class="bg-corp-900 text-gray-400" ${t.status==='Not started'?'selected':''}>Not started</option><option class="bg-corp-900 text-corp-400" ${t.status==='Preparation'?'selected':''}>Preparation</option><option class="bg-corp-900 text-yellow-400" ${t.status==='Awaiting information'?'selected':''}>Awaiting information</option><option class="bg-corp-900 text-orange-400" ${t.status==='Open points'?'selected':''}>Open points</option><option class="bg-corp-900 text-purple-400" ${t.status==='Partner review'?'selected':''}>Partner review</option><option class="bg-corp-900 text-pink-400" ${t.status==='Client approval'?'selected':''}>Client approval</option><option class="bg-corp-900 text-green-400" ${t.status==='Done'?'selected':''}>Done</option></select>`;
                         else if(c.id==='recurring') td.innerHTML = `<div class="text-center"><input type="checkbox" ${t.recurring?'checked':''} onchange="updateTaskField(${t.id},'recurring',this.checked)" class="w-4 h-4 accent-corp-500 rounded bg-corp-900 border-corp-700 cursor-pointer"></div>`;
                         else if(c.id==='actions') td.innerHTML = `<div class="flex items-center justify-center gap-2"><button onclick="openTaskPage(${t.id})" class="text-gray-500 hover:text-corp-300" title="Open as page">⤢</button><button onclick="delTask(${t.id})" class="text-gray-500 hover:text-red-400" title="Delete">✕</button></div>`;
@@ -5038,6 +5174,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             if (!security.pinEnabled || locked) return;
             locked = true;
             clearLastSeen();
+            if (typeof closeQuickJump === 'function') closeQuickJump();
             if (vaultKey || isCardsOpen()) { vaultLock(); if (isCardsOpen()) showVaultScreen(); }
             const ls = document.getElementById('lock-screen');
             if (!ls) return;
@@ -5963,6 +6100,257 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             if (curtainTimer) { clearTimeout(curtainTimer); curtainTimer = null; }
             const c = document.getElementById('connect-curtain'); if (c) c.classList.add('hidden');
         }
+
+
+        // ==========================================================
+        // TRACKER VIEWS: Current, Upcoming, Completed, All, with folding months
+        // These decide only which rows are shown. Nothing here changes any record or balance.
+        // ==========================================================
+        let recView = 'current', tView = 'current';
+        const VIEW_LABELS = { current: 'Current', upcoming: 'Upcoming', completed: 'Completed', all: 'All' };
+        function currentYM() { return todayISO().slice(0, 7); }
+        // Recurring, grouped by month: this month is Current, later months are Upcoming, earlier months are Completed.
+        // Anything still unpaid from an earlier month also stays in Current, so it can never be missed.
+        function recViewsOf(r) {
+            const now = currentYM(), ym = String(r.date || '').slice(0, 7);
+            if (ym === now) return ['current'];
+            if (ym > now) return ['upcoming'];
+            return r.done ? ['completed'] : ['current', 'completed'];
+        }
+        // Tasks, by status: open tasks due this month or earlier are Current, open tasks for later months are Upcoming,
+        // and a task moves to Completed as soon as it is ticked.
+        function taskViewsOf(t) {
+            if (t.done) return ['completed'];
+            return String(t.date || '').slice(0, 7) > currentYM() ? ['upcoming'] : ['current'];
+        }
+        function viewCounts(list, fn) { const c = { current: 0, upcoming: 0, completed: 0, all: list.length }; list.forEach(x => fn(x).forEach(v => c[v]++)); return c; }
+        function renderViewTabs(kind, active, counts) {
+            const box = document.getElementById(kind + '-views'); if (!box) return;
+            box.innerHTML = ['current', 'upcoming', 'completed', 'all'].map(v => `<button type="button" onclick="setTrackerView('${kind}','${v}')" class="view-tab${v === active ? ' active' : ''}">${VIEW_LABELS[v]}<span class="view-count">${counts[v]}</span></button>`).join('');
+            const ctl = document.getElementById(kind + '-month-ctl'); if (ctl) ctl.classList.toggle('hidden', active !== 'completed');
+        }
+        function setTrackerView(kind, v) { if (kind === 'rec') { recView = v; renderRecTable(); } else { tView = v; renderTaskTable(); } }
+        const OPEN_MONTHS_KEY = { rec: 'rishab_open_months_rec', task: 'rishab_open_months_task' };
+        function openMonths(kind) { try { return new Set(JSON.parse(localStorage.getItem(OPEN_MONTHS_KEY[kind]) || '[]')); } catch (e) { return new Set(); } }
+        function saveOpenMonths(kind, set) { try { localStorage.setItem(OPEN_MONTHS_KEY[kind], JSON.stringify([...set])); } catch (e) {} }
+        function toggleMonth(kind, ym) { const set = openMonths(kind); if (set.has(ym)) set.delete(ym); else set.add(ym); saveOpenMonths(kind, set); if (kind === 'rec') renderRecTable(); else renderTaskTable(); }
+        function setAllMonths(kind, open) {
+            const set = new Set();
+            if (open) (kind === 'rec' ? recDB.filter(r => recViewsOf(r).includes('completed')) : tDB.filter(t => t.done)).forEach(x => set.add(String(x.date).slice(0, 7)));
+            saveOpenMonths(kind, set);
+            if (kind === 'rec') renderRecTable(); else renderTaskTable();
+        }
+        // A small ring showing how much of a month is done.
+        function progressRing(p) {
+            p = Math.max(0, Math.min(1, p || 0));
+            const c = 2 * Math.PI * 8, off = c * (1 - p);
+            const col = p >= 1 ? '#22c55e' : 'rgb(var(--corp-500))';
+            return `<svg width="20" height="20" viewBox="0 0 20 20" class="shrink-0" style="transform:rotate(-90deg)" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="rgb(var(--corp-700))" stroke-width="3"/><circle cx="10" cy="10" r="8" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"/></svg>`;
+        }
+        function monthBarRow(cols, foldable, isOpen, kind, ym, inner) {
+            const click = foldable ? ` onclick="toggleMonth('${kind}','${ym}')" title="${isOpen ? 'Fold this month' : 'Open this month'}"` : '';
+            return `<tr class="bg-corp-800 border-b border-corp-700 select-none${foldable ? ' cursor-pointer hover:bg-corp-700/60' : ''}"${click}><td colspan="${cols}" class="p-0"><div class="sticky left-0 inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-3">${foldable ? `<span class="month-chev text-gray-400${isOpen ? ' open' : ''}">▶</span>` : ''}${inner}</div></td></tr>`;
+        }
+        function recMonthBar(label, ym, cols, foldable, isOpen) {
+            const all = recDB.filter(r => String(r.date).slice(0, 7) === ym);
+            const today = todayISO().slice(0, 10);
+            const proj = all.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+            const paid = all.filter(r => r.done).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+            const overdue = all.filter(r => !r.done && r.date < today).length;
+            const allPaid = all.length > 0 && all.every(r => r.done);
+            const chip = overdue ? `<span class="st-chip st-overdue">${overdue} overdue</span>` : (allPaid ? `<span class="st-chip st-done">All paid ✓</span>` : '');
+            const p = proj > 0 ? paid / proj : (allPaid ? 1 : 0);
+            return monthBarRow(cols, foldable, isOpen, 'rec', ym, `<span class="font-semibold text-corp-400 text-sm tracking-wide">🗓 ${label}</span><span class="text-xs text-gray-500">${all.length} ${all.length === 1 ? 'item' : 'items'}</span><span class="inline-flex items-center gap-2 text-xs text-gray-400">${progressRing(p)}₹${formatMoney(paid)} of ₹${formatMoney(proj)} paid</span>${chip}`);
+        }
+        function taskMonthBar(label, ym, cols, foldable, isOpen) {
+            const all = tDB.filter(t => String(t.date).slice(0, 7) === ym);
+            const today = todayISO().slice(0, 10);
+            const done = all.filter(t => t.done).length;
+            const overdue = all.filter(t => !t.done && t.date < today).length;
+            const chip = overdue ? `<span class="st-chip st-overdue">${overdue} overdue</span>` : (all.length && done === all.length ? `<span class="st-chip st-done">All done ✓</span>` : '');
+            return monthBarRow(cols, foldable, isOpen, 'task', ym, `<span class="font-semibold text-corp-400 text-sm tracking-wide">🗓 ${label}</span><span class="inline-flex items-center gap-2 text-xs text-gray-400">${progressRing(all.length ? done / all.length : 0)}${done} of ${all.length} done</span>${chip}`);
+        }
+        function emptyViewRow(kind, cols, view, counts, searching) {
+            const msgs = {
+                rec: { current: 'Nothing due this month. 🎉', upcoming: 'No upcoming bills yet. Ticking a recurring bill as paid adds its next due date here.', completed: 'No completed months yet.', all: 'No records.' },
+                task: { current: 'No open tasks due this month. 🎉', upcoming: 'No open tasks scheduled for later months.', completed: 'No completed tasks yet.', all: 'No tasks found.' }
+            };
+            let msg = searching ? 'No matches in this view.' : msgs[kind][view];
+            const others = ['current', 'upcoming', 'completed'].filter(v => v !== view && counts[v] > 0);
+            if (searching && view !== 'all' && others.length) msg += ' Found in ' + others.map(v => `<button type="button" onclick="setTrackerView('${kind}','${v}')" class="underline text-corp-400 font-medium">${VIEW_LABELS[v]} (${counts[v]})</button>`).join(' and ') + '.';
+            return `<tr><td colspan="${cols}" class="p-6 text-gray-500 text-sm"><div class="sticky left-0 inline-block">${msg}</div></td></tr>`;
+        }
+
+        // ==========================================================
+        // SMALL MOMENTS OF REWARD
+        // A tick when a bill is paid or a task is done, and a light celebration when a month's bills are all paid
+        // or no task due today is left. Both are skipped when the device asks for reduced motion.
+        // These wrap the existing functions and only add visuals after them; the original logic runs unchanged.
+        // ==========================================================
+        let lastPointer = null;
+        document.addEventListener('pointerdown', e => { lastPointer = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+        function reduceMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+        function tickBurst() {
+            if (reduceMotion() || !lastPointer || Date.now() - lastPointer.t > 2000) return;
+            const d = document.createElement('div'); d.className = 'tick-burst'; d.textContent = '✓';
+            d.style.left = lastPointer.x + 'px'; d.style.top = lastPointer.y + 'px';
+            document.body.appendChild(d); setTimeout(() => d.remove(), 800);
+        }
+        function confettiBurst() {
+            if (reduceMotion()) return;
+            const cv = document.createElement('canvas');
+            cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:158';
+            const W = cv.width = window.innerWidth, H = cv.height = window.innerHeight;
+            document.body.appendChild(cv);
+            const ctx = cv.getContext('2d'); if (!ctx) { cv.remove(); return; }
+            const accent = 'rgb(' + getComputedStyle(document.documentElement).getPropertyValue('--corp-500').trim().split(/\s+/).join(',') + ')';
+            const cols = [accent, '#22c55e', '#fbbf24', '#f472b6', '#60a5fa'];
+            const parts = Array.from({ length: 130 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35, vx: (Math.random() - .5) * 13, vy: -Math.random() * 11 - 4, r: Math.random() * 6 + 3, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+            const start = performance.now();
+            (function frame(now) {
+                const t = now - start; ctx.clearRect(0, 0, W, H);
+                parts.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; ctx.save(); ctx.globalAlpha = Math.max(0, 1 - t / 1700); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); ctx.restore(); });
+                if (t < 1700) requestAnimationFrame(frame); else cv.remove();
+            })(start);
+        }
+        const celebrated = new Set();
+        const _origToggleRecPaid = toggleRecPaid;
+        toggleRecPaid = function (id, isChecked) {
+            const before = (recDB.find(r => r.id === id) || {}).done;
+            const out = _origToggleRecPaid.apply(this, arguments);
+            const item = recDB.find(r => r.id === id);
+            if (isChecked && item && item.done && !before) {
+                tickBurst();
+                const ym = String(item.date).slice(0, 7);
+                const month = recDB.filter(r => String(r.date).slice(0, 7) === ym);
+                if (month.length > 1 && month.every(r => r.done) && !celebrated.has('rec' + ym)) {
+                    celebrated.add('rec' + ym); confettiBurst();
+                    showToast(`🎉 Every bill for ${monthLabelFromStr(ym)} is paid.`, 'success');
+                }
+            }
+            return out;
+        };
+        function afterTaskDone(id) {
+            tickBurst();
+            const t = tDB.find(x => x.id === id); const today = todayISO().slice(0, 10);
+            if (!t || !t.date || t.date > today) return;
+            if (!tDB.some(x => !x.done && x.date && x.date <= today) && !celebrated.has('task' + today)) {
+                celebrated.add('task' + today); confettiBurst();
+                showToast('🎉 All caught up. No pending task is due today.', 'success');
+            }
+        }
+        const _origToggleTaskDone = toggleTaskDone;
+        toggleTaskDone = function (id) {
+            const before = (tDB.find(x => x.id === id) || {}).done;
+            const out = _origToggleTaskDone.apply(this, arguments);
+            const t = tDB.find(x => x.id === id); if (t && t.done && !before) afterTaskDone(id);
+            return out;
+        };
+        const _origUpdateTaskField = updateTaskField;
+        updateTaskField = function (id, f, v) {
+            const before = (tDB.find(x => x.id === id) || {}).done;
+            const out = _origUpdateTaskField.apply(this, arguments);
+            const t = tDB.find(x => x.id === id); if (f === 'status' && t && t.done && !before) afterTaskDone(id);
+            return out;
+        };
+
+        // ==========================================================
+        // ACCENT COLOUR (Settings, Appearance). Saved per device, like the theme.
+        // ==========================================================
+        const ACCENTS = [
+            { id: 'blue', name: 'Blue', sw: '#436bbe' }, { id: 'emerald', name: 'Emerald', sw: '#10b981' }, { id: 'violet', name: 'Violet', sw: '#7c3aed' },
+            { id: 'amber', name: 'Amber', sw: '#d97706' }, { id: 'rose', name: 'Rose', sw: '#e11d48' }, { id: 'teal', name: 'Teal', sw: '#0d9488' }
+        ];
+        function currentAccent() { try { return localStorage.getItem('rishab_accent') || 'blue'; } catch (e) { return 'blue'; } }
+        function setAccent(id) {
+            try { localStorage.setItem('rishab_accent', id); } catch (e) {}
+            if (id === 'blue') document.documentElement.removeAttribute('data-accent'); else document.documentElement.setAttribute('data-accent', id);
+            renderAccentPicker();
+        }
+        function renderAccentPicker() {
+            const box = document.getElementById('accent-picker'); if (!box) return;
+            const cur = currentAccent();
+            box.innerHTML = ACCENTS.map(a => `<button type="button" onclick="setAccent('${a.id}')" title="${a.name}" class="flex flex-col items-center gap-1 text-[11px] ${a.id === cur ? 'text-white font-semibold' : 'text-gray-400'}"><span class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm transition" style="background:${a.sw};box-shadow:${a.id === cur ? '0 0 0 3px rgb(var(--corp-800)), 0 0 0 5px ' + a.sw : 'none'}">${a.id === cur ? '✓' : ''}</span>${a.name}</button>`).join('');
+        }
+
+        // ==========================================================
+        // BOTTOM BAR ON PHONES
+        // ==========================================================
+        function updateBottomNav(tabId) {
+            const map = { home: 'home', finance: 'wealth', analytics: 'wealth', cashflow: 'wealth', recurring: 'wealth', tasks: 'tasks', cards: 'cards', notes: 'more', documents: 'more', settings: 'more' };
+            const on = map[tabId] || '';
+            ['home', 'wealth', 'tasks', 'cards', 'more'].forEach(k => { const b = document.getElementById('bnav-' + k); if (b) b.classList.toggle('active', k === on); });
+        }
+
+        // ==========================================================
+        // QUICK JUMP (Ctrl K, or the 🔍 button)
+        // Card details are never searched; the vault still asks for its passcode.
+        // ==========================================================
+        let qjItems = [], qjIndex = 0;
+        function qjAvailable() {
+            const ma = document.getElementById('main-app'); const vs = document.getElementById('vault-screen'); const cc = document.getElementById('connect-curtain');
+            return !!ma && !ma.classList.contains('hidden') && !locked && (!vs || vs.classList.contains('hidden')) && (!cc || cc.classList.contains('hidden'));
+        }
+        function openQuickJump() {
+            if (!qjAvailable()) return;
+            const box = document.getElementById('quick-jump'); box.classList.remove('hidden');
+            const inp = document.getElementById('qj-input'); inp.value = ''; qjIndex = 0; renderQuickJump();
+            setTimeout(() => inp.focus(), 20);
+        }
+        function closeQuickJump() { const box = document.getElementById('quick-jump'); if (box) box.classList.add('hidden'); }
+        function qjBase() {
+            const S = (label, icon, hint, run) => ({ label, icon, hint, run });
+            const go = id => () => switchTab(id);
+            const list = [
+                S('Home', '🏠', 'Section', go('home')), S('Financial Dashboard', '💰', 'Section', go('finance')), S('Card details', '💳', 'Section', go('cards')),
+                S('Transactions', '🧾', 'Section', go('analytics')), S('Cashflow Analytics', '📊', 'Section', go('cashflow')), S('Recurring Tracker', '🔄', 'Section', go('recurring')),
+                S('Tasks & Projects', '✅', 'Section', go('tasks')), S('Knowledge Base', '🧠', 'Section', go('notes')), S('Documents Vault', '📁', 'Section', go('documents')),
+                S('Settings', '⚙️', 'Section', go('settings')),
+                S('Record a transaction', '➕', 'Action', () => openRecord()), S('Export Centre', '📤', 'Action', () => openExportCentre()), S('Guide', '📖', 'Action', () => openGuide()),
+                S(isPrivate ? 'Turn off Privacy Mode' : 'Turn on Privacy Mode', '👁️', 'Action', () => togglePrivacy())
+            ];
+            if (security && security.pinEnabled) list.push(S('Lock now', '🔒', 'Action', () => lockNow()));
+            return list;
+        }
+        function qjFind(q) {
+            q = q.trim().toLowerCase();
+            const base = qjBase();
+            if (!q) return base;
+            const hit = v => String(v || '').toLowerCase().includes(q);
+            const out = base.filter(i => hit(i.label));
+            accounts.filter(a => hit(a.name)).slice(0, 5).forEach(a => out.push({ label: a.name, icon: (typeof isPersonAcc === 'function' && isPersonAcc(a)) ? '🤝' : '🏦', hint: 'Account', run: () => { switchTab('finance'); openAccountTransactions(a.id); } }));
+            const bills = new Map(); recDB.filter(r => hit(r.name)).forEach(r => { if (!bills.has(r.name)) bills.set(r.name, r); });
+            [...bills.values()].slice(0, 5).forEach(r => out.push({ label: r.name, icon: '🔄', hint: 'Recurring bill', run: () => { switchTab('recurring'); const f = document.getElementById('rec-search-filter'); if (f) f.value = r.name; recView = 'all'; renderRecTable(); } }));
+            tDB.filter(t => hit(t.name) || hit(t.client_name)).sort((a, b) => (a.done - b.done)).slice(0, 6).forEach(t => out.push({ label: t.name, icon: t.done ? '☑️' : '✅', hint: 'Task' + (t.client_name && t.client_name !== '-' ? ', ' + t.client_name : '') + (t.done ? ', done' : ''), run: () => { switchTab('tasks'); openTaskPage(t.id); } }));
+            notesDB.filter(n => hit(n.title)).slice(0, 5).forEach(n => out.push({ label: n.title || 'Untitled Note', icon: '📝', hint: 'Note', run: () => { switchTab('notes'); openNote(n.id); } }));
+            return out;
+        }
+        function renderQuickJump() {
+            const list = document.getElementById('qj-list'); if (!list) return;
+            qjItems = qjFind(document.getElementById('qj-input').value);
+            if (qjIndex >= qjItems.length) qjIndex = Math.max(0, qjItems.length - 1);
+            if (!qjItems.length) { list.innerHTML = '<div class="px-4 py-6 text-sm text-gray-500 text-center">Nothing found.</div>'; return; }
+            list.innerHTML = qjItems.map((it, i) => `<button type="button" data-qj="${i}" onclick="qjRun(${i})" onmousemove="if(qjIndex!==${i}){qjIndex=${i};qjHighlight()}" class="qj-row w-full flex items-center gap-3 px-4 py-2.5 text-left transition ${i === qjIndex ? 'bg-corp-600/25' : ''}"><span class="w-7 text-center text-lg">${it.icon}</span><span class="flex-1 min-w-0 truncate text-sm text-gray-200">${esc(it.label)}</span><span class="text-[11px] text-gray-500 shrink-0">${esc(it.hint)}</span></button>`).join('');
+        }
+        function qjHighlight() {
+            document.querySelectorAll('#qj-list .qj-row').forEach(b => b.classList.toggle('bg-corp-600/25', Number(b.dataset.qj) === qjIndex));
+            const cur = document.querySelector(`#qj-list [data-qj="${qjIndex}"]`); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+        }
+        function qjRun(i) { const it = qjItems[i]; closeQuickJump(); if (it) setTimeout(() => it.run(), 0); }
+        function qjKey(e) {
+            if (e.key === 'ArrowDown') { e.preventDefault(); qjIndex = Math.min(qjItems.length - 1, qjIndex + 1); qjHighlight(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); qjIndex = Math.max(0, qjIndex - 1); qjHighlight(); }
+            else if (e.key === 'Enter') { e.preventDefault(); qjRun(qjIndex); }
+            else if (e.key === 'Escape') { e.preventDefault(); closeQuickJump(); }
+        }
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'k' || e.key === 'K')) {
+                if (!qjAvailable()) return;
+                e.preventDefault();
+                const box = document.getElementById('quick-jump');
+                if (box && !box.classList.contains('hidden')) closeQuickJump(); else openQuickJump();
+            }
+        });
 
         // Inline edits that do not redraw the screen are saved as soon as they are committed. If nothing actually
         // changed, the fingerprint check makes this a no op, so no upload happens.
