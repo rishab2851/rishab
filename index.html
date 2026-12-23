@@ -57,55 +57,102 @@
            switching themes never touches a single line of markup.
            Values are space separated RGB triplets to support opacity.
            ============================================================ */
-        :root, [data-theme="dark"] {
-            --corp-900: 10 17 40;
-            --corp-800: 22 35 69;
-            --corp-700: 36 59 107;
-            --corp-600: 52 84 148;
-            --corp-500: 67 107 190;
-            --corp-400: 96 141 232;
-            --corp-300: 150 180 240;
-            --ink-strong: 255 255 255;
-            --gray-100: 243 244 246;
-            --gray-200: 229 231 235;
-            --gray-300: 209 213 219;
-            --gray-400: 156 163 175;
-            --gray-500: 107 114 128;
-            --gray-600: 75 85 99;
-            --gray-700: 55 65 81;
-            --gray-800: 31 41 55;
-            --gray-900: 17 24 39;
-            --hl-yellow: rgba(234,179,8,0.40);
-            --hl-green: rgba(34,197,94,0.35);
-            --hl-blue: rgba(59,130,246,0.35);
-            --hl-pink: rgba(236,72,153,0.35);
-            color-scheme: dark;
-        }
-        [data-theme="light"] {
-            --corp-900: 238 242 249;   /* page and field surface */
-            --corp-800: 255 255 255;   /* cards, sidebar, modals */
-            --corp-700: 220 227 239;   /* borders and nav states */
-            --corp-600: 61 99 181;     /* primary brand blue */
-            --corp-500: 80 120 201;    /* brand hover blue */
-            --corp-400: 47 86 156;     /* readable blue text on white */
-            --corp-300: 58 96 174;
-            --ink-strong: 17 24 39;    /* strong headings, was white */
-            --gray-100: 31 41 55;
-            --gray-200: 55 65 81;
-            --gray-300: 75 85 99;
-            --gray-400: 100 116 139;
-            --gray-500: 148 163 184;
-            --gray-600: 148 163 184;
-            --gray-700: 203 213 225;
-            --gray-800: 226 232 240;
-            --gray-900: 241 245 249;
-            --hl-yellow: rgba(250,204,21,0.60);
-            --hl-green: rgba(134,239,172,0.75);
-            --hl-blue: rgba(147,197,253,0.75);
-            --hl-pink: rgba(249,168,212,0.75);
-            color-scheme: light;
-        }
-        /* ===== LIGHT THEME accent corrections (Dark theme is untouched). Forced so they win over utilities on every browser. ===== */
+        /* ============================================================
+   RISHAB OS — SIGNATURE EDITION DESIGN TOKENS
+   Light and dark are the only visual palettes. System is a mode
+   that resolves to one of these palettes using the device setting.
+   ============================================================ */
+:root, [data-theme="dark"] {
+    --corp-900: 16 26 22;       /* deep forest canvas */
+    --corp-800: 25 39 32;       /* elevated surfaces */
+    --corp-700: 48 67 56;       /* borders / selected surfaces */
+    --corp-600: 40 108 76;      /* forest green actions */
+    --corp-500: 62 139 99;      /* action hover */
+    --corp-400: 120 189 145;    /* sage accent */
+    --corp-300: 147 208 167;
+    --ink-strong: 243 242 233;
+    --gray-100: 243 242 233;
+    --gray-200: 208 217 208;
+    --gray-300: 165 179 168;
+    --gray-400: 145 161 149;
+    --gray-500: 130 145 135;
+    --gray-600: 100 116 104;
+    --gray-700: 48 67 56;
+    --gray-800: 30 48 39;
+    --gray-900: 16 26 22;
+    --hl-yellow: rgba(220,193,142,0.36);
+    --hl-green: rgba(120,189,145,0.28);
+    --hl-blue: rgba(141,188,224,0.28);
+    --hl-pink: rgba(240,142,130,0.25);
+    --sig-bg: #101A16;
+    --sig-surface: #192720;
+    --sig-surface-2: #1E3027;
+    --sig-surface-3: #26392F;
+    --sig-line: #304338;
+    --sig-ink: #F3F2E9;
+    --sig-ink-2: #D0D9D0;
+    --sig-muted: #A5B3A8;
+    --sig-muted-2: #829187;
+    --sig-gold: #DCC18E;
+    --sig-gold-soft: #382F20;
+    --sig-green: #78BD91;
+    --sig-green-soft: #223B2C;
+    --sig-red: #F08E82;
+    --sig-red-soft: #402824;
+    --sig-blue: #8DBCE0;
+    --sig-blue-soft: #223544;
+    --sig-amber: #E2BD74;
+    --sig-amber-soft: #40351F;
+    --sig-shadow: 0 18px 52px rgba(0,0,0,.22);
+    --sig-shadow-sm: 0 6px 22px rgba(0,0,0,.16);
+    color-scheme: dark;
+}
+[data-theme="light"] {
+    --corp-900: 245 244 238;    /* warm ivory canvas */
+    --corp-800: 255 255 255;   /* clean elevated surfaces */
+    --corp-700: 225 230 220;   /* soft sage-grey borders */
+    --corp-600: 40 108 76;     /* forest green actions */
+    --corp-500: 62 139 99;     /* action hover */
+    --corp-400: 40 108 76;     /* accessible green text */
+    --corp-300: 31 89 62;
+    --ink-strong: 28 42 34;
+    --gray-100: 28 42 34;
+    --gray-200: 70 86 75;
+    --gray-300: 95 107 98;
+    --gray-400: 95 107 98;
+    --gray-500: 115 128 118;
+    --gray-600: 135 146 135;
+    --gray-700: 184 194 183;
+    --gray-800: 213 221 209;
+    --gray-900: 240 242 236;
+    --hl-yellow: rgba(220,193,142,0.48);
+    --hl-green: rgba(120,189,145,0.38);
+    --hl-blue: rgba(141,188,224,0.38);
+    --hl-pink: rgba(240,142,130,0.28);
+    --sig-bg: #F5F4EE;
+    --sig-surface: #FFFFFF;
+    --sig-surface-2: #F0F2EC;
+    --sig-surface-3: #E8EDE6;
+    --sig-line: #E1E6DC;
+    --sig-ink: #1C2A22;
+    --sig-ink-2: #46564B;
+    --sig-muted: #5F6B62;
+    --sig-muted-2: #738076;
+    --sig-gold: #80602F;
+    --sig-gold-soft: #F4EBDD;
+    --sig-green: #286C4C;
+    --sig-green-soft: #E8F1E9;
+    --sig-red: #B54238;
+    --sig-red-soft: #F8E9E6;
+    --sig-blue: #356D91;
+    --sig-blue-soft: #E8F0F6;
+    --sig-amber: #8C601A;
+    --sig-amber-soft: #F7EFD9;
+    --sig-shadow: 0 18px 50px rgba(37,49,39,.07);
+    --sig-shadow-sm: 0 6px 22px rgba(37,49,39,.055);
+    color-scheme: light;
+}
+/* ===== LIGHT THEME accent corrections (Dark theme is untouched). Forced so they win over utilities on every browser. ===== */
         :root, [data-theme="dark"] { color-scheme: dark; }
         [data-theme="light"] { color-scheme: light; }
         [data-theme="light"] .text-red-400,
@@ -224,19 +271,9 @@
         .bnav-btn.active .bnav-ico { filter: none; opacity: 1; transform: translateY(-1px) scale(1.08); }
         @media (max-width: 767px) { #demo-banner { bottom: 84px !important; } }
 
-        /* ===== Accent colour (Settings, Appearance). Only the highlight shades change; surfaces stay as they are. ===== */
-        html[data-accent="emerald"] { --corp-600: 5 150 105; --corp-500: 16 185 129; --corp-400: 52 211 153; --corp-300: 110 231 183; }
-        html[data-accent="violet"]  { --corp-600: 109 40 217; --corp-500: 124 58 237; --corp-400: 167 139 250; --corp-300: 196 181 253; }
-        html[data-accent="amber"]   { --corp-600: 180 83 9; --corp-500: 217 119 6; --corp-400: 251 191 36; --corp-300: 252 211 77; }
-        html[data-accent="rose"]    { --corp-600: 190 18 60; --corp-500: 225 29 72; --corp-400: 251 113 133; --corp-300: 253 164 175; }
-        html[data-accent="teal"]    { --corp-600: 15 118 110; --corp-500: 13 148 136; --corp-400: 45 212 191; --corp-300: 94 234 212; }
-        html[data-accent="emerald"][data-theme="light"] { --corp-600: 4 120 87; --corp-500: 5 150 105; --corp-400: 4 120 87; --corp-300: 6 95 70; }
-        html[data-accent="violet"][data-theme="light"]  { --corp-600: 109 40 217; --corp-500: 124 58 237; --corp-400: 91 33 182; --corp-300: 109 40 217; }
-        html[data-accent="amber"][data-theme="light"]   { --corp-600: 180 83 9; --corp-500: 217 119 6; --corp-400: 146 64 14; --corp-300: 180 83 9; }
-        html[data-accent="rose"][data-theme="light"]    { --corp-600: 190 18 60; --corp-500: 225 29 72; --corp-400: 159 18 57; --corp-300: 190 18 60; }
-        html[data-accent="teal"][data-theme="light"]    { --corp-600: 15 118 110; --corp-500: 13 148 136; --corp-400: 17 94 89; --corp-300: 15 118 110; }
+        /* Signature Edition uses one fixed brand palette; no per-device accent variants. */
 
-        /* ===== Card details: realistic card faces with a 3D flip ===== */
+/* ===== Card details: realistic card faces with a 3D flip ===== */
         .cc-scene { width: 100%; max-width: 380px; aspect-ratio: 85.6 / 54; perspective: 1200px; cursor: pointer; }
         .cc-inner { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
         .cc-scene.flipped .cc-inner { transform: rotateY(180deg); }
@@ -297,6 +334,265 @@
             #notes-flex.editing .notes-folders { display: none; }
             #notes-flex.editing .notes-editor { display: flex; }
         }
+    
+        /* ==========================================================
+           WARDROBE PLANNER — atelier-inspired visual system
+           Scoped to #wardrobe; the rest of Rishab OS is untouched.
+           ========================================================== */
+        #wardrobe.wardrobe-premium {
+            --wardrobe-gold: #c7a875;
+            --wardrobe-gold-soft: rgba(199,168,117,.15);
+            --wardrobe-ink: #101725;
+            --wardrobe-panel: rgba(22,31,49,.92);
+            --wardrobe-line: rgba(199,168,117,.22);
+        }
+        #wardrobe .wardrobe-hero {
+            position: relative; overflow: hidden; isolation: isolate;
+            border: 1px solid var(--wardrobe-line); border-radius: 22px;
+            padding: clamp(20px, 3vw, 34px);
+            background: radial-gradient(ellipse at 92% 12%, rgba(177,145,91,.18), transparent 35%),
+                        linear-gradient(125deg, rgba(10,17,32,.98), rgba(25,35,55,.96) 62%, rgba(37,43,57,.96));
+            box-shadow: 0 18px 48px rgba(0,0,0,.16);
+        }
+        #wardrobe .wardrobe-hero:after {
+            content: ''; position: absolute; z-index: -1; right: -5%; bottom: -82%; width: 48%; aspect-ratio: 1;
+            border: 1px solid rgba(199,168,117,.16); border-radius: 50%;
+            box-shadow: 0 0 0 26px rgba(199,168,117,.025), 0 0 0 54px rgba(199,168,117,.02), 0 0 0 84px rgba(199,168,117,.015);
+        }
+        #wardrobe .wardrobe-kicker { color: #d7bd8e; font-size: 10px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+        #wardrobe .wardrobe-title { color: #f5f1e8; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 4vw, 47px); font-weight: 400; letter-spacing: -.035em; line-height: 1.05; }
+        #wardrobe .wardrobe-hero-copy { color: rgba(235,232,224,.72); max-width: 540px; font-size: 13px; line-height: 1.7; }
+        #wardrobe .wardrobe-stat { min-width: 92px; border-left: 1px solid rgba(199,168,117,.28); padding-left: 15px; }
+        #wardrobe .wardrobe-stat strong { display:block; color:#f7f2e8; font-family:Georgia,serif; font-size:25px; font-weight:400; line-height:1.1; }
+        #wardrobe .wardrobe-stat span { display:block; color:rgba(235,232,224,.58); font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-top:5px; }
+        #wardrobe .wardrobe-primary { background: #c5a574; color: #182031; border: 1px solid #d4bd96; transition: all .18s ease; }
+        #wardrobe .wardrobe-primary:hover { background:#ddc79f; transform:translateY(-1px); box-shadow:0 8px 20px rgba(0,0,0,.18); }
+        #wardrobe .wardrobe-secondary { background:rgba(255,255,255,.055); color:#f2eee5; border:1px solid rgba(255,255,255,.17); transition:all .18s ease; }
+        #wardrobe .wardrobe-secondary:hover { background:rgba(255,255,255,.10); border-color:rgba(199,168,117,.5); }
+        #wardrobe .wardrobe-tabbar { display:flex; gap:7px; padding:6px; border:1px solid rgb(var(--corp-700)); border-radius:15px; background:rgb(var(--corp-800)); overflow-x:auto; scrollbar-width:thin; }
+        #wardrobe .wardrobe-tab { flex:1 0 auto; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; padding:11px 15px; color:rgb(var(--gray-400)); font-size:12px; font-weight:650; white-space:nowrap; transition:all .18s ease; }
+        #wardrobe .wardrobe-tab:hover { color:rgb(var(--ink-strong)); background:rgb(var(--corp-700) / .38); }
+        #wardrobe .wardrobe-tab.active { color:#1b2432; background:linear-gradient(135deg,#d7c39e,#b99a69); box-shadow:0 3px 12px rgba(0,0,0,.16); }
+        #wardrobe .wardrobe-tab .wardrobe-tab-count { min-width:20px; padding:2px 6px; border-radius:99px; background:rgba(0,0,0,.12); font-size:10px; text-align:center; }
+        #wardrobe .wardrobe-section-heading { color:rgb(var(--ink-strong)); font-family:Georgia,'Times New Roman',serif; font-size:25px; line-height:1.15; font-weight:400; letter-spacing:-.02em; }
+        #wardrobe .wardrobe-section-sub { color:rgb(var(--gray-400)); font-size:12px; line-height:1.6; margin-top:5px; }
+        #wardrobe .wardrobe-toolbar { padding:13px; border:1px solid rgb(var(--corp-700)); background:rgb(var(--corp-800)); border-radius:15px; }
+        #wardrobe .wardrobe-field { background:rgb(var(--corp-900)); border:1px solid rgb(var(--corp-700)); color:rgb(var(--ink-strong)); border-radius:9px; min-height:40px; padding:9px 12px; font-size:12px; outline:none; width:100%; }
+        #wardrobe .wardrobe-field:focus { border-color:var(--wardrobe-gold); box-shadow:0 0 0 3px var(--wardrobe-gold-soft); }
+        #wardrobe .wardrobe-garment-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr)); gap:16px; }
+        #wardrobe .wardrobe-card { background:rgb(var(--corp-800)); border:1px solid rgb(var(--corp-700)); border-radius:15px; overflow:hidden; min-width:0; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+        #wardrobe .wardrobe-card:hover { transform:translateY(-3px); border-color:rgba(199,168,117,.56); box-shadow:0 12px 28px rgba(0,0,0,.12); }
+        #wardrobe .wardrobe-garment-visual { height:clamp(165px,20vw,224px); background:linear-gradient(145deg,#f8f7f3,#e9e6df); position:relative; display:flex; align-items:center; justify-content:center; padding:12px; }
+        #wardrobe .wardrobe-garment-visual img { width:100%; height:100%; object-fit:contain; }
+        #wardrobe .wardrobe-photo-count { position:absolute; right:10px; bottom:10px; background:rgba(16,22,32,.78); color:#fff; padding:4px 8px; border-radius:99px; font-size:10px; backdrop-filter:blur(8px); }
+        #wardrobe .wardrobe-status-pill { display:inline-flex; align-items:center; gap:5px; border-radius:99px; padding:4px 8px; font-size:9px; font-weight:700; letter-spacing:.03em; white-space:nowrap; }
+        #wardrobe .wardrobe-mini-action { color:rgb(var(--gray-300)); background:rgb(var(--corp-900)); border:1px solid rgb(var(--corp-700)); border-radius:8px; padding:7px 9px; font-size:10px; font-weight:600; transition:all .15s ease; }
+        #wardrobe .wardrobe-mini-action:hover { color:rgb(var(--ink-strong)); border-color:var(--wardrobe-gold); }
+        #wardrobe .wardrobe-outfit-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr)); gap:16px; }
+        #wardrobe .wardrobe-outfit-card { background:rgb(var(--corp-800)); border:1px solid rgb(var(--corp-700)); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+        #wardrobe .wardrobe-outfit-card:hover { transform:translateY(-3px); border-color:rgba(199,168,117,.62); box-shadow:0 14px 32px rgba(0,0,0,.14); }
+        #wardrobe .wardrobe-outfit-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; background:#eeece6; padding:9px; }
+        #wardrobe .wardrobe-outfit-gallery > div { height:clamp(90px,11vw,132px); overflow:hidden; border-radius:8px; background:#faf9f6; display:flex; align-items:center; justify-content:center; }
+        #wardrobe .wardrobe-outfit-gallery img { width:100%; height:100%; object-fit:contain; }
+        #wardrobe .wardrobe-trip-card { background:linear-gradient(145deg,rgb(var(--corp-800)),rgb(var(--corp-900))); border:1px solid rgb(var(--corp-700)); border-radius:16px; padding:17px; transition:border-color .18s ease,transform .18s ease; }
+        #wardrobe .wardrobe-trip-card:hover { border-color:rgba(199,168,117,.52); transform:translateY(-2px); }
+        #wardrobe .wardrobe-trip-date { color:var(--wardrobe-gold); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+        #wardrobe .wardrobe-modal-panel { background:rgb(var(--corp-800)); border:1px solid rgb(var(--corp-700)); border-radius:19px; box-shadow:0 28px 80px rgba(0,0,0,.35); }
+        #wardrobe .wardrobe-detail-panel { border:1px solid rgb(var(--corp-700)); border-radius:16px; background:rgb(var(--corp-800)); padding:16px; }
+        #wardrobe .wardrobe-gold-rule { height:1px; background:linear-gradient(90deg,var(--wardrobe-gold),transparent); opacity:.55; }
+        #wardrobe .wardrobe-confirm-backdrop { background:rgba(5,9,17,.82); backdrop-filter:blur(7px); }
+        #wardrobe .wardrobe-confirm-panel { background:rgb(var(--corp-800)); border:1px solid rgba(199,168,117,.36); border-radius:18px; box-shadow:0 28px 90px rgba(0,0,0,.5); }
+        #wardrobe .wardrobe-danger { color:#fca5a5; background:rgba(127,29,29,.20); border:1px solid rgba(248,113,113,.28); }
+        #wardrobe .wardrobe-icon-button { width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:rgb(var(--corp-900));border:1px solid rgb(var(--corp-700));color:rgb(var(--gray-300)); }
+        #wardrobe .wardrobe-icon-button:hover { color:rgb(var(--ink-strong));border-color:var(--wardrobe-gold); }
+        [data-theme="light"] #wardrobe .wardrobe-hero { background:radial-gradient(ellipse at 92% 12%,rgba(199,168,117,.20),transparent 35%),linear-gradient(125deg,#253147,#354158 68%,#454b56); }
+        [data-theme="light"] #wardrobe .wardrobe-toolbar,
+        [data-theme="light"] #wardrobe .wardrobe-card,
+        [data-theme="light"] #wardrobe .wardrobe-outfit-card,
+        [data-theme="light"] #wardrobe .wardrobe-trip-card { box-shadow:0 5px 18px rgba(31,41,55,.045); }
+        /* Theme-aware contrast: retain the atelier look while following Rishab OS light/dark surfaces. */
+        #wardrobe.wardrobe-premium { --wardrobe-status-positive:#4ade80; --wardrobe-status-warning:#facc15; --wardrobe-status-muted:#cbd5e1; }
+        #wardrobe .wardrobe-secondary { background:rgb(var(--corp-900) / .74); color:rgb(var(--ink-strong)); border:1px solid rgb(var(--corp-700)); }
+        #wardrobe .wardrobe-secondary:hover { background:rgb(var(--corp-700) / .48); border-color:var(--wardrobe-gold); }
+        #wardrobe .wardrobe-mini-action { color:rgb(var(--gray-300)); }
+        #wardrobe .wardrobe-mini-action:hover { color:rgb(var(--ink-strong)); }
+        #wardrobe .wardrobe-garment-visual > div > span,
+        #wardrobe .wardrobe-outfit-gallery .text-gray-400,
+        #wardrobe .wardrobe-outfit-gallery .text-gray-500,
+        #wardrobe .wardrobe-photo-canvas .text-gray-500 { color:#64748b !important; }
+        #wardrobe .wardrobe-crop-stage { position:relative; width:100%; height:min(58vh,560px); min-height:260px; background:#17191d; touch-action:none; user-select:none; }
+        #wardrobe .wardrobe-crop-image-wrap { position:absolute; overflow:hidden; }
+        #wardrobe .wardrobe-crop-image-wrap img { display:block; width:100%; height:100%; object-fit:fill; pointer-events:none; user-select:none; }
+        #wardrobe .wardrobe-crop-selection { position:absolute; box-sizing:border-box; border:1.5px solid #fff; box-shadow:0 0 0 9999px rgba(0,0,0,.54); cursor:move; touch-action:none; }
+        #wardrobe .wardrobe-crop-selection:before { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to right,transparent 33.15%,rgba(255,255,255,.62) 33.33%,transparent 33.6%,transparent 66.45%,rgba(255,255,255,.62) 66.66%,transparent 66.9%),linear-gradient(to bottom,transparent 33.15%,rgba(255,255,255,.62) 33.33%,transparent 33.6%,transparent 66.45%,rgba(255,255,255,.62) 66.66%,transparent 66.9%); }
+        #wardrobe .wardrobe-crop-handle { position:absolute; display:block; width:12px; height:12px; background:#fff; border:1px solid #4b5563; border-radius:2px; z-index:2; touch-action:none; }
+        #wardrobe .wardrobe-crop-handle.nw { left:-6px; top:-6px; cursor:nwse-resize; }
+        #wardrobe .wardrobe-crop-handle.n { left:calc(50% - 5px); top:-6px; width:10px; height:10px; cursor:ns-resize; }
+        #wardrobe .wardrobe-crop-handle.ne { right:-6px; top:-6px; cursor:nesw-resize; }
+        #wardrobe .wardrobe-crop-handle.e { right:-6px; top:calc(50% - 5px); width:10px; height:10px; cursor:ew-resize; }
+        #wardrobe .wardrobe-crop-handle.se { right:-6px; bottom:-6px; cursor:nwse-resize; }
+        #wardrobe .wardrobe-crop-handle.s { left:calc(50% - 5px); bottom:-6px; width:10px; height:10px; cursor:ns-resize; }
+        #wardrobe .wardrobe-crop-handle.sw { left:-6px; bottom:-6px; cursor:nesw-resize; }
+        #wardrobe .wardrobe-crop-handle.w { left:-6px; top:calc(50% - 5px); width:10px; height:10px; cursor:ew-resize; }
+        [data-theme="light"] #wardrobe .wardrobe-kicker { color:#805b2a; }
+        [data-theme="light"] #wardrobe .wardrobe-hero .wardrobe-kicker { color:#e5d0a9; }
+        [data-theme="light"] #wardrobe .wardrobe-trip-date { color:#805b2a; }
+        [data-theme="light"] #wardrobe .text-gray-500 { color:#64748b !important; }
+        [data-theme="light"] #wardrobe .text-amber-300 { color:#805b2a !important; }
+        [data-theme="light"] #wardrobe .text-green-300 { color:#166534 !important; }
+        [data-theme="light"] #wardrobe .wardrobe-danger { color:#b42318; background:rgba(180,35,24,.09); border-color:rgba(180,35,24,.28); }
+        [data-theme="light"] #wardrobe.wardrobe-premium { --wardrobe-status-positive:#166534; --wardrobe-status-warning:#854d0e; --wardrobe-status-muted:#475569; }
+        [data-theme="dark"] #wardrobe .text-gray-500 { color:#aeb8ca !important; }
+        [data-theme="dark"] #wardrobe .wardrobe-danger { color:#fecaca; }
+        @media (max-width:640px) {
+            #wardrobe .wardrobe-crop-stage { height:min(54vh,440px); min-height:240px; }
+        }
+
+        @media (max-width:640px) {
+            #wardrobe .wardrobe-hero { border-radius:17px; }
+            #wardrobe .wardrobe-stat { min-width:0; padding-left:10px; }
+            #wardrobe .wardrobe-stat strong { font-size:21px; }
+            #wardrobe .wardrobe-stat span { font-size:8px; }
+            #wardrobe .wardrobe-tab { padding:10px 11px; font-size:11px; }
+            #wardrobe .wardrobe-garment-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+            #wardrobe .wardrobe-garment-visual { height:clamp(145px,48vw,205px); padding:8px; }
+            #wardrobe .wardrobe-outfit-grid { grid-template-columns:1fr; gap:12px; }
+        }
+        @media (prefers-reduced-motion:reduce) { #wardrobe .wardrobe-card,#wardrobe .wardrobe-outfit-card,#wardrobe .wardrobe-trip-card,#wardrobe .wardrobe-primary { transition:none; } }
+
+    
+
+        /* ============================================================
+           RISHAB OS — SIGNATURE EDITION APPLICATION SKIN
+           Visual layer only: existing modules, controls and data flows
+           remain in place. All surfaces follow the two palette tokens.
+           ============================================================ */
+        html, body { background: var(--sig-bg); color: var(--sig-ink); }
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: -.01em; }
+        #main-app { background: var(--sig-bg); }
+        #main-app > .md\:hidden { background: var(--sig-surface); border-color: var(--sig-line); box-shadow: 0 5px 20px rgba(20,35,25,.045); }
+        #main-app > .md\:hidden h1, #sidebar > div:first-child h1 { font-family: Georgia, "Times New Roman", serif; letter-spacing: .015em; }
+        #sidebar { background: var(--sig-surface); border-color: var(--sig-line); box-shadow: 5px 0 28px rgba(25,40,30,.035); }
+        #sidebar > div:first-child { padding-top: 23px; }
+        #sidebar > div:first-child h1 { font-weight: 600; font-size: 22px; }
+        #sidebar [id^="nav-"] { transition: background-color .18s ease, color .18s ease, transform .18s ease; }
+        #sidebar [id^="nav-"]:hover { border-radius: 12px; }
+        #sidebar [id^="nav-"].bg-corp-700 { background: var(--sig-green-soft) !important; color: var(--sig-green) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sig-green) 16%, transparent); }
+        #sidebar .border-l { border-color: var(--sig-line); }
+        #sidebar .text-gray-300 { color: var(--sig-ink-2); }
+        #sidebar .text-gray-400 { color: var(--sig-muted); }
+        #sidebar .hover\:text-white:hover { color: var(--sig-ink); }
+        #sidebar .bg-corp-900 { background: var(--sig-surface-2); }
+        #sidebar .rounded-lg { border-radius: 12px; }
+        #sidebar .rounded-xl { border-radius: 15px; }
+        #main-app main { background: var(--sig-bg); }
+        #main-app main > section:not(#wardrobe) { color: var(--sig-ink); }
+        #main-app main > section:not(#wardrobe) > h2,
+        #main-app main > section:not(#wardrobe) > div > h2,
+        #main-app main > section:not(#wardrobe) > div > div > h2 {
+            color: var(--sig-ink) !important;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 500;
+            letter-spacing: -.025em;
+        }
+        #main-app main > section:not(#wardrobe) > h2 { position: relative; }
+        #main-app main > section:not(#wardrobe) > h2::after {
+            content: ""; display: block; width: 42px; height: 2px; margin-top: 10px;
+            border-radius: 2px; background: linear-gradient(90deg, var(--sig-gold), transparent);
+        }
+        #main-app main > section:not(#wardrobe) .bg-corp-800 { background-color: var(--sig-surface); }
+        #main-app main > section:not(#wardrobe) .bg-corp-900 { background-color: var(--sig-surface-2); }
+        #main-app main > section:not(#wardrobe) .border-corp-700,
+        #main-app main > section:not(#wardrobe) .border-corp-600 { border-color: var(--sig-line); }
+        #main-app main > section:not(#wardrobe) .bg-corp-800.border,
+        #main-app main > section:not(#wardrobe) .bg-corp-900.border { box-shadow: var(--sig-shadow-sm); }
+        #main-app main > section:not(#wardrobe) .rounded-xl { border-radius: 17px; }
+        #main-app main > section:not(#wardrobe) .rounded-2xl { border-radius: 21px; }
+        #main-app main > section:not(#wardrobe) .shadow-lg { box-shadow: var(--sig-shadow-sm); }
+        #main-app main > section:not(#wardrobe) .shadow-xl,
+        #main-app main > section:not(#wardrobe) .shadow-2xl { box-shadow: var(--sig-shadow); }
+        #main-app h3.font-bold, #main-app h3.font-semibold { letter-spacing: -.012em; }
+        #main-app main > section:not(#wardrobe) input:not([type="checkbox"]):not([type="radio"]),
+        #main-app main > section:not(#wardrobe) select,
+        #main-app main > section:not(#wardrobe) textarea {
+            color: var(--sig-ink); border-color: var(--sig-line);
+        }
+        #main-app main > section:not(#wardrobe) input::placeholder,
+        #main-app main > section:not(#wardrobe) textarea::placeholder { color: var(--sig-muted-2); opacity: 1; }
+        #main-app main > section:not(#wardrobe) input:focus,
+        #main-app main > section:not(#wardrobe) select:focus,
+        #main-app main > section:not(#wardrobe) textarea:focus {
+            outline: none; border-color: var(--sig-green) !important;
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--sig-green) 17%, transparent);
+        }
+        #main-app main > section:not(#wardrobe) select option { color: var(--sig-ink); background: var(--sig-surface); }
+        #main-app button { transition-timing-function: ease; }
+        #main-app main > section:not(#wardrobe) button.bg-corp-600,
+        #main-app main > section:not(#wardrobe) button.bg-corp-500,
+        #main-app main > section:not(#wardrobe) .bg-corp-600 { background-color: var(--sig-green); }
+        #main-app main > section:not(#wardrobe) button.bg-corp-600:hover,
+        #main-app main > section:not(#wardrobe) button.bg-corp-500:hover { background-color: var(--sig-green) !important; filter: brightness(1.08); }
+        #main-app main > section:not(#wardrobe) .text-corp-400 { color: var(--sig-green) !important; }
+        #main-app main > section:not(#wardrobe) .hover\:border-corp-500:hover { border-color: var(--sig-green) !important; }
+        #main-app main > section:not(#wardrobe) .focus\:border-corp-500:focus { border-color: var(--sig-green) !important; }
+        #main-app main > section:not(#wardrobe) .text-green-400 { color: var(--sig-green) !important; }
+        #main-app main > section:not(#wardrobe) .text-green-500 { color: var(--sig-green) !important; }
+        #main-app main > section:not(#wardrobe) .bg-green-500\/20,
+        #main-app main > section:not(#wardrobe) .bg-green-600\/20 { background: var(--sig-green-soft) !important; }
+        #main-app main > section:not(#wardrobe) .text-red-400,
+        #main-app main > section:not(#wardrobe) .text-red-500 { color: var(--sig-red) !important; }
+        #main-app main > section:not(#wardrobe) .bg-red-900\/40,
+        #main-app main > section:not(#wardrobe) .bg-red-900\/30,
+        #main-app main > section:not(#wardrobe) .bg-red-900\/20 { background: var(--sig-red-soft) !important; }
+        #main-app main > section:not(#wardrobe) .text-blue-400 { color: var(--sig-blue) !important; }
+        #main-app main > section:not(#wardrobe) .bg-blue-900\/40,
+        #main-app main > section:not(#wardrobe) .bg-blue-900\/30 { background: var(--sig-blue-soft) !important; }
+        #main-app main > section:not(#wardrobe) .text-yellow-400,
+        #main-app main > section:not(#wardrobe) .text-amber-400 { color: var(--sig-amber) !important; }
+        #bottom-nav { background: var(--sig-surface); border-color: var(--sig-line); box-shadow: 0 -6px 24px rgba(20,35,25,.055); }
+        .bnav-btn { color: var(--sig-muted); }
+        .bnav-btn.active { color: var(--sig-green); }
+        #fab-record { box-shadow: 0 12px 26px color-mix(in srgb, var(--sig-green) 24%, transparent); }
+        #settings .bg-corp-800, #settings .bg-corp-900 { background-color: var(--sig-surface); }
+        #settings .bg-corp-900 { background-color: var(--sig-surface-2); }
+        #settings #thm-light, #settings #thm-dark, #settings #thm-system { min-height: 40px; }
+        #settings #thm-light.bg-corp-600,
+        #settings #thm-dark.bg-corp-600,
+        #settings #thm-system.bg-corp-600 { background: var(--sig-green) !important; color: #fff !important; }
+        #auth-screen { background: radial-gradient(ellipse at 18% 12%, color-mix(in srgb, var(--sig-green) 22%, transparent), transparent 42%), var(--sig-bg); }
+        #auth-screen > div { border-radius: 24px; box-shadow: var(--sig-shadow); }
+        #lock-screen, #vault-screen, #connect-curtain { background: color-mix(in srgb, var(--sig-bg) 94%, transparent); }
+        #quick-jump, #task-modal, #tx-modal, #confirm-modal { backdrop-filter: blur(8px); }
+        #demo-banner { background: var(--sig-gold-soft); color: var(--sig-gold); border-color: color-mix(in srgb, var(--sig-gold) 35%, var(--sig-line)); }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) .bg-corp-600,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-corp-600,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-corp-500 { color: #fff !important; }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) .text-white { color: var(--sig-ink) !important; }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-corp-600.text-white,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-corp-500.text-white,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) .bg-corp-600.text-white { color: #fff !important; }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-red-600,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-red-500,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-green-600,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-green-500,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-blue-600,
+        [data-theme="light"] #main-app main > section:not(#wardrobe) button.bg-blue-500 { color: #fff !important; }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) .text-gray-100 { color: #1C2A22 !important; }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) .text-gray-200 { color: #46564B !important; }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) .text-gray-300 { color: #5F6B62 !important; }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) .text-gray-400 { color: #5F6B62 !important; }
+        [data-theme="light"] #main-app main > section:not(#wardrobe) .text-gray-500 { color: #667369 !important; }
+        [data-theme="dark"] #main-app main > section:not(#wardrobe) .text-gray-100 { color: #F3F2E9 !important; }
+        [data-theme="dark"] #main-app main > section:not(#wardrobe) .text-gray-200 { color: #D0D9D0 !important; }
+        [data-theme="dark"] #main-app main > section:not(#wardrobe) .text-gray-300 { color: #A5B3A8 !important; }
+        [data-theme="dark"] #main-app main > section:not(#wardrobe) .text-gray-400 { color: #A5B3A8 !important; }
+        [data-theme="dark"] #main-app main > section:not(#wardrobe) .text-gray-500 { color: #829187 !important; }
+        @media (max-width: 767px) {
+            #main-app main > section:not(#wardrobe) { padding-left: 16px; padding-right: 16px; }
+            #main-app main > section:not(#wardrobe) > h2 { font-size: 27px; }
+            #sidebar { box-shadow: 12px 0 35px rgba(0,0,0,.16); }
+        }
+
     </style>
     <script>
         // Apply the saved theme immediately so there is no flash of the wrong theme.
@@ -308,10 +604,12 @@
                     resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
                 }
                 document.documentElement.setAttribute('data-theme', resolved);
-                var accent = localStorage.getItem('rishab_accent');
-                if (accent && accent !== 'blue') document.documentElement.setAttribute('data-accent', accent);
+                localStorage.removeItem('rishab_accent');
+                document.documentElement.removeAttribute('data-accent');
             } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
+                var systemDark = false;
+                try { systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (_) {}
+                document.documentElement.setAttribute('data-theme', systemDark ? 'dark' : 'light');
             }
         })();
     </script>
@@ -981,81 +1279,123 @@
                 <div id="docs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </section>
 
-            <section id="wardrobe" class="hidden w-full max-w-7xl p-4 md:p-10 mx-auto">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Wardrobe Planner</h2>
-                        <p class="text-sm text-gray-400 mt-1">Your clothes, combinations and trip outfits in one place.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="openWardrobeGarmentEditor()" class="bg-corp-600 hover:bg-corp-500 text-white px-4 py-2.5 rounded-lg text-sm font-semibold shadow transition">＋ Add garment</button>
-                        <button type="button" onclick="openWardrobeOutfitEditor()" class="bg-corp-800 hover:bg-corp-700 text-gray-200 border border-corp-700 px-4 py-2.5 rounded-lg text-sm font-medium transition">＋ Create outfit</button>
-                    </div>
-                </div>
-
-                <div class="rounded-xl border border-corp-700 bg-corp-800/70 p-3 md:p-4 mb-5">
-                    <div class="flex items-start gap-3">
-                        <span class="text-xl">✨</span>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold text-white">Photo enhancement is limited to garment upload</p>
-                            <p class="text-xs text-gray-400 mt-1">The original photo is retained. Steam-iron and background enhancement can be enabled by connecting a secure AI image endpoint; no AI service or secret key is embedded in this HTML file.</p>
+            <section id="wardrobe" class="hidden w-full max-w-[1500px] p-3 sm:p-4 lg:p-8 mx-auto wardrobe-premium">
+                <div class="wardrobe-hero mb-5 sm:mb-6">
+                    <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-7 relative z-10">
+                        <div class="max-w-2xl">
+                            <p class="wardrobe-kicker mb-3">RISHAB OS &nbsp; / &nbsp; THE PERSONAL EDIT</p>
+                            <h2 class="wardrobe-title">The Wardrobe<span style="color:#c7a875">.</span></h2>
+                            <p class="wardrobe-hero-copy mt-3">A considered edit of everything you own. Curate individual pieces, compose complete looks and plan every trip with intention.</p>
+                            <div class="wardrobe-gold-rule max-w-[330px] mt-5"></div>
+                            <div class="flex flex-wrap gap-5 sm:gap-7 mt-5">
+                                <div class="wardrobe-stat"><strong id="wardrobe-stat-items">0</strong><span>Pieces</span></div>
+                                <div class="wardrobe-stat"><strong id="wardrobe-stat-outfits">0</strong><span>Looks</span></div>
+                                <div class="wardrobe-stat"><strong id="wardrobe-stat-trips">0</strong><span>Trips</span></div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="openWardrobeGarmentEditor()" class="wardrobe-primary rounded-xl px-4 py-3 text-xs font-bold">＋ Add a piece</button>
+                            <button type="button" onclick="openWardrobeOutfitEditor()" class="wardrobe-secondary rounded-xl px-4 py-3 text-xs font-semibold">＋ Compose a look</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap gap-2 border-b border-corp-700 mb-5 pb-3" role="tablist" aria-label="Wardrobe sections">
-                    <button id="wardrobe-tab-closet" type="button" onclick="showWardrobeView('closet')" class="view-tab active">👕 My Closet</button>
-                    <button id="wardrobe-tab-outfits" type="button" onclick="showWardrobeView('outfits')" class="view-tab">🧥 Outfit Studio</button>
-                    <button id="wardrobe-tab-trips" type="button" onclick="showWardrobeView('trips')" class="view-tab">🧳 My Trips</button>
-                </div>
+                <nav class="wardrobe-tabbar mb-5" role="tablist" aria-label="Wardrobe sections">
+                    <button id="wardrobe-tab-closet" type="button" onclick="showWardrobeView('closet')" class="wardrobe-tab active" role="tab" aria-selected="true"><span>01</span> My Closet <span id="wardrobe-tab-count-closet" class="wardrobe-tab-count">0</span></button>
+                    <button id="wardrobe-tab-outfits" type="button" onclick="showWardrobeView('outfits')" class="wardrobe-tab" role="tab" aria-selected="false"><span>02</span> Outfit Studio <span id="wardrobe-tab-count-outfits" class="wardrobe-tab-count">0</span></button>
+                    <button id="wardrobe-tab-trips" type="button" onclick="showWardrobeView('trips')" class="wardrobe-tab" role="tab" aria-selected="false"><span>03</span> My Trips <span id="wardrobe-tab-count-trips" class="wardrobe-tab-count">0</span></button>
+                </nav>
 
-                <div id="wardrobe-panel-closet">
-                    <div class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between mb-4">
-                        <div class="relative flex-1 max-w-xl">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-                            <input id="wardrobe-search" type="search" oninput="renderWardrobeCloset()" placeholder="Search garments, brands, colours..." class="w-full bg-corp-800 border border-corp-700 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white outline-none focus:border-corp-500">
+                <div id="wardrobe-panel-closet" role="tabpanel" aria-labelledby="wardrobe-tab-closet">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
+                        <div><p class="wardrobe-kicker">THE COLLECTION</p><h3 class="wardrobe-section-heading mt-1">My Closet</h3><p class="wardrobe-section-sub">Every piece, kept in its place. Select a photograph to inspect it up close.</p></div>
+                        <button type="button" onclick="openWardrobeGarmentEditor()" class="wardrobe-primary rounded-xl px-4 py-2.5 text-xs font-bold self-start md:self-auto">＋ Upload garment</button>
+                    </div>
+                    <div class="wardrobe-toolbar mb-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
+                            <div class="sm:col-span-2 xl:col-span-1 relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">⌕</span><input id="wardrobe-search" type="search" oninput="renderWardrobeCloset()" placeholder="Search pieces, brands, colours…" class="wardrobe-field pl-9"></div>
+                            <select id="wardrobe-category-filter" onchange="renderWardrobeCloset()" class="wardrobe-field"><option value="">All categories</option></select>
+                            <select id="wardrobe-availability-filter" onchange="renderWardrobeCloset()" class="wardrobe-field"><option value="">All availability</option><option value="available">Available</option><option value="laundry">In laundry</option><option value="repair">Needs repair</option></select>
+                            <select id="wardrobe-status-filter" onchange="renderWardrobeCloset()" class="wardrobe-field"><option value="active">Active closet</option><option value="archived">Disregarded / archived</option><option value="all">All pieces</option></select>
                         </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full lg:w-auto">
-                            <select id="wardrobe-category-filter" onchange="renderWardrobeCloset()" class="min-w-0 bg-corp-800 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"><option value="">All categories</option></select>
-                            <select id="wardrobe-availability-filter" onchange="renderWardrobeCloset()" class="min-w-0 bg-corp-800 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"><option value="">All availability</option><option value="available">Available</option><option value="laundry">In laundry</option><option value="repair">Needs repair</option></select>
-                            <select id="wardrobe-status-filter" onchange="renderWardrobeCloset()" class="col-span-2 sm:col-span-1 min-w-0 bg-corp-800 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"><option value="active">Active closet</option><option value="archived">Disregarded / archived</option><option value="all">All items</option></select>
-                        </div>
                     </div>
-                    <div class="flex items-center justify-between mb-3">
-                        <p id="wardrobe-closet-count" class="text-xs text-gray-400">0 garments</p>
-                        <button type="button" onclick="openWardrobeGarmentEditor()" class="text-xs text-corp-300 hover:text-white font-medium">Upload another garment ＋</button>
-                    </div>
-                    <div id="wardrobe-closet-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-5"></div>
+                    <div class="flex items-center justify-between mb-3 px-1"><p id="wardrobe-closet-count" class="text-[11px] tracking-wide text-gray-400">0 pieces</p><span class="text-[10px] text-gray-500 uppercase tracking-[.16em]">Tap image to enlarge</span></div>
+                    <div id="wardrobe-closet-grid" class="wardrobe-garment-grid"></div>
                 </div>
 
-                <div id="wardrobe-panel-outfits" class="hidden">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                        <div><h3 class="text-lg font-bold text-white">Saved combinations</h3><p class="text-xs text-gray-400 mt-1">Build complete looks from garments in your closet.</p></div>
-                        <button type="button" onclick="openWardrobeOutfitEditor()" class="bg-corp-600 hover:bg-corp-500 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">＋ Create outfit</button>
+                <div id="wardrobe-panel-outfits" class="hidden" role="tabpanel" aria-labelledby="wardrobe-tab-outfits">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
+                        <div><p class="wardrobe-kicker">COMPOSED BY YOU</p><h3 class="wardrobe-section-heading mt-1">Outfit Studio</h3><p class="wardrobe-section-sub">Bring individual pieces together into a complete look — from everyday edits to occasion dressing.</p></div>
+                        <button type="button" onclick="openWardrobeOutfitEditor()" class="wardrobe-primary rounded-xl px-4 py-2.5 text-xs font-bold self-start md:self-auto">＋ Create combination</button>
                     </div>
-                    <div id="wardrobe-outfits-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                    <div class="wardrobe-toolbar mb-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input id="wardrobe-outfit-search" type="search" oninput="renderWardrobeOutfits()" placeholder="Search saved looks…" class="wardrobe-field">
+                        <select id="wardrobe-outfit-type-filter" onchange="renderWardrobeOutfits()" class="wardrobe-field"><option value="">All combination types</option><option>Casual look</option><option>Smart casual</option><option>Formal set</option><option>Two-piece suit</option><option>Three-piece suit</option><option>Tuxedo</option><option>Jodhpuri suit</option><option>Ethnic set</option><option>Custom</option></select>
+                    </div>
+                    <p id="wardrobe-outfit-count" class="text-[11px] tracking-wide text-gray-400 mb-3 px-1">0 saved looks</p>
+                    <div id="wardrobe-outfits-grid" class="wardrobe-outfit-grid"></div>
                 </div>
 
-                <div id="wardrobe-panel-trips" class="hidden">
-                    <div class="bg-corp-800 border border-corp-700 rounded-xl p-4 md:p-5 mb-5">
-                        <h3 class="text-base font-bold text-white mb-3">Create a trip</h3>
-                        <form id="wardrobe-trip-form" onsubmit="createWardrobeTrip(event)" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3 items-end">
-                            <div class="sm:col-span-2 xl:col-span-2"><label class="block text-xs text-gray-400 mb-1">Trip name</label><input id="wardrobe-trip-name" required maxlength="80" placeholder="e.g. Yelagiri weekend" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"></div>
-                            <div><label class="block text-xs text-gray-400 mb-1">Destination</label><input id="wardrobe-trip-destination" placeholder="e.g. Yelagiri" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"></div>
-                            <div><label class="block text-xs text-gray-400 mb-1">Trip type</label><select id="wardrobe-trip-type" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"><option>Vacation</option><option>Work</option><option>Wedding</option><option>Other</option></select></div>
-                            <div><label class="block text-xs text-gray-400 mb-1">Start date</label><input id="wardrobe-trip-start" type="date" required class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"></div>
-                            <div><label class="block text-xs text-gray-400 mb-1">End date</label><input id="wardrobe-trip-end" type="date" required class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"></div>
-                            <div class="sm:col-span-2 xl:col-span-6"><button type="submit" class="bg-corp-600 hover:bg-corp-500 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">Create trip</button></div>
-                        </form>
+                <div id="wardrobe-panel-trips" class="hidden" role="tabpanel" aria-labelledby="wardrobe-tab-trips">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
+                        <div><p class="wardrobe-kicker">DRESS WITH INTENTION</p><h3 class="wardrobe-section-heading mt-1">My Trips</h3><p class="wardrobe-section-sub">Build an itinerary, assign a look to each day and keep your packing list together.</p></div>
+                        <button type="button" onclick="openWardrobeTripEditor()" class="wardrobe-primary rounded-xl px-4 py-2.5 text-xs font-bold self-start md:self-auto">＋ Plan a trip</button>
                     </div>
-                    <div id="wardrobe-trips-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-5"></div>
+                    <div id="wardrobe-trips-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 mb-5"></div>
                     <div id="wardrobe-trip-detail" class="hidden"></div>
                 </div>
 
-                <div id="wardrobe-modal" class="hidden fixed inset-0 z-[170] bg-black/70 p-3 sm:p-6 flex items-center justify-center" onclick="if(event.target===this)closeWardrobeModal()">
-                    <div class="bg-corp-800 border border-corp-700 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto">
-                        <div class="sticky top-0 bg-corp-800 border-b border-corp-700 px-4 md:px-6 py-4 flex items-center justify-between z-10"><h3 id="wardrobe-modal-title" class="font-bold text-white text-lg">Add garment</h3><button type="button" onclick="closeWardrobeModal()" class="text-gray-400 hover:text-white text-2xl leading-none">×</button></div>
+                <div id="wardrobe-modal" class="hidden fixed inset-0 z-[170] bg-black/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" onclick="if(event.target===this)closeWardrobeModal()">
+                    <div class="wardrobe-modal-panel w-full max-w-2xl max-h-[94vh] overflow-y-auto">
+                        <div class="sticky top-0 bg-corp-800/95 backdrop-blur border-b border-corp-700 px-4 md:px-6 py-4 flex items-center justify-between z-10"><div><p class="wardrobe-kicker">THE PERSONAL EDIT</p><h3 id="wardrobe-modal-title" class="font-semibold text-white text-lg mt-0.5">Add garment</h3></div><button type="button" onclick="closeWardrobeModal()" class="wardrobe-icon-button text-xl" aria-label="Close">×</button></div>
                         <div id="wardrobe-modal-content" class="p-4 md:p-6"></div>
+                    </div>
+                </div>
+
+                <div id="wardrobe-crop-modal" class="hidden fixed inset-0 z-[190] bg-black/90 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" onclick="if(event.target===this)closeWardrobeCrop()">
+                    <div class="wardrobe-modal-panel w-full max-w-2xl max-h-[94vh] overflow-y-auto p-4 sm:p-5">
+                        <div class="flex items-center justify-between gap-3 mb-3"><div><h3 class="text-lg font-bold text-white">Crop photograph</h3><p class="text-xs text-gray-400 mt-1">Drag the crop area to move it. Pull any edge or corner to adjust the frame.</p></div><button type="button" onclick="closeWardrobeCrop()" class="wardrobe-icon-button text-xl" aria-label="Close crop tool">×</button></div>
+                        <div id="wardrobe-crop-stage" class="wardrobe-crop-stage mx-auto rounded-xl overflow-hidden" onpointermove="wardrobeCropPointerMove(event)" onpointerup="wardrobeCropPointerUp(event)" onpointercancel="wardrobeCropPointerUp(event)">
+                            <div id="wardrobe-crop-image-wrap" class="wardrobe-crop-image-wrap"><img id="wardrobe-crop-image" alt="Crop preview" draggable="false"></div>
+                            <div id="wardrobe-crop-selection" class="wardrobe-crop-selection" onpointerdown="wardrobeCropPointerDown(event,'move')">
+                                <span class="wardrobe-crop-handle nw" data-handle="nw" onpointerdown="wardrobeCropPointerDown(event,'nw')"></span>
+                                <span class="wardrobe-crop-handle n" data-handle="n" onpointerdown="wardrobeCropPointerDown(event,'n')"></span>
+                                <span class="wardrobe-crop-handle ne" data-handle="ne" onpointerdown="wardrobeCropPointerDown(event,'ne')"></span>
+                                <span class="wardrobe-crop-handle e" data-handle="e" onpointerdown="wardrobeCropPointerDown(event,'e')"></span>
+                                <span class="wardrobe-crop-handle se" data-handle="se" onpointerdown="wardrobeCropPointerDown(event,'se')"></span>
+                                <span class="wardrobe-crop-handle s" data-handle="s" onpointerdown="wardrobeCropPointerDown(event,'s')"></span>
+                                <span class="wardrobe-crop-handle sw" data-handle="sw" onpointerdown="wardrobeCropPointerDown(event,'sw')"></span>
+                                <span class="wardrobe-crop-handle w" data-handle="w" onpointerdown="wardrobeCropPointerDown(event,'w')"></span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-3">The crop can be any shape. The original photograph remains unchanged until you apply the crop.</p>
+                        <div class="flex flex-wrap justify-end gap-2 mt-5"><button type="button" onclick="wardrobeCropResetSelection()" class="wardrobe-secondary px-4 py-2 rounded-lg text-sm">Reset crop</button><button type="button" onclick="closeWardrobeCrop()" class="wardrobe-secondary px-4 py-2 rounded-lg text-sm">Cancel</button><button type="button" onclick="applyWardrobeCrop()" class="wardrobe-primary px-5 py-2 rounded-lg text-sm font-semibold">Apply crop</button></div>
+                    </div>
+                </div>
+
+                <div id="wardrobe-viewer" class="hidden fixed inset-0 z-[200] bg-black/95 p-3 sm:p-6 flex items-center justify-center" onclick="if(event.target===this)closeWardrobeViewer()">
+                    <div class="w-full max-w-5xl h-full max-h-[94vh] flex flex-col">
+                        <div class="flex items-center justify-between gap-3 text-white mb-3"><div class="min-w-0"><h3 id="wardrobe-viewer-title" class="font-semibold truncate">Garment</h3><p id="wardrobe-viewer-counter" class="text-xs text-gray-400 mt-0.5"></p></div><button type="button" onclick="closeWardrobeViewer()" class="text-gray-300 hover:text-white text-3xl leading-none px-2">×</button></div>
+                        <div class="flex-1 min-h-0 flex items-center justify-center gap-2 sm:gap-4"><button type="button" onclick="wardrobeViewerMove(-1)" class="shrink-0 text-white bg-white/10 hover:bg-white/20 rounded-full w-9 h-9 sm:w-11 sm:h-11 text-2xl" aria-label="Previous photo">‹</button><div class="flex-1 min-w-0 h-full min-h-[220px] flex items-center justify-center overflow-hidden"><img id="wardrobe-viewer-image" alt="Garment photo" ondblclick="wardrobeViewerToggleZoom()" class="max-w-full max-h-full object-contain transition-transform duration-150" style="transform:scale(1)"></div><button type="button" onclick="wardrobeViewerMove(1)" class="shrink-0 text-white bg-white/10 hover:bg-white/20 rounded-full w-9 h-9 sm:w-11 sm:h-11 text-2xl" aria-label="Next photo">›</button></div>
+                        <div id="wardrobe-viewer-thumbnails" class="flex items-center justify-center gap-2 overflow-x-auto py-3"></div>
+                        <div class="flex items-center justify-center gap-3 pb-1"><span class="text-xs text-gray-400">Zoom</span><input id="wardrobe-viewer-zoom" aria-label="Zoom photo" type="range" min="1" max="3" step="0.1" value="1" oninput="wardrobeViewerSetZoom(this.value)" class="w-40 accent-corp-500"><button type="button" onclick="wardrobeViewerResetZoom()" class="text-xs text-gray-300 hover:text-white">Reset</button></div>
+                        <p class="text-[10px] text-center text-gray-500 mt-1">Double-click to toggle zoom. Use the arrows to view other photos of this garment.</p>
+                    </div>
+                </div>
+
+                <div id="wardrobe-outfit-viewer" class="hidden fixed inset-0 z-[180] bg-black/90 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" onclick="if(event.target===this)closeWardrobeOutfitViewer()">
+                    <div class="wardrobe-modal-panel w-full max-w-5xl max-h-[94vh] overflow-y-auto">
+                        <div class="sticky top-0 z-10 bg-corp-800/95 backdrop-blur border-b border-corp-700 px-4 sm:px-6 py-4 flex items-center justify-between gap-3"><div class="min-w-0"><p class="wardrobe-kicker">THE COMPLETE LOOK</p><h3 id="wardrobe-outfit-viewer-title" class="text-xl sm:text-2xl font-normal text-white truncate" style="font-family:Georgia,serif">Outfit</h3><p id="wardrobe-outfit-viewer-meta" class="text-xs text-gray-400 mt-1"></p></div><button type="button" onclick="closeWardrobeOutfitViewer()" class="wardrobe-icon-button text-xl shrink-0" aria-label="Close outfit viewer">×</button></div>
+                        <div class="p-4 sm:p-6"><div id="wardrobe-outfit-viewer-notes" class="text-sm text-gray-400 mb-4"></div><div id="wardrobe-outfit-viewer-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div><div class="flex flex-wrap justify-end gap-2 mt-6 pt-4 border-t border-corp-700"><button type="button" id="wardrobe-outfit-viewer-edit" class="wardrobe-secondary rounded-lg px-4 py-2 text-xs font-semibold">Edit combination</button><button type="button" id="wardrobe-outfit-viewer-delete" class="wardrobe-danger rounded-lg px-4 py-2 text-xs font-semibold">Delete combination</button></div></div>
+                    </div>
+                </div>
+
+                <div id="wardrobe-confirm-modal" class="hidden fixed inset-0 z-[260] wardrobe-confirm-backdrop p-4 flex items-center justify-center" role="alertdialog" aria-modal="true" aria-labelledby="wardrobe-confirm-title">
+                    <div class="wardrobe-confirm-panel w-full max-w-md p-5 sm:p-6">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center mb-4" style="background:rgba(199,168,117,.14);color:#c7a875">!</div>
+                        <h3 id="wardrobe-confirm-title" class="text-lg font-semibold text-white">Please confirm</h3>
+                        <p id="wardrobe-confirm-message" class="text-sm text-gray-300 leading-relaxed mt-2 whitespace-pre-line"></p>
+                        <div class="flex justify-end gap-2 mt-6"><button type="button" id="wardrobe-confirm-cancel" class="px-4 py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white border border-corp-700">Cancel</button><button type="button" id="wardrobe-confirm-yes" class="px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white">Yes, continue</button></div>
                     </div>
                 </div>
             </section>
@@ -1068,16 +1408,11 @@
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5 md:p-6">
                         <h3 class="text-base font-bold text-white mb-1 flex items-center gap-2">🎨 Appearance</h3>
-                        <p class="text-gray-400 text-xs mb-4">Choose how the workspace looks. System follows your device.</p>
+                        <p class="text-gray-400 text-xs mb-4">Choose Light, Dark or System default. System default follows your device and is used automatically on first launch.</p>
                         <div class="inline-flex items-center gap-1 bg-corp-900 border border-corp-700 rounded-xl p-1">
                             <button onclick="setThemeMode('light')" id="thm-light" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 transition">☀️ Light</button>
                             <button onclick="setThemeMode('dark')" id="thm-dark" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 transition">🌙 Dark</button>
-                            <button onclick="setThemeMode('system')" id="thm-system" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 transition">💻 System</button>
-                        </div>
-                        <div class="mt-5">
-                            <label class="block text-xs text-gray-400 mb-2 font-bold tracking-wide uppercase">Accent colour</label>
-                            <div id="accent-picker" class="flex flex-wrap gap-3"></div>
-                            <p class="text-[11px] text-gray-500 mt-2">Sets the colour of buttons, links, highlights and progress rings. Saved on this device, like the theme.</p>
+                            <button onclick="setThemeMode('system')" id="thm-system" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-400 transition">💻 System default</button>
                         </div>
                     </div>
 
@@ -1306,7 +1641,7 @@
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
                         <div class="flex items-center gap-2 mb-2"><span class="w-9 h-9 rounded-lg bg-corp-700 flex items-center justify-center text-lg">🧭</span><h3 class="font-bold text-white">Getting around</h3></div>
-                        <p class="text-sm text-gray-400 leading-relaxed">Press Ctrl K on a computer, or tap 🔍, to open Quick jump. Type a few letters to go straight to any section, account, recurring bill, task or note, or to record a transaction, open the Export Centre or lock the app. On a phone, the bar at the bottom reaches Home, Wealth, Tasks and Cards in one tap, and More opens the full menu. Record a transaction with the + button. Choose your accent colour in Settings, under Appearance.</p>
+                        <p class="text-sm text-gray-400 leading-relaxed">Press Ctrl K on a computer, or tap 🔍, to open Quick jump. Type a few letters to go straight to any section, account, recurring bill, task or note, or to record a transaction, open the Export Centre or lock the app. On a phone, the bar at the bottom reaches Home, Wealth, Tasks and Cards in one tap, and More opens the full menu. Record a transaction with the + button. Choose Light, Dark or System default in Settings, under Appearance. System default follows your device setting.</p>
                     </div>
 
                     <div class="bg-corp-800 border border-corp-700 rounded-2xl p-5">
@@ -1834,7 +2169,7 @@
             if(tabId === 'notes') renderNotesSidebar();
             if(tabId === 'documents') renderDocs();
             if(tabId === 'wardrobe') renderWardrobe();
-            if(tabId === 'settings') { renderSettings(); renderVaultSettings(); renderAccentPicker(); }
+            if(tabId === 'settings') { renderSettings(); renderVaultSettings(); }
             if(tabId === 'cards' && vaultKey) renderCards();
             
             updateBottomNav(tabId);
@@ -5183,14 +5518,18 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
 
         // ----- Theme control -----
         function setThemeMode(mode) {
-            localStorage.setItem('rishab_theme', mode);
+            if (!['light', 'dark', 'system'].includes(mode)) mode = 'system';
+            try { localStorage.setItem('rishab_theme', mode); } catch (e) {}
             applyTheme(mode);
             updateThemeButtons(mode);
         }
         function applyTheme(mode) {
+            if (!['light', 'dark', 'system'].includes(mode)) mode = 'system';
             let resolved = mode;
             if (mode === 'system') {
-                resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                let systemDark = false;
+                try { systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+                resolved = systemDark ? 'dark' : 'light';
             }
             document.documentElement.setAttribute('data-theme', resolved);
         }
@@ -5202,11 +5541,15 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
                 else { b.classList.remove('bg-corp-600', 'text-white'); b.classList.add('text-gray-400'); }
             });
         }
-        // Keep the System option live if the device switches appearance.
+        // Keep System default live if the device switches appearance.
+        // addListener is retained as a fallback for older mobile Safari versions.
         try {
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            const systemAppearance = window.matchMedia('(prefers-color-scheme: dark)');
+            const syncSystemAppearance = () => {
                 if ((localStorage.getItem('rishab_theme') || 'system') === 'system') applyTheme('system');
-            });
+            };
+            if (systemAppearance.addEventListener) systemAppearance.addEventListener('change', syncSystemAppearance);
+            else if (systemAppearance.addListener) systemAppearance.addListener(syncSystemAppearance);
         } catch (e) {}
 
         // ==========================================================
@@ -6346,24 +6689,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             return out;
         };
 
-        // ==========================================================
-        // ACCENT COLOUR (Settings, Appearance). Saved per device, like the theme.
-        // ==========================================================
-        const ACCENTS = [
-            { id: 'blue', name: 'Blue', sw: '#436bbe' }, { id: 'emerald', name: 'Emerald', sw: '#10b981' }, { id: 'violet', name: 'Violet', sw: '#7c3aed' },
-            { id: 'amber', name: 'Amber', sw: '#d97706' }, { id: 'rose', name: 'Rose', sw: '#e11d48' }, { id: 'teal', name: 'Teal', sw: '#0d9488' }
-        ];
-        function currentAccent() { try { return localStorage.getItem('rishab_accent') || 'blue'; } catch (e) { return 'blue'; } }
-        function setAccent(id) {
-            try { localStorage.setItem('rishab_accent', id); } catch (e) {}
-            if (id === 'blue') document.documentElement.removeAttribute('data-accent'); else document.documentElement.setAttribute('data-accent', id);
-            renderAccentPicker();
-        }
-        function renderAccentPicker() {
-            const box = document.getElementById('accent-picker'); if (!box) return;
-            const cur = currentAccent();
-            box.innerHTML = ACCENTS.map(a => `<button type="button" onclick="setAccent('${a.id}')" title="${a.name}" class="flex flex-col items-center gap-1 text-[11px] ${a.id === cur ? 'text-white font-semibold' : 'text-gray-400'}"><span class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm transition" style="background:${a.sw};box-shadow:${a.id === cur ? '0 0 0 3px rgb(var(--corp-800)), 0 0 0 5px ' + a.sw : 'none'}">${a.id === cur ? '✓' : ''}</span>${a.name}</button>`).join('');
-        }
+        // Signature Edition uses a single fixed brand palette.
 
         // ==========================================================
         // BOTTOM BAR ON PHONES
@@ -6481,16 +6807,14 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         // the main Rishab OS backup state.
         // ==========================================================
         let wardrobeDB = [], wardrobeOutfitsDB = [], wardrobeTripsDB = [];
-        let wardrobeView = 'closet', wardrobeActiveTripId = null, wardrobeSelectedFile = null, wardrobeOutfitFilterGarmentId = null;
+        let wardrobeView = 'closet', wardrobeActiveTripId = null, wardrobeOutfitFilterGarmentId = null;
+        let wardrobeStagedPhotos = [], wardrobeRemovedPhotoIds = new Set();
+        let wardrobeCropState = null, wardrobeViewerState = { itemId: null, index: 0, zoom: 1 };
         let wardrobeAssetDBPromise = null;
         const wardrobeAssetMemory = new Map();
         const wardrobeObjectUrls = new Map();
         const WARDROBE_ASSET_DB = 'rishab_os_wardrobe_assets_v1';
         const WARDROBE_ASSET_STORE = 'assets';
-        // Connect this to a secure server-side image enhancement endpoint when ready.
-        // Expected contract: POST multipart/form-data field "image"; response is the enhanced image binary.
-        // Never place an AI provider secret/API key in this client-side HTML file.
-        const WARDROBE_AI_ENDPOINT = '';
         const WARDROBE_CATEGORIES = ['Shirts', 'Formal pants', 'Jeans', 'T-shirts', 'Polos', 'Chinos', 'Trousers', 'Shorts', 'Hoodies', 'Sweatshirts', 'Jackets', 'Blazers', 'Sweaters', 'Coats', 'Kurtas', 'Jodhpuri / Bandhgala', 'Sherwanis', 'Suits', 'Waistcoats', 'Footwear', 'Accessories', 'Other'];
 
         function wardrobeOpenAssetDB() {
@@ -6529,21 +6853,12 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             if (file.size > 18 * 1024 * 1024) throw new Error('Please choose an image smaller than 18 MB.');
             try {
                 const bitmap = await createImageBitmap(file);
-                const maxSide = 1500, scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+                const maxSide = 1800, scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
                 const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
                 const ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close && bitmap.close();
-                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.84));
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.88));
                 return blob || file;
             } catch (e) { return file; }
-        }
-        async function wardrobeRequestAIEnhancement(blob) {
-            if (!WARDROBE_AI_ENDPOINT) return null;
-            const fd = new FormData(); fd.append('image', blob, 'wardrobe-upload.jpg');
-            const response = await fetch(WARDROBE_AI_ENDPOINT, { method: 'POST', body: fd, credentials: 'same-origin' });
-            if (!response.ok) throw new Error('The image enhancement service returned ' + response.status + '.');
-            const result = await response.blob();
-            if (!result.type.startsWith('image/')) throw new Error('The enhancement service did not return an image.');
-            return result;
         }
         async function wardrobeDriveUploadAsset(blob, name) {
             const boundary = 'rishab_wardrobe_' + Date.now() + '_' + Math.random().toString(36).slice(2);
@@ -6565,6 +6880,14 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             if (!response.ok) return null;
             return response.blob();
         }
+        function wardrobeItemPhotos(item) {
+            if (!item) return [];
+            if (Array.isArray(item.photos) && item.photos.length) return item.photos.filter(p => p && (p.assetId || p.driveId));
+            // Backward compatibility for garments saved by the earlier single-photo version.
+            const assetId = item.originalAssetId || item.enhancedAssetId || '';
+            const driveId = item.originalDriveId || item.enhancedDriveId || '';
+            return (assetId || driveId) ? [{ id: 'legacy_' + item.id, assetId, driveId }] : [];
+        }
         let wardrobeAssetSyncPromise = null;
         async function wardrobeSyncPendingAssets() {
             if (!useCloud || !googleToken || !driveFolderId || !wardrobeDB.length) return;
@@ -6572,40 +6895,46 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             wardrobeAssetSyncPromise = (async () => {
                 let changed = false;
                 for (const item of wardrobeDB) {
-                    const pairs = [ ['originalAssetId', 'originalDriveId', 'original'], ['enhancedAssetId', 'enhancedDriveId', 'enhanced'] ];
-                    for (const [assetKey, driveKey, suffix] of pairs) {
-                        if (item[driveKey] || !item[assetKey]) continue;
-                        const blob = await wardrobeGetAsset(item[assetKey]); if (!blob) continue;
-                        try { item[driveKey] = await wardrobeDriveUploadAsset(blob, 'wardrobe_' + item.id + '_' + suffix + '.jpg'); changed = true; }
+                    if (!Array.isArray(item.photos) || !item.photos.length) {
+                        item.photos = wardrobeItemPhotos(item);
+                        if (item.photos.length) changed = true;
+                        item.originalAssetId = ''; item.originalDriveId = ''; item.enhancedAssetId = ''; item.enhancedDriveId = '';
+                    }
+                    for (const photo of (item.photos || [])) {
+                        if (photo.driveId || !photo.assetId) continue;
+                        const blob = await wardrobeGetAsset(photo.assetId); if (!blob) continue;
+                        try { photo.driveId = await wardrobeDriveUploadAsset(blob, 'wardrobe_' + item.id + '_' + photo.id + '.jpg'); changed = true; }
                         catch (e) { if (e && e.auth) authExpired(); else console.warn('Wardrobe photo sync pending:', e); }
                     }
                 }
-                if (changed) { persistLocal(); }
+                if (changed) persistLocal();
             })();
             try { await wardrobeAssetSyncPromise; } finally { wardrobeAssetSyncPromise = null; }
         }
-        async function wardrobeGetItemBlob(item) {
-            if (!item) return null;
-            const enhanced = item.enhancedAssetId || item.enhancedDriveId;
-            const original = item.originalAssetId || item.originalDriveId;
-            if (enhanced) {
-                let blob = await wardrobeGetAsset(item.enhancedAssetId);
-                if (!blob && item.enhancedDriveId) { blob = await wardrobeDownloadDriveAsset(item.enhancedDriveId); if (blob) { item.enhancedAssetId = item.enhancedAssetId || ('wardrobe_' + item.id + '_enhanced'); await wardrobePutAsset(item.enhancedAssetId, blob); } }
-                if (blob) return blob;
+        async function wardrobeGetPhotoBlob(item, photo) {
+            if (!item || !photo) return null;
+            let blob = photo.assetId ? await wardrobeGetAsset(photo.assetId) : null;
+            if (!blob && photo.driveId) {
+                blob = await wardrobeDownloadDriveAsset(photo.driveId);
+                if (blob) {
+                    photo.assetId = photo.assetId || ('wardrobe_' + item.id + '_' + (photo.id || wardrobeId('photo')));
+                    await wardrobePutAsset(photo.assetId, blob);
+                    if (!Array.isArray(item.photos) || !item.photos.length) {
+                        item.photos = wardrobeItemPhotos(item);
+                        item.originalAssetId = ''; item.originalDriveId = ''; item.enhancedAssetId = ''; item.enhancedDriveId = '';
+                    }
+                }
             }
-            if (original) {
-                let blob = await wardrobeGetAsset(item.originalAssetId);
-                if (!blob && item.originalDriveId) { blob = await wardrobeDownloadDriveAsset(item.originalDriveId); if (blob) { item.originalAssetId = item.originalAssetId || ('wardrobe_' + item.id + '_original'); await wardrobePutAsset(item.originalAssetId, blob); } }
-                if (blob) return blob;
-            }
-            return null;
+            return blob;
         }
         async function wardrobeRenderItemImage(item, targetId) {
             const target = document.getElementById(targetId); if (!target) return;
-            const blob = await wardrobeGetItemBlob(item); if (!blob) { target.innerHTML = '<div class="h-full min-h-[130px] flex flex-col items-center justify-center text-gray-500 text-xs gap-2"><span class="text-3xl">👕</span>Photo not available on this device</div>'; return; }
+            const photos = wardrobeItemPhotos(item);
+            const blob = photos.length ? await wardrobeGetPhotoBlob(item, photos[0]) : null;
+            if (!blob) { target.innerHTML = '<div class="h-full min-h-[130px] flex flex-col items-center justify-center text-gray-500 text-xs gap-2"><span class="text-3xl">👕</span>No photo available</div>'; return; }
             const old = wardrobeObjectUrls.get(targetId); if (old) URL.revokeObjectURL(old);
             const url = URL.createObjectURL(blob); wardrobeObjectUrls.set(targetId, url);
-            target.innerHTML = '<img src="' + url + '" alt="' + esc(item.name || 'Garment') + '" class="w-full h-full object-contain">';
+            target.innerHTML = '<img src="' + url + '" alt="' + esc(item.name || 'Garment') + '" class="w-full h-full object-contain">' + (photos.length > 1 ? '<span class="absolute bottom-2 right-2 rounded-full bg-black/70 text-white text-[10px] px-2 py-1">+' + (photos.length - 1) + ' photos</span>' : '');
         }
         function wardrobeId(prefix) { return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8); }
         function showWardrobeView(view) {
@@ -6613,7 +6942,7 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             ['closet', 'outfits', 'trips'].forEach(k => {
                 const panel = document.getElementById('wardrobe-panel-' + k), tab = document.getElementById('wardrobe-tab-' + k);
                 if (panel) panel.classList.toggle('hidden', k !== view);
-                if (tab) tab.classList.toggle('active', k === view);
+                if (tab) { tab.classList.toggle('active', k === view); tab.setAttribute('aria-selected', k === view ? 'true' : 'false'); }
             });
             if (view === 'closet') renderWardrobeCloset();
             if (view === 'outfits') renderWardrobeOutfits();
@@ -6626,12 +6955,18 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             const el = document.getElementById('wardrobe-category-filter'); if (!el || el.options.length > 1) return;
             el.insertAdjacentHTML('beforeend', WARDROBE_CATEGORIES.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join(''));
         }
+        function wardrobeUpdateStats() {
+            const active = wardrobeDB.filter(x => x.lifeStatus === 'active').length;
+            const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = String(value); };
+            put('wardrobe-stat-items', active); put('wardrobe-stat-outfits', wardrobeOutfitsDB.length); put('wardrobe-stat-trips', wardrobeTripsDB.filter(t => t.status !== 'archived').length);
+            put('wardrobe-tab-count-closet', active); put('wardrobe-tab-count-outfits', wardrobeOutfitsDB.length); put('wardrobe-tab-count-trips', wardrobeTripsDB.filter(t => t.status !== 'archived').length);
+        }
         function renderWardrobe() {
             wardrobeDB = Array.isArray(wardrobeDB) ? wardrobeDB : [];
             wardrobeOutfitsDB = Array.isArray(wardrobeOutfitsDB) ? wardrobeOutfitsDB : [];
             wardrobeTripsDB = Array.isArray(wardrobeTripsDB) ? wardrobeTripsDB : [];
             wardrobeEnsureCategoryFilter();
-            renderWardrobeCloset(); renderWardrobeOutfits(); renderWardrobeTrips();
+            renderWardrobeCloset(); renderWardrobeOutfits(); renderWardrobeTrips(); wardrobeUpdateStats();
         }
         function renderWardrobeCloset() {
             const grid = document.getElementById('wardrobe-closet-grid'); if (!grid) return;
@@ -6641,21 +6976,28 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             const availability = (document.getElementById('wardrobe-availability-filter') || {}).value || '';
             const state = (document.getElementById('wardrobe-status-filter') || {}).value || 'active';
             const items = wardrobeDB.filter(item => {
-                const text = [item.name, item.category, item.colour, item.brand, item.pattern, item.notes].join(' ').toLowerCase();
+                const text = [item.name, item.category, item.colour, item.brand, item.notes].join(' ').toLowerCase();
                 return (!q || text.includes(q)) && (!category || item.category === category) && (!availability || item.availability === availability) && (state === 'all' || (state === 'archived' ? item.lifeStatus !== 'active' : item.lifeStatus === 'active'));
             }).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-            const count = document.getElementById('wardrobe-closet-count'); if (count) count.textContent = items.length + ' garment' + (items.length === 1 ? '' : 's');
-            if (!items.length) { grid.innerHTML = '<div class="col-span-full bg-corp-800 border border-dashed border-corp-700 rounded-xl py-12 px-5 text-center"><div class="text-4xl mb-3">👕</div><p class="text-sm text-gray-300 font-semibold mb-1">' + (wardrobeDB.length ? 'No garments match these filters' : 'Your digital closet is empty') + '</p><p class="text-xs text-gray-500 mb-4">Upload individual clothing items to start building your wardrobe.</p><button type="button" onclick="openWardrobeGarmentEditor()" class="bg-corp-600 hover:bg-corp-500 text-white text-sm px-4 py-2 rounded-lg">＋ Add your first garment</button></div>'; return; }
+            const count = document.getElementById('wardrobe-closet-count'); if (count) count.textContent = items.length + ' PIECE' + (items.length === 1 ? '' : 'S');
+            if (!items.length) {
+                grid.innerHTML = '<div class="col-span-full rounded-2xl border border-dashed border-corp-700 bg-corp-800/70 py-14 px-5 text-center"><div class="text-4xl mb-4">✧</div><p class="text-lg text-white" style="font-family:Georgia,serif">' + (wardrobeDB.length ? 'Nothing in this edit' : 'Your collection begins here') + '</p><p class="text-xs text-gray-400 mt-2 mb-5">' + (wardrobeDB.length ? 'Try another filter or search term.' : 'Upload individual pieces to start building your digital closet.') + '</p><button type="button" onclick="openWardrobeGarmentEditor()" class="wardrobe-primary rounded-xl text-xs font-bold px-4 py-2.5">＋ Add your first piece</button></div>';
+                wardrobeUpdateStats(); return;
+            }
             grid.innerHTML = items.map(item => {
-                const statusLabel = item.lifeStatus !== 'active' ? (item.lifeStatus === 'disposed' ? 'Sold / donated' : 'Disregarded') : (item.availability === 'laundry' ? 'In laundry' : item.availability === 'repair' ? 'Needs repair' : 'Available');
-                const statusClass = item.lifeStatus !== 'active' ? 'bg-gray-600/30 text-gray-300' : item.availability === 'available' ? 'bg-green-600/15 text-green-400' : 'bg-yellow-600/15 text-yellow-300';
-                return '<article class="bg-corp-800 border border-corp-700 rounded-xl overflow-hidden shadow-sm min-w-0">' +
-                    '<div id="wardrobe-photo-' + item.id + '" class="h-36 sm:h-44 bg-white/95 flex items-center justify-center p-2"><span class="text-3xl">👕</span></div>' +
-                    '<div class="p-3"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><h4 class="text-sm font-semibold text-white truncate">' + esc(item.name || item.category) + '</h4><p class="text-[11px] text-gray-400 mt-0.5 truncate">' + esc([item.colour, item.brand].filter(Boolean).join(' · ') || item.category) + '</p></div><span class="text-[10px] px-2 py-1 rounded-full shrink-0 ' + statusClass + '">' + statusLabel + '</span></div>' +
-                    '<p class="text-[11px] text-gray-500 mt-2">' + esc(item.category || 'Uncategorised') + (item.occasion ? ' · ' + esc(item.occasion) : '') + '</p>' +
-                    '<div class="flex flex-wrap gap-1.5 mt-3"><button type="button" onclick="openWardrobeGarmentEditor(\'' + item.id + '\')" class="text-[11px] px-2.5 py-1.5 rounded-md bg-corp-900 border border-corp-700 text-gray-300 hover:text-white">Edit</button><button type="button" onclick="wardrobeShowOutfitsFor(\'' + item.id + '\')" class="text-[11px] px-2.5 py-1.5 rounded-md bg-corp-900 border border-corp-700 text-gray-300 hover:text-white">Combinations</button><button type="button" onclick="wardrobeToggleAvailability(\'' + item.id + '\')" class="text-[11px] px-2.5 py-1.5 rounded-md bg-corp-900 border border-corp-700 text-gray-300 hover:text-white">' + (item.availability === 'laundry' ? 'Mark available' : 'Laundry') + '</button><button type="button" onclick="wardrobeToggleArchive(\'' + item.id + '\')" class="text-[11px] px-2.5 py-1.5 rounded-md bg-corp-900 border border-corp-700 text-gray-300 hover:text-white">' + (item.lifeStatus === 'active' ? 'Disregard' : 'Restore') + '</button></div></div></article>';
+                const archived = item.lifeStatus !== 'active';
+                const statusLabel = archived ? (item.lifeStatus === 'disposed' ? 'Sold / donated' : 'Disregarded') : (item.availability === 'laundry' ? 'In laundry' : item.availability === 'repair' ? 'Needs repair' : 'Available');
+                const statusStyle = archived ? 'background:rgba(148,163,184,.18);color:var(--wardrobe-status-muted)' : item.availability === 'available' ? 'background:rgba(34,197,94,.14);color:var(--wardrobe-status-positive)' : 'background:rgba(234,179,8,.14);color:var(--wardrobe-status-warning)';
+                const photos = wardrobeItemPhotos(item);
+                return '<article class="wardrobe-card">' +
+                    '<button type="button" onclick="wardrobeOpenViewer(\'' + item.id + '\',0)" class="wardrobe-garment-visual w-full cursor-zoom-in" aria-label="View ' + esc(item.name || item.category) + '"><div id="wardrobe-photo-' + item.id + '" class="w-full h-full flex items-center justify-center"><span class="text-4xl">♧</span></div>' + (photos.length > 1 ? '<span class="wardrobe-photo-count">▧ ' + photos.length + ' views</span>' : '') + '</button>' +
+                    '<div class="p-3.5"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><h4 class="text-sm font-semibold text-white truncate">' + esc(item.name || item.category) + '</h4><p class="text-[10px] text-gray-400 mt-1 truncate">' + esc([item.colour, item.brand].filter(Boolean).join(' · ') || item.category) + '</p></div><span class="wardrobe-status-pill shrink-0" style="' + statusStyle + '">' + statusLabel + '</span></div>' +
+                    '<div class="flex items-center justify-between gap-2 mt-3"><span class="text-[10px] text-gray-500 uppercase tracking-wider">' + esc(item.category || 'Uncategorised') + '</span><span class="text-[10px] text-gray-500">' + esc(item.occasion || 'Everyday') + '</span></div>' +
+                    '<div class="grid grid-cols-2 gap-1.5 mt-3"><button type="button" onclick="openWardrobeGarmentEditor(\'' + item.id + '\')" class="wardrobe-mini-action">Edit details</button><button type="button" onclick="wardrobeShowOutfitsFor(\'' + item.id + '\')" class="wardrobe-mini-action">View looks</button></div>' +
+                    '<div class="flex flex-wrap items-center justify-between gap-2 mt-2"><button type="button" onclick="wardrobeToggleAvailability(\'' + item.id + '\')" class="text-[10px] text-gray-400 hover:text-white">' + (item.availability === 'laundry' ? 'Mark available' : 'Move to laundry') + '</button><button type="button" onclick="wardrobeToggleArchive(\'' + item.id + '\')" class="text-[10px] ' + (archived ? 'text-green-300' : 'text-amber-300') + '">' + (archived ? 'Restore piece' : 'Disregard') + '</button></div></div></article>';
             }).join('');
             items.forEach(item => wardrobeRenderItemImage(item, 'wardrobe-photo-' + item.id));
+            wardrobeUpdateStats();
         }
         function wardrobeOpenModal(title, html) {
             const modal = document.getElementById('wardrobe-modal'); if (!modal) return;
@@ -6663,75 +7005,333 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             document.getElementById('wardrobe-modal-content').innerHTML = html;
             modal.classList.remove('hidden'); document.body.classList.add('overflow-hidden');
         }
-        function closeWardrobeModal() { const m = document.getElementById('wardrobe-modal'); if (m) m.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); wardrobeSelectedFile = null; }
+        function wardrobeClearStagedPhotos() {
+            wardrobeStagedPhotos.forEach(p => { if (p.previewUrl) URL.revokeObjectURL(p.previewUrl); });
+            wardrobeStagedPhotos = []; wardrobeRemovedPhotoIds = new Set();
+        }
+        function closeWardrobeModal() {
+            const m = document.getElementById('wardrobe-modal'); if (m) m.classList.add('hidden');
+            const crop = document.getElementById('wardrobe-crop-modal'); if (crop) crop.classList.add('hidden');
+            wardrobeClearStagedPhotos(); wardrobeCropState = null; wardrobeMaybeUnlockScroll();
+        }
         function openWardrobeGarmentEditor(id) {
-            const item = id ? wardrobeDB.find(x => x.id === id) : null; wardrobeSelectedFile = null;
+            const item = id ? wardrobeDB.find(x => x.id === id) : null;
+            wardrobeClearStagedPhotos();
             const inp = 'w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white outline-none focus:border-corp-500';
             const html = '<form id="wardrobe-garment-form" onsubmit="saveWardrobeGarment(event)" class="space-y-4">' +
                 '<input type="hidden" id="wardrobe-edit-id" value="' + (item ? esc(item.id) : '') + '">' +
                 '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs text-gray-400 mb-1">Garment name</label><input id="wardrobe-item-name" required maxlength="80" value="' + esc(item ? item.name : '') + '" placeholder="e.g. Navy blue casual shirt" class="' + inp + '"></div><div><label class="block text-xs text-gray-400 mb-1">Category</label><select id="wardrobe-item-category" class="' + inp + '">' + wardrobeCategoryOptions(item ? item.category : 'Shirts') + '</select></div>' +
-                '<div><label class="block text-xs text-gray-400 mb-1">Colour</label><input id="wardrobe-item-colour" value="' + esc(item ? item.colour : '') + '" placeholder="e.g. Navy blue" class="' + inp + '"></div><div><label class="block text-xs text-gray-400 mb-1">Pattern</label><select id="wardrobe-item-pattern" class="' + inp + '">' + ['Solid', 'Striped', 'Checked', 'Printed', 'Textured', 'Graphic', 'Other'].map(v => '<option ' + (item && item.pattern === v ? 'selected' : '') + '>' + v + '</option>').join('') + '</select></div>' +
+                '<div><label class="block text-xs text-gray-400 mb-1">Colour</label><input id="wardrobe-item-colour" value="' + esc(item ? item.colour : '') + '" placeholder="e.g. Navy blue" class="' + inp + '"></div>' +
                 '<div><label class="block text-xs text-gray-400 mb-1">Brand (optional)</label><input id="wardrobe-item-brand" value="' + esc(item ? item.brand : '') + '" class="' + inp + '"></div><div><label class="block text-xs text-gray-400 mb-1">Occasion</label><select id="wardrobe-item-occasion" class="' + inp + '">' + ['Casual', 'Formal', 'Smart casual', 'Party', 'Traditional', 'Travel', 'Sports', 'All occasions'].map(v => '<option ' + (item && item.occasion === v ? 'selected' : '') + '>' + v + '</option>').join('') + '</select></div>' +
                 '<div><label class="block text-xs text-gray-400 mb-1">Season</label><select id="wardrobe-item-season" class="' + inp + '">' + ['All-season', 'Summer', 'Winter', 'Monsoon'].map(v => '<option ' + (item && item.season === v ? 'selected' : '') + '>' + v + '</option>').join('') + '</select></div><div><label class="block text-xs text-gray-400 mb-1">Availability</label><select id="wardrobe-item-availability" class="' + inp + '">' + [['available','Available'],['laundry','In laundry'],['repair','Needs repair']].map(v => '<option value="' + v[0] + '" ' + (item && item.availability === v[0] ? 'selected' : '') + '>' + v[1] + '</option>').join('') + '</select></div></div>' +
-                '<div><label class="block text-xs text-gray-400 mb-1">Photo ' + (item ? '(optional when editing)' : '') + '</label><input id="wardrobe-item-photo" type="file" accept="image/*" ' + (item ? '' : 'required') + ' onchange="wardrobePreviewSelectedPhoto(event)" class="block w-full text-xs text-gray-400 file:mr-3 file:rounded-lg file:border-0 file:bg-corp-600 file:px-4 file:py-2 file:text-white">' +
-                '<p class="text-[11px] text-gray-500 mt-1">Use a clear photo of one garment. Images are optimised for storage. The original upload is retained; AI enhancement needs a secure endpoint connection.</p><div id="wardrobe-photo-preview" class="' + (item ? '' : 'hidden') + ' mt-3 bg-white rounded-lg h-44 flex items-center justify-center overflow-hidden"><span class="text-gray-500 text-xs">' + (item ? 'Current photo will be retained unless replaced.' : '') + '</span></div></div>' +
+                '<div><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><div><label class="block text-xs text-gray-300 font-medium">Garment photos</label><p class="text-[11px] text-gray-500 mt-1">Add multiple angles or details, such as the front, back, label or fabric.</p></div><span class="text-[11px] text-gray-500">Up to 10 photos</span></div>' +
+                '<input id="wardrobe-item-photo" type="file" accept="image/*" multiple onchange="wardrobePreviewSelectedPhotos(event)" class="block w-full text-xs text-gray-400 file:mr-3 file:rounded-lg file:border-0 file:bg-corp-600 file:px-4 file:py-2 file:text-white">' +
+                '<div id="wardrobe-existing-photos" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3"></div>' +
+                '<div id="wardrobe-staged-photos" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3"></div>' +
+                '<p class="text-[11px] text-gray-500 mt-2">Select Crop on any newly added photo to adjust its framing before saving. Tap a garment photo in your closet to open the photo viewer.</p></div>' +
                 '<div><label class="block text-xs text-gray-400 mb-1">Notes (optional)</label><textarea id="wardrobe-item-notes" rows="2" class="' + inp + '" placeholder="Fit, care instructions or other details">' + esc(item ? item.notes : '') + '</textarea></div>' +
-                '<div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeWardrobeModal()" class="px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white">Cancel</button><button type="submit" class="bg-corp-600 hover:bg-corp-500 text-white px-5 py-2 rounded-lg text-sm font-semibold">' + (item ? 'Save changes' : 'Add to closet') + '</button></div></form>';
+                '<div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-2">' + (item ? '<button type="button" onclick="wardrobeDeleteGarment(\'' + item.id + '\')" class="text-[11px] text-red-300 hover:text-red-200 text-left">Delete permanently</button>' : '<span></span>') + '<div class="flex justify-end gap-2"><button type="button" onclick="closeWardrobeModal()" class="px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white">Cancel</button><button type="submit" class="wardrobe-primary px-5 py-2 rounded-lg text-sm font-semibold">' + (item ? 'Save changes' : 'Add to closet') + '</button></div></div></form>';
             wardrobeOpenModal(item ? 'Edit garment' : 'Add garment', html);
-            if (item) wardrobeRenderItemImage(item, 'wardrobe-photo-preview');
+            wardrobeRenderExistingPhotoPreviews(item);
         }
-        async function wardrobePreviewSelectedPhoto(event) {
-            const file = event.target.files && event.target.files[0]; if (!file) return;
-            wardrobeSelectedFile = file;
-            const box = document.getElementById('wardrobe-photo-preview'); if (!box) return;
-            box.classList.remove('hidden'); const old = wardrobeObjectUrls.get('wardrobe-preview'); if (old) URL.revokeObjectURL(old);
-            const url = URL.createObjectURL(file); wardrobeObjectUrls.set('wardrobe-preview', url); box.innerHTML = '<img src="' + url + '" class="w-full h-full object-contain">';
+        async function wardrobeRenderExistingPhotoPreviews(item) {
+            const box = document.getElementById('wardrobe-existing-photos'); if (!box) return;
+            const photos = wardrobeItemPhotos(item);
+            if (!photos.length) { box.innerHTML = ''; return; }
+            box.innerHTML = photos.map((photo, i) => '<div id="wardrobe-existing-card-' + esc(photo.id) + '" class="relative border border-corp-700 bg-corp-900 rounded-lg p-2 min-w-0"><div id="wardrobe-existing-img-' + esc(photo.id) + '" class="h-28 bg-white rounded-md overflow-hidden flex items-center justify-center"><span class="text-gray-500 text-xs">Loading photo…</span></div><div class="flex items-center justify-between gap-1 mt-2"><span class="text-[10px] text-gray-400 truncate">Photo ' + (i + 1) + '</span><button type="button" id="wardrobe-existing-remove-' + esc(photo.id) + '" onclick="wardrobeToggleRemoveExistingPhoto(\'' + photo.id + '\')" class="text-[10px] text-red-300 hover:text-red-200">Remove</button></div></div>').join('');
+            for (const photo of photos) {
+                const blob = await wardrobeGetPhotoBlob(item, photo); const targetId = 'wardrobe-existing-img-' + photo.id; const target = document.getElementById(targetId); if (!target) continue;
+                if (!blob) { target.innerHTML = '<span class="text-gray-500 text-[10px]">Photo unavailable</span>'; continue; }
+                const oldUrl = wardrobeObjectUrls.get(targetId); if (oldUrl) URL.revokeObjectURL(oldUrl);
+                const url = URL.createObjectURL(blob); wardrobeObjectUrls.set(targetId, url); target.innerHTML = '<img src="' + url + '" class="w-full h-full object-contain" alt="Garment photo">';
+            }
+        }
+        function wardrobeToggleRemoveExistingPhoto(photoId) {
+            if (wardrobeRemovedPhotoIds.has(photoId)) wardrobeRemovedPhotoIds.delete(photoId); else wardrobeRemovedPhotoIds.add(photoId);
+            const card = document.getElementById('wardrobe-existing-card-' + photoId); const button = document.getElementById('wardrobe-existing-remove-' + photoId);
+            if (card) card.classList.toggle('opacity-40', wardrobeRemovedPhotoIds.has(photoId));
+            if (button) { button.textContent = wardrobeRemovedPhotoIds.has(photoId) ? 'Keep' : 'Remove'; button.classList.toggle('text-green-300', wardrobeRemovedPhotoIds.has(photoId)); button.classList.toggle('text-red-300', !wardrobeRemovedPhotoIds.has(photoId)); }
+        }
+        function wardrobePreviewSelectedPhotos(event) {
+            const files = Array.from((event.target && event.target.files) || []); if (!files.length) return;
+            const existingCount = (() => { const item = wardrobeDB.find(x => x.id === (document.getElementById('wardrobe-edit-id') || {}).value); return wardrobeItemPhotos(item).filter(p => !wardrobeRemovedPhotoIds.has(p.id)).length; })();
+            for (const file of files) {
+                if (!file.type || !file.type.startsWith('image/')) { showToast(file.name + ' is not an image.', 'warning'); continue; }
+                if (file.size > 18 * 1024 * 1024) { showToast(file.name + ' is larger than 18 MB.', 'warning'); continue; }
+                if (existingCount + wardrobeStagedPhotos.length >= 10) { showToast('A garment can have up to 10 photos.', 'warning'); break; }
+                wardrobeStagedPhotos.push({ key: wardrobeId('staged'), file, blob: null, previewUrl: URL.createObjectURL(file), cropped: false });
+            }
+            event.target.value = ''; wardrobeRenderStagedPhotoPreviews();
+        }
+        function wardrobeRenderStagedPhotoPreviews() {
+            const box = document.getElementById('wardrobe-staged-photos'); if (!box) return;
+            box.innerHTML = wardrobeStagedPhotos.map((photo, i) => '<div class="border border-corp-700 bg-corp-900 rounded-lg p-2 min-w-0"><div class="h-28 bg-white rounded-md overflow-hidden"><img src="' + photo.previewUrl + '" class="w-full h-full object-contain" alt="New garment photo ' + (i + 1) + '"></div><div class="flex flex-wrap items-center justify-between gap-1 mt-2"><span class="text-[10px] text-gray-400">New photo ' + (i + 1) + (photo.cropped ? ' · Cropped' : '') + '</span><div class="flex gap-2"><button type="button" onclick="wardrobeOpenCrop(\'' + photo.key + '\')" class="text-[10px] text-corp-300 hover:text-white">Crop</button><button type="button" onclick="wardrobeRemoveStagedPhoto(\'' + photo.key + '\')" class="text-[10px] text-red-300 hover:text-red-200">Remove</button></div></div></div>').join('');
+        }
+        function wardrobeRemoveStagedPhoto(key) {
+            const photo = wardrobeStagedPhotos.find(p => p.key === key); if (photo && photo.previewUrl) URL.revokeObjectURL(photo.previewUrl);
+            wardrobeStagedPhotos = wardrobeStagedPhotos.filter(p => p.key !== key); wardrobeRenderStagedPhotoPreviews();
+        }
+        function wardrobeOpenCrop(key) {
+            const photo = wardrobeStagedPhotos.find(p => p.key === key); if (!photo) return;
+            const modal = document.getElementById('wardrobe-crop-modal');
+            const image = document.getElementById('wardrobe-crop-image');
+            if (!modal || !image) return;
+            wardrobeCropState = { key, image, renderW: 0, renderH: 0, x: 0, y: 0, w: 0, h: 0, dragging: false, mode: 'move' };
+            modal.classList.remove('hidden');
+            image.onload = () => wardrobeCropInitialise();
+            image.src = photo.previewUrl;
+            if (image.complete && image.naturalWidth) wardrobeCropInitialise();
+        }
+        function wardrobeCropInitialise() {
+            const st = wardrobeCropState;
+            const stage = document.getElementById('wardrobe-crop-stage');
+            const wrap = document.getElementById('wardrobe-crop-image-wrap');
+            if (!st || !stage || !wrap || !st.image.naturalWidth) return;
+            const stageW = stage.clientWidth, stageH = stage.clientHeight;
+            if (!stageW || !stageH) { requestAnimationFrame(wardrobeCropInitialise); return; }
+            const fit = Math.min(stageW / st.image.naturalWidth, stageH / st.image.naturalHeight);
+            st.renderW = Math.max(1, st.image.naturalWidth * fit);
+            st.renderH = Math.max(1, st.image.naturalHeight * fit);
+            wrap.style.width = st.renderW + 'px';
+            wrap.style.height = st.renderH + 'px';
+            wrap.style.left = ((stageW - st.renderW) / 2) + 'px';
+            wrap.style.top = ((stageH - st.renderH) / 2) + 'px';
+            st.x = st.renderW * .06; st.y = st.renderH * .06;
+            st.w = st.renderW * .88; st.h = st.renderH * .88;
+            wardrobeCropRenderSelection();
+        }
+        function wardrobeCropRenderSelection() {
+            const st = wardrobeCropState, selection = document.getElementById('wardrobe-crop-selection');
+            if (!st || !selection) return;
+            const wrap = document.getElementById('wardrobe-crop-image-wrap');
+            const offsetX = wrap ? (parseFloat(wrap.style.left) || 0) : 0;
+            const offsetY = wrap ? (parseFloat(wrap.style.top) || 0) : 0;
+            selection.style.left = (offsetX + st.x) + 'px';
+            selection.style.top = (offsetY + st.y) + 'px';
+            selection.style.width = st.w + 'px';
+            selection.style.height = st.h + 'px';
+        }
+        function wardrobeCropResetSelection() {
+            const st = wardrobeCropState; if (!st || !st.renderW || !st.renderH) return;
+            st.x = st.renderW * .06; st.y = st.renderH * .06;
+            st.w = st.renderW * .88; st.h = st.renderH * .88;
+            wardrobeCropRenderSelection();
+        }
+        function wardrobeCropPointerDown(event, mode) {
+            const st = wardrobeCropState; if (!st) return;
+            event.preventDefault(); event.stopPropagation();
+            st.dragging = true; st.mode = mode || 'move';
+            st.pointerX = event.clientX; st.pointerY = event.clientY;
+            st.startX = st.x; st.startY = st.y; st.startW = st.w; st.startH = st.h;
+            const stage = document.getElementById('wardrobe-crop-stage');
+            try { if (stage && stage.setPointerCapture) stage.setPointerCapture(event.pointerId); } catch (e) {}
+        }
+        function wardrobeCropPointerMove(event) {
+            const st = wardrobeCropState; if (!st || !st.dragging) return;
+            const dx = event.clientX - st.pointerX, dy = event.clientY - st.pointerY;
+            const minW = Math.min(36, st.renderW * .08), minH = Math.min(36, st.renderH * .08);
+            if (st.mode === 'move') {
+                st.x = Math.max(0, Math.min(st.renderW - st.startW, st.startX + dx));
+                st.y = Math.max(0, Math.min(st.renderH - st.startH, st.startY + dy));
+            } else {
+                let left = st.startX, top = st.startY;
+                let right = st.startX + st.startW, bottom = st.startY + st.startH;
+                if (st.mode.includes('w')) left = Math.max(0, Math.min(right - minW, st.startX + dx));
+                if (st.mode.includes('e')) right = Math.max(left + minW, Math.min(st.renderW, st.startX + st.startW + dx));
+                if (st.mode.includes('n')) top = Math.max(0, Math.min(bottom - minH, st.startY + dy));
+                if (st.mode.includes('s')) bottom = Math.max(top + minH, Math.min(st.renderH, st.startY + st.startH + dy));
+                st.x = left; st.y = top; st.w = right - left; st.h = bottom - top;
+            }
+            wardrobeCropRenderSelection();
+        }
+        function wardrobeCropPointerUp(event) {
+            if (wardrobeCropState) wardrobeCropState.dragging = false;
+            const stage = document.getElementById('wardrobe-crop-stage');
+            try { if (event && stage && stage.hasPointerCapture && stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId); } catch (e) {}
+        }
+        function closeWardrobeCrop() {
+            const m = document.getElementById('wardrobe-crop-modal'); if (m) m.classList.add('hidden');
+            wardrobeCropState = null; wardrobeMaybeUnlockScroll();
+        }
+        async function applyWardrobeCrop() {
+            const st = wardrobeCropState; if (!st || !st.image.naturalWidth || !st.renderW || !st.renderH || st.w <= 0 || st.h <= 0) return;
+            try {
+                const sx = Math.max(0, Math.min(st.image.naturalWidth, st.x / st.renderW * st.image.naturalWidth));
+                const sy = Math.max(0, Math.min(st.image.naturalHeight, st.y / st.renderH * st.image.naturalHeight));
+                const sw = Math.max(1, Math.min(st.image.naturalWidth - sx, st.w / st.renderW * st.image.naturalWidth));
+                const sh = Math.max(1, Math.min(st.image.naturalHeight - sy, st.h / st.renderH * st.image.naturalHeight));
+                const scale = Math.min(1, 1800 / Math.max(sw, sh));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(sw * scale));
+                canvas.height = Math.max(1, Math.round(sh * scale));
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(st.image, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+                if (!blob) throw new Error('Could not crop this image.');
+                const photo = wardrobeStagedPhotos.find(p => p.key === st.key); if (!photo) return;
+                if (photo.previewUrl) URL.revokeObjectURL(photo.previewUrl);
+                photo.blob = blob; photo.file = null; photo.cropped = true; photo.previewUrl = URL.createObjectURL(blob);
+                closeWardrobeCrop(); wardrobeRenderStagedPhotoPreviews();
+            } catch (error) { showToast(error.message || 'Could not crop this photo.', 'error'); }
         }
         async function saveWardrobeGarment(event) {
             event.preventDefault();
-            const hadNewPhoto = !!wardrobeSelectedFile;
             const id = document.getElementById('wardrobe-edit-id').value;
             let item = id ? wardrobeDB.find(x => x.id === id) : null;
-            if (!item && !wardrobeSelectedFile) { showToast('Please choose a garment photo.', 'warning'); return; }
-            if (!item) item = { id: wardrobeId('garment'), createdAt: new Date().toISOString(), lifeStatus: 'active', availability: 'available', originalAssetId: '', enhancedAssetId: '', originalDriveId: '', enhancedDriveId: '', wearDates: [] };
+            const existingPhotos = wardrobeItemPhotos(item).filter(p => !wardrobeRemovedPhotoIds.has(p.id));
+            if (!existingPhotos.length && !wardrobeStagedPhotos.length) { showToast('Please add at least one garment photo.', 'warning'); return; }
+            if (!item) item = { id: wardrobeId('garment'), createdAt: new Date().toISOString(), lifeStatus: 'active', availability: 'available', photos: [], wearDates: [] };
             item.name = document.getElementById('wardrobe-item-name').value.trim();
             item.category = document.getElementById('wardrobe-item-category').value;
             item.colour = document.getElementById('wardrobe-item-colour').value.trim();
-            item.pattern = document.getElementById('wardrobe-item-pattern').value;
             item.brand = document.getElementById('wardrobe-item-brand').value.trim();
             item.occasion = document.getElementById('wardrobe-item-occasion').value;
             item.season = document.getElementById('wardrobe-item-season').value;
             item.availability = document.getElementById('wardrobe-item-availability').value;
             item.notes = document.getElementById('wardrobe-item-notes').value.trim();
             item.updatedAt = new Date().toISOString();
-            if (wardrobeSelectedFile) {
-                try {
-                    const original = await wardrobePreparePhoto(wardrobeSelectedFile);
-                    const originalId = 'wardrobe_' + item.id + '_original';
-                    await wardrobePutAsset(originalId, original); item.originalAssetId = originalId;
-                    item.originalDriveId = '';
-                    item.enhancedAssetId = ''; item.enhancedDriveId = '';
-                    try {
-                        const enhanced = await wardrobeRequestAIEnhancement(original);
-                        if (enhanced) { const enhancedId = 'wardrobe_' + item.id + '_enhanced'; await wardrobePutAsset(enhancedId, enhanced); item.enhancedAssetId = enhancedId; }
-                    } catch (enhanceError) { console.warn('Wardrobe image enhancement was not completed:', enhanceError); }
-                } catch (error) { showToast(error.message || 'Could not process this photo.', 'error'); return; }
-            }
+            try {
+                const savedPhotos = existingPhotos.slice();
+                for (const staged of wardrobeStagedPhotos) {
+                    const blob = staged.blob || await wardrobePreparePhoto(staged.file);
+                    const photoId = wardrobeId('photo'); const assetId = 'wardrobe_' + item.id + '_' + photoId;
+                    await wardrobePutAsset(assetId, blob); savedPhotos.push({ id: photoId, assetId, driveId: '' });
+                }
+                item.photos = savedPhotos;
+                // Clear legacy single-photo fields once they have been migrated to the multi-photo list.
+                item.originalAssetId = ''; item.originalDriveId = ''; item.enhancedAssetId = ''; item.enhancedDriveId = '';
+            } catch (error) { showToast(error.message || 'Could not process these photos.', 'error'); return; }
             if (id) { const i = wardrobeDB.findIndex(x => x.id === id); if (i >= 0) wardrobeDB[i] = item; }
             else wardrobeDB.unshift(item);
             closeWardrobeModal(); renderWardrobe(); scheduleSave();
-            if (hadNewPhoto && !WARDROBE_AI_ENDPOINT) showToast('Garment saved. AI photo enhancement is not connected yet; the original photo has been retained.', 'info');
-            else showToast(id ? 'Garment updated.' : 'Garment added to your closet.', 'success');
+            showToast(id ? 'Garment updated.' : 'Garment added to your closet.', 'success');
             if (useCloud) wardrobeSyncPendingAssets().then(() => scheduleSave()).catch(e => console.warn(e));
         }
+        async function wardrobeOpenViewer(itemId, index) {
+            const item = wardrobeDB.find(x => x.id === itemId); if (!item) return;
+            const photos = wardrobeItemPhotos(item); if (!photos.length) { showToast('No garment photos are available.', 'info'); return; }
+            wardrobeViewerState = { itemId, index: Math.max(0, Math.min(photos.length - 1, Number(index) || 0)), zoom: 1 };
+            const modal = document.getElementById('wardrobe-viewer'); if (!modal) return;
+            modal.classList.remove('hidden'); document.body.classList.add('overflow-hidden');
+            await wardrobeViewerRender();
+        }
+        async function wardrobeViewerRender() {
+            const st = wardrobeViewerState, item = wardrobeDB.find(x => x.id === st.itemId); if (!item) return;
+            const photos = wardrobeItemPhotos(item); if (!photos.length) return;
+            st.index = Math.max(0, Math.min(photos.length - 1, st.index));
+            const title = document.getElementById('wardrobe-viewer-title'); if (title) title.textContent = item.name || item.category || 'Garment';
+            const counter = document.getElementById('wardrobe-viewer-counter'); if (counter) counter.textContent = 'Photo ' + (st.index + 1) + ' of ' + photos.length;
+            const slider = document.getElementById('wardrobe-viewer-zoom'); if (slider) slider.value = String(st.zoom);
+            const img = document.getElementById('wardrobe-viewer-image');
+            const blob = await wardrobeGetPhotoBlob(item, photos[st.index]);
+            if (img) {
+                const old = wardrobeObjectUrls.get('wardrobe-viewer-image'); if (old) URL.revokeObjectURL(old);
+                if (blob) { const url = URL.createObjectURL(blob); wardrobeObjectUrls.set('wardrobe-viewer-image', url); img.src = url; img.style.transform = 'scale(' + st.zoom + ')'; }
+                else { img.removeAttribute('src'); }
+            }
+            const thumbs = document.getElementById('wardrobe-viewer-thumbnails');
+            if (thumbs) {
+                thumbs.innerHTML = photos.map((p, i) => '<button type="button" id="wardrobe-viewer-thumb-' + i + '" onclick="wardrobeViewerGoTo(' + i + ')" class="w-12 h-14 sm:w-14 sm:h-16 shrink-0 rounded-md overflow-hidden border-2 ' + (i === st.index ? 'border-corp-400' : 'border-white/20 opacity-70') + ' bg-white"><span class="text-gray-500 text-[9px]">…</span></button>').join('');
+                for (let i = 0; i < photos.length; i++) {
+                    const b = await wardrobeGetPhotoBlob(item, photos[i]); const target = document.getElementById('wardrobe-viewer-thumb-' + i);
+                    if (b && target) { const key = 'wardrobe-viewer-thumb-url-' + i; const old = wardrobeObjectUrls.get(key); if (old) URL.revokeObjectURL(old); const url = URL.createObjectURL(b); wardrobeObjectUrls.set(key, url); target.innerHTML = '<img src="' + url + '" class="w-full h-full object-contain" alt="Photo ' + (i + 1) + '">'; }
+                }
+            }
+        }
+        function wardrobeViewerMove(delta) { const photos = wardrobeItemPhotos(wardrobeDB.find(x => x.id === wardrobeViewerState.itemId)); if (!photos.length) return; wardrobeViewerState.index = (wardrobeViewerState.index + delta + photos.length) % photos.length; wardrobeViewerState.zoom = 1; wardrobeViewerRender(); }
+        function wardrobeViewerGoTo(index) { wardrobeViewerState.index = index; wardrobeViewerState.zoom = 1; wardrobeViewerRender(); }
+        function wardrobeViewerSetZoom(value) { wardrobeViewerState.zoom = Math.max(1, Math.min(3, Number(value) || 1)); const img = document.getElementById('wardrobe-viewer-image'); if (img) img.style.transform = 'scale(' + wardrobeViewerState.zoom + ')'; }
+        function wardrobeViewerResetZoom() { wardrobeViewerSetZoom(1); const slider = document.getElementById('wardrobe-viewer-zoom'); if (slider) slider.value = '1'; }
+        function wardrobeViewerToggleZoom() { const next = wardrobeViewerState.zoom > 1 ? 1 : 2; wardrobeViewerSetZoom(next); const slider = document.getElementById('wardrobe-viewer-zoom'); if (slider) slider.value = String(next); }
+        function closeWardrobeViewer() { const modal = document.getElementById('wardrobe-viewer'); if (modal) modal.classList.add('hidden'); wardrobeViewerState = { itemId: null, index: 0, zoom: 1 }; wardrobeMaybeUnlockScroll(); }
+
         function wardrobeToggleAvailability(id) {
             const item = wardrobeDB.find(x => x.id === id); if (!item) return;
             item.availability = item.availability === 'laundry' ? 'available' : 'laundry'; item.updatedAt = new Date().toISOString(); renderWardrobeCloset(); scheduleSave();
         }
+        function wardrobeAskConfirm(title, message, opts) {
+            opts = opts || {};
+            const modal = document.getElementById('wardrobe-confirm-modal');
+            const titleEl = document.getElementById('wardrobe-confirm-title');
+            const messageEl = document.getElementById('wardrobe-confirm-message');
+            const yes = document.getElementById('wardrobe-confirm-yes');
+            const cancel = document.getElementById('wardrobe-confirm-cancel');
+            if (!modal || !yes || !cancel) { if (window.confirm(message)) opts.onConfirm && opts.onConfirm(); return; }
+            titleEl.textContent = title; messageEl.textContent = message;
+            yes.textContent = opts.confirmLabel || 'Yes, continue';
+            yes.className = 'px-4 py-2 rounded-lg text-xs font-semibold ' + (opts.danger === false ? 'bg-corp-600 hover:bg-corp-500 text-white' : 'bg-red-600 hover:bg-red-500 text-white');
+            modal.classList.remove('hidden'); document.body.classList.add('overflow-hidden');
+            const close = () => { modal.classList.add('hidden'); yes.onclick = null; cancel.onclick = null; wardrobeMaybeUnlockScroll(); };
+            yes.onclick = () => { close(); if (opts.onConfirm) opts.onConfirm(); };
+            cancel.onclick = close;
+        }
+        function wardrobeMaybeUnlockScroll() {
+            const ids = ['wardrobe-modal','wardrobe-crop-modal','wardrobe-viewer','wardrobe-outfit-viewer','wardrobe-confirm-modal'];
+            const anyOpen = ids.some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
+            if (!anyOpen) document.body.classList.remove('overflow-hidden');
+        }
+        function wardrobeRelatedOutfits(garmentId) { return wardrobeOutfitsDB.filter(o => (o.garmentIds || []).includes(garmentId)); }
+        function wardrobeRemoveOutfitRecords(outfitIds) {
+            const ids = new Set(outfitIds || []); if (!ids.size) return;
+            wardrobeOutfitsDB = wardrobeOutfitsDB.filter(o => !ids.has(o.id));
+            wardrobeTripsDB.forEach(t => {
+                t.plans = (t.plans || []).filter(p => !ids.has(p.outfitId));
+                const stillNeeded = new Set((t.plans || []).flatMap(p => { const o = wardrobeOutfitsDB.find(x => x.id === p.outfitId); return o ? (o.garmentIds || []) : []; }));
+                t.packedItemIds = (t.packedItemIds || []).filter(gid => stillNeeded.has(gid));
+            });
+            if (wardrobeOutfitFilterGarmentId && !wardrobeDB.some(g => g.id === wardrobeOutfitFilterGarmentId && g.lifeStatus === 'active')) wardrobeOutfitFilterGarmentId = null;
+            if (wardrobeOutfitViewerId && ids.has(wardrobeOutfitViewerId)) closeWardrobeOutfitViewer();
+        }
         function wardrobeToggleArchive(id) {
             const item = wardrobeDB.find(x => x.id === id); if (!item) return;
-            item.lifeStatus = item.lifeStatus === 'active' ? 'archived' : 'active'; item.updatedAt = new Date().toISOString(); renderWardrobeCloset(); scheduleSave();
-            showToast(item.lifeStatus === 'active' ? 'Garment restored to your active closet.' : 'Garment moved to disregarded / archived items.', 'success');
+            if (item.lifeStatus !== 'active') {
+                item.lifeStatus = 'active'; item.updatedAt = new Date().toISOString();
+                renderWardrobe(); scheduleSave(); showToast('Piece restored to your active closet.', 'success'); return;
+            }
+            const linked = wardrobeRelatedOutfits(id);
+            const linkedIds = linked.map(o => o.id);
+            const affectedPlans = wardrobeTripsDB.flatMap(t => (t.plans || []).filter(p => linkedIds.includes(p.outfitId)).map(p => ({ trip: t.name, plan: p })));
+            const lookList = linked.length ? '\n\nSaved combinations affected:\n• ' + linked.map(o => o.name).join('\n• ') : '';
+            const planSummary = affectedPlans.length ? '\n\n' + affectedPlans.length + ' planned ' + (affectedPlans.length === 1 ? 'look' : 'looks') + ' across ' + new Set(affectedPlans.map(x => x.trip)).size + ' trip(s) will also be removed from those itineraries.' : '';
+            wardrobeAskConfirm('Disregard this garment?', '“' + (item.name || item.category) + '” will move to your archived closet and will no longer be available for new combinations. ' + (linked.length ? linked.length + ' saved combination(s) that include this piece will be deleted from Outfit Studio and removed from every trip plan.' : 'No saved combinations currently use this piece.') + lookList + planSummary + '\n\nDo you want to continue?', {
+                confirmLabel: linked.length ? 'Disregard & remove looks' : 'Disregard piece',
+                onConfirm: () => {
+                    wardrobeRemoveOutfitRecords(linkedIds);
+                    if (wardrobeOutfitFilterGarmentId === id) wardrobeOutfitFilterGarmentId = null;
+                    item.lifeStatus = 'archived'; item.updatedAt = new Date().toISOString();
+                    wardrobeTripsDB.forEach(t => { t.packedItemIds = (t.packedItemIds || []).filter(gid => gid !== id); });
+                    if (wardrobeActiveTripId) renderWardrobeTripDetail();
+                    renderWardrobe(); scheduleSave(); showToast(linked.length ? 'Piece archived and linked looks removed from all trip plans.' : 'Piece moved to your archived closet.', 'warning');
+                }
+            });
+        }
+        async function wardrobeDeleteAsset(photo) {
+            if (!photo) return;
+            const assetId = photo.assetId;
+            if (assetId) {
+                wardrobeAssetMemory.delete(assetId);
+                const db = await wardrobeOpenAssetDB();
+                if (db) await new Promise(resolve => { try { const tx = db.transaction(WARDROBE_ASSET_STORE, 'readwrite'); tx.objectStore(WARDROBE_ASSET_STORE).delete(assetId); tx.oncomplete = resolve; tx.onerror = resolve; } catch (e) { resolve(); } });
+            }
+            if (photo.driveId && googleToken && useCloud) {
+                try { await fetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(photo.driveId), { method: 'DELETE', headers: { Authorization: 'Bearer ' + googleToken } }); } catch (e) { console.warn('Could not remove the cloud photo asset:', e); }
+            }
+        }
+        function wardrobeDeleteGarment(id) {
+            const item = wardrobeDB.find(x => x.id === id); if (!item) return;
+            const linked = wardrobeRelatedOutfits(id), linkedIds = linked.map(o => o.id);
+            const planCount = wardrobeTripsDB.reduce((n,t) => n + (t.plans || []).filter(p => linkedIds.includes(p.outfitId)).length, 0);
+            wardrobeAskConfirm('Permanently delete this garment?', 'This will permanently delete “' + (item.name || item.category) + '” and its saved photographs. ' + (linked.length ? linked.length + ' combination(s) and ' + planCount + ' trip plan(s) that depend on this garment will also be removed everywhere.' : 'No saved combinations currently use this garment.') + '\n\nThis cannot be undone. Continue?', {
+                confirmLabel: 'Delete permanently', onConfirm: async () => {
+                    const photos = wardrobeItemPhotos(item); wardrobeRemoveOutfitRecords(linkedIds);
+                    wardrobeDB = wardrobeDB.filter(x => x.id !== id);
+                    wardrobeTripsDB.forEach(t => { t.packedItemIds = (t.packedItemIds || []).filter(gid => gid !== id); });
+                    for (const photo of photos) await wardrobeDeleteAsset(photo);
+                    closeWardrobeModal(); if (wardrobeActiveTripId) renderWardrobeTripDetail(); renderWardrobe(); scheduleSave();
+                    if (useCloud) wardrobeSyncPendingAssets().then(() => scheduleSave()).catch(e => console.warn(e));
+                    showToast('Garment and dependent combinations deleted.', 'warning');
+                }
+            });
         }
         function wardrobeShowOutfitsFor(id) {
             wardrobeOutfitFilterGarmentId = id;
@@ -6761,28 +7361,75 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             if (!id) wardrobeOutfitsDB.unshift(outfit);
             closeWardrobeModal(); renderWardrobeOutfits(); scheduleSave(); showToast(id ? 'Outfit updated.' : 'Outfit combination saved.', 'success');
         }
+        let wardrobeOutfitViewerId = null;
+        let wardrobeOutfitViewerUrls = [];
         function renderWardrobeOutfits() {
             const grid = document.getElementById('wardrobe-outfits-grid'); if (!grid) return;
             const allOutfits = wardrobeOutfitsDB;
-            const filtered = wardrobeOutfitFilterGarmentId ? allOutfits.filter(o => (o.garmentIds || []).includes(wardrobeOutfitFilterGarmentId)) : allOutfits;
+            const q = ((document.getElementById('wardrobe-outfit-search') || {}).value || '').trim().toLowerCase();
+            const type = (document.getElementById('wardrobe-outfit-type-filter') || {}).value || '';
+            const filtered = allOutfits.filter(o => {
+                const text = [o.name, o.type, o.occasion, o.notes].join(' ').toLowerCase();
+                return (!q || text.includes(q)) && (!type || o.type === type) && (!wardrobeOutfitFilterGarmentId || (o.garmentIds || []).includes(wardrobeOutfitFilterGarmentId));
+            });
             const filterItem = wardrobeOutfitFilterGarmentId ? wardrobeDB.find(x => x.id === wardrobeOutfitFilterGarmentId) : null;
-            const filterBanner = wardrobeOutfitFilterGarmentId ? '<div class="col-span-full flex items-center justify-between gap-2 rounded-lg bg-corp-800 border border-corp-700 px-3 py-2"><span class="text-xs text-corp-300">Combinations containing ' + esc(filterItem ? filterItem.name : 'this garment') + '</span><button onclick="wardrobeOutfitFilterGarmentId=null;renderWardrobeOutfits()" class="text-xs text-gray-400 hover:text-white">Show all outfits ×</button></div>' : '';
+            const filterBanner = wardrobeOutfitFilterGarmentId ? '<div class="col-span-full flex items-center justify-between gap-2 rounded-xl bg-corp-800 border border-corp-700 px-3 py-2.5"><span class="text-xs text-gray-300">Looks featuring <strong class="text-white">' + esc(filterItem ? filterItem.name : 'this garment') + '</strong></span><button onclick="wardrobeOutfitFilterGarmentId=null;renderWardrobeOutfits()" class="text-xs text-amber-300 hover:text-white">Clear filter ×</button></div>' : '';
+            const count = document.getElementById('wardrobe-outfit-count'); if (count) count.textContent = filtered.length + ' SAVED LOOK' + (filtered.length === 1 ? '' : 'S');
             if (!filtered.length) {
-                grid.innerHTML = filterBanner + '<div class="col-span-full bg-corp-800 border border-dashed border-corp-700 rounded-xl p-10 text-center"><div class="text-4xl mb-3">🧥</div><p class="text-sm text-gray-300 font-semibold">' + (wardrobeOutfitFilterGarmentId ? 'No saved combinations include this garment yet' : 'No outfit combinations yet') + '</p><p class="text-xs text-gray-500 mt-1 mb-4">Combine individual garments into complete looks such as a Jodhpuri suit, three-piece suit or casual outfit.</p><button onclick="wardrobeOutfitFilterGarmentId=null;openWardrobeOutfitEditor()" class="bg-corp-600 hover:bg-corp-500 text-white text-sm px-4 py-2 rounded-lg">＋ Create outfit</button></div>';
-                return;
+                grid.innerHTML = filterBanner + '<div class="col-span-full rounded-2xl border border-dashed border-corp-700 bg-corp-800/70 p-10 text-center"><div class="text-4xl mb-3">✧</div><p class="text-lg text-white" style="font-family:Georgia,serif">' + (allOutfits.length ? 'No looks match this edit' : 'Compose your first look') + '</p><p class="text-xs text-gray-400 mt-2 mb-4">Create a considered combination from the pieces already in your closet.</p><button onclick="wardrobeOutfitFilterGarmentId=null;openWardrobeOutfitEditor()" class="wardrobe-primary rounded-xl text-xs font-bold px-4 py-2.5">＋ Create a look</button></div>';
+                wardrobeUpdateStats(); return;
             }
             grid.innerHTML = filterBanner + filtered.map(outfit => {
                 const items = (outfit.garmentIds || []).map(id => wardrobeDB.find(x => x.id === id)).filter(Boolean);
-                return '<article class="bg-corp-800 border border-corp-700 rounded-xl p-4"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><h4 class="font-bold text-white truncate">' + esc(outfit.name) + '</h4><p class="text-xs text-gray-400 mt-1">' + esc(outfit.type || 'Custom') + ' · ' + esc(outfit.occasion || 'Any occasion') + '</p></div><span class="text-xs bg-corp-900 border border-corp-700 rounded-full px-2 py-1 text-gray-400">' + items.length + ' items</span></div>' +
-                    '<div class="grid grid-cols-4 gap-1.5 mt-3">' + items.slice(0, 4).map(item => '<div id="wardrobe-outfit-photo-' + outfit.id + '-' + item.id + '" class="h-20 sm:h-24 rounded-md bg-white flex items-center justify-center overflow-hidden"><span class="text-gray-400 text-xs">👕</span></div>').join('') + (items.length > 4 ? '<div class="h-20 sm:h-24 rounded-md bg-corp-900 border border-corp-700 flex items-center justify-center text-xs text-gray-400">+' + (items.length - 4) + '</div>' : '') + '</div>' +
-                    '<div class="flex flex-wrap gap-2 mt-3">' + items.map(item => '<span class="text-[11px] bg-corp-900 border border-corp-700 rounded-lg px-2.5 py-1.5 text-gray-300">' + esc(item.name) + '</span>').join('') + (items.length ? '' : '<span class="text-xs text-gray-500">Some garments in this outfit are archived or unavailable.</span>') + '</div>' +
-                    (outfit.notes ? '<p class="text-xs text-gray-500 mt-3">' + esc(outfit.notes) + '</p>' : '') + '<div class="flex gap-2 mt-4"><button onclick="openWardrobeOutfitEditor(\'' + outfit.id + '\')" class="text-xs bg-corp-900 border border-corp-700 rounded-md px-3 py-1.5 text-gray-300">Edit</button><button onclick="deleteWardrobeOutfit(\'' + outfit.id + '\')" class="text-xs bg-corp-900 border border-corp-700 rounded-md px-3 py-1.5 text-red-300">Delete</button></div></article>';
+                return '<article class="wardrobe-outfit-card" onclick="openWardrobeOutfitViewer(\'' + outfit.id + '\')" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openWardrobeOutfitViewer(\'' + outfit.id + '\')}" aria-label="View outfit ' + esc(outfit.name) + '">' +
+                    '<div class="wardrobe-outfit-gallery">' + (items.length ? items.slice(0,4).map(item => '<div id="wardrobe-outfit-photo-' + outfit.id + '-' + item.id + '"><span class="text-gray-400 text-xl">✧</span></div>').join('') : '<div class="col-span-4"><span class="text-xs text-gray-500">Garments unavailable</span></div>') + (items.length > 4 ? '<div class="col-span-4 text-center text-[10px] text-gray-500">+' + (items.length - 4) + ' more pieces</div>' : '') + '</div>' +
+                    '<div class="p-4"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><p class="text-[9px] text-amber-300 uppercase tracking-[.18em] font-bold">' + esc(outfit.type || 'Custom look') + '</p><h4 class="text-base font-semibold text-white mt-1 truncate" style="font-family:Georgia,serif">' + esc(outfit.name) + '</h4><p class="text-[10px] text-gray-400 mt-1">' + esc(outfit.occasion || 'Any occasion') + ' · ' + esc(outfit.season || 'All-season') + '</p></div><span class="text-[10px] text-gray-400 border border-corp-700 rounded-full px-2.5 py-1 shrink-0">' + items.length + ' pieces</span></div>' +
+                    '<div class="flex flex-wrap gap-1.5 mt-3">' + items.slice(0,4).map(item => '<span class="text-[9px] bg-corp-900 border border-corp-700 rounded-full px-2 py-1 text-gray-400">' + esc(item.name) + '</span>').join('') + (items.length > 4 ? '<span class="text-[9px] text-gray-500 px-1 py-1">+' + (items.length - 4) + '</span>' : '') + '</div>' +
+                    (outfit.notes ? '<p class="text-[10px] text-gray-500 mt-3 line-clamp-2">' + esc(outfit.notes) + '</p>' : '') +
+                    '<div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-corp-700"><span class="text-[10px] text-amber-300 font-semibold">View complete look ↗</span><div class="flex gap-1.5"><button type="button" onclick="event.stopPropagation();openWardrobeOutfitEditor(\'' + outfit.id + '\')" class="wardrobe-mini-action">Edit</button><button type="button" onclick="event.stopPropagation();deleteWardrobeOutfit(\'' + outfit.id + '\')" class="wardrobe-mini-action text-red-300">Delete</button></div></div></div></article>';
             }).join('');
-            filtered.forEach(outfit => (outfit.garmentIds || []).map(id => wardrobeDB.find(x => x.id === id)).filter(Boolean).slice(0, 4).forEach(item => wardrobeRenderItemImage(item, 'wardrobe-outfit-photo-' + outfit.id + '-' + item.id)));
+            filtered.forEach(outfit => (outfit.garmentIds || []).map(id => wardrobeDB.find(x => x.id === id)).filter(Boolean).slice(0,4).forEach(item => wardrobeRenderItemImage(item, 'wardrobe-outfit-photo-' + outfit.id + '-' + item.id)));
+            wardrobeUpdateStats();
+        }
+        function openWardrobeOutfitViewer(id) {
+            const outfit = wardrobeOutfitsDB.find(x => x.id === id); if (!outfit) return;
+            wardrobeOutfitViewerId = id;
+            const modal = document.getElementById('wardrobe-outfit-viewer'); if (!modal) return;
+            modal.classList.remove('hidden'); document.body.classList.add('overflow-hidden');
+            renderWardrobeOutfitViewer();
+        }
+        async function renderWardrobeOutfitViewer() {
+            const outfit = wardrobeOutfitsDB.find(x => x.id === wardrobeOutfitViewerId); if (!outfit) return;
+            wardrobeOutfitViewerUrls.forEach(url => URL.revokeObjectURL(url)); wardrobeOutfitViewerUrls = [];
+            const title = document.getElementById('wardrobe-outfit-viewer-title'); if (title) title.textContent = outfit.name;
+            const meta = document.getElementById('wardrobe-outfit-viewer-meta'); if (meta) meta.textContent = [outfit.type, outfit.occasion, outfit.season].filter(Boolean).join('  ·  ');
+            const notes = document.getElementById('wardrobe-outfit-viewer-notes'); if (notes) notes.textContent = outfit.notes || 'A complete look assembled from your personal collection.';
+            const gallery = document.getElementById('wardrobe-outfit-viewer-gallery');
+            const items = (outfit.garmentIds || []).map(id => wardrobeDB.find(x => x.id === id)).filter(Boolean);
+            if (gallery) gallery.innerHTML = items.map((item, i) => '<button type="button" onclick="wardrobeOpenViewer(\'' + item.id + '\',0)" class="group text-left rounded-xl overflow-hidden border border-corp-700 bg-corp-900 hover:border-amber-300/60 transition"><div id="wardrobe-outfit-viewer-photo-' + item.id + '" class="wardrobe-photo-canvas h-56 sm:h-64 bg-gradient-to-br from-stone-100 to-stone-200 flex items-center justify-center p-3"><span class="text-gray-500">Loading piece…</span></div><div class="p-3"><p class="text-[9px] text-amber-300 uppercase tracking-[.16em]">PIECE ' + String(i+1).padStart(2,'0') + ' · ' + esc(item.category || 'Garment') + '</p><p class="text-sm text-white font-medium mt-1">' + esc(item.name || item.category) + '</p><p class="text-[10px] text-gray-500 mt-1">' + esc([item.colour,item.brand].filter(Boolean).join(' · ')) + '</p><span class="inline-block text-[10px] text-amber-300 mt-2">View detail ↗</span></div></button>').join('') || '<p class="col-span-full text-sm text-gray-400">No available garments are linked to this look.</p>';
+            const edit = document.getElementById('wardrobe-outfit-viewer-edit'), del = document.getElementById('wardrobe-outfit-viewer-delete');
+            if (edit) edit.onclick = () => { closeWardrobeOutfitViewer(); openWardrobeOutfitEditor(outfit.id); };
+            if (del) del.onclick = () => deleteWardrobeOutfit(outfit.id);
+            for (const item of items) {
+                const photos = wardrobeItemPhotos(item), blob = photos.length ? await wardrobeGetPhotoBlob(item, photos[0]) : null;
+                if (wardrobeOutfitViewerId !== outfit.id) return;
+                const target = document.getElementById('wardrobe-outfit-viewer-photo-' + item.id); if (!target) continue;
+                if (blob) { const url = URL.createObjectURL(blob); wardrobeOutfitViewerUrls.push(url); target.innerHTML = '<img src="' + url + '" alt="' + esc(item.name) + '" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-200">'; }
+                else target.innerHTML = '<span class="text-gray-500 text-xs">Photo unavailable</span>';
+            }
+        }
+        function closeWardrobeOutfitViewer() {
+            const modal = document.getElementById('wardrobe-outfit-viewer'); if (modal) modal.classList.add('hidden');
+            wardrobeOutfitViewerUrls.forEach(url => URL.revokeObjectURL(url)); wardrobeOutfitViewerUrls = []; wardrobeOutfitViewerId = null; wardrobeMaybeUnlockScroll();
         }
         function deleteWardrobeOutfit(id) {
             const outfit = wardrobeOutfitsDB.find(x => x.id === id); if (!outfit) return;
-            showConfirm('Delete the outfit combination "' + outfit.name + '"? The garments themselves will remain in your closet.', { title: 'Delete outfit', confirmLabel: 'Delete', danger: true, onConfirm: () => { wardrobeOutfitsDB = wardrobeOutfitsDB.filter(x => x.id !== id); wardrobeTripsDB.forEach(t => { t.plans = (t.plans || []).filter(p => p.outfitId !== id); }); renderWardrobeOutfits(); renderWardrobeTrips(); scheduleSave(); showToast('Outfit deleted.', 'warning'); } });
+            const plans = wardrobeTripsDB.flatMap(t => (t.plans || []).filter(p => p.outfitId === id).map(p => t.name));
+            wardrobeAskConfirm('Delete this outfit combination?', '“' + outfit.name + '” will be permanently removed from Outfit Studio.' + (plans.length ? ' It is also allocated ' + plans.length + ' time(s) across ' + new Set(plans).size + ' trip(s), and those itinerary entries will be removed too.' : ' It is not currently allocated to any trip.') + '\n\nThe individual garments will remain in your closet. Continue?', {
+                confirmLabel: 'Delete combination', onConfirm: () => {
+                    wardrobeRemoveOutfitRecords([id]); renderWardrobeOutfits(); renderWardrobeTrips(); wardrobeUpdateStats(); scheduleSave(); showToast('Combination deleted and removed from linked trips.', 'warning');
+                }
+            });
         }
         function wardrobeDateLabel(date) { return new Date(date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); }
         function wardrobeTripDates(trip) {
@@ -6791,53 +7438,148 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             for (let d = new Date(start), count = 0; d <= end && count < 60; d.setDate(d.getDate() + 1), count++) { const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0'); out.push(y + '-' + m + '-' + day); }
             return out;
         }
-        function createWardrobeTrip(event) {
+        function openWardrobeTripEditor(id) {
+            const trip = id ? wardrobeTripsDB.find(t => t.id === id) : null;
+            const inp = 'wardrobe-field';
+            const html = '<form id="wardrobe-trip-editor-form" onsubmit="saveWardrobeTrip(event)" class="space-y-4"><input type="hidden" id="wardrobe-trip-edit-id" value="' + (trip ? esc(trip.id) : '') + '">' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="sm:col-span-2"><label class="block text-[10px] text-gray-400 uppercase tracking-wider mb-1.5">Trip name</label><input id="wardrobe-trip-name" required maxlength="80" value="' + esc(trip ? trip.name : '') + '" placeholder="e.g. Yelagiri weekend" class="' + inp + '"></div>' +
+                '<div><label class="block text-[10px] text-gray-400 uppercase tracking-wider mb-1.5">Destination</label><input id="wardrobe-trip-destination" value="' + esc(trip ? trip.destination : '') + '" placeholder="e.g. Yelagiri" class="' + inp + '"></div>' +
+                '<div><label class="block text-[10px] text-gray-400 uppercase tracking-wider mb-1.5">Trip type</label><select id="wardrobe-trip-type" class="' + inp + '">' + ['Vacation','Work','Wedding','Other'].map(v => '<option ' + (trip && trip.type === v ? 'selected' : '') + '>' + v + '</option>').join('') + '</select></div>' +
+                '<div><label class="block text-[10px] text-gray-400 uppercase tracking-wider mb-1.5">Start date</label><input id="wardrobe-trip-start" type="date" required value="' + esc(trip ? trip.startDate : '') + '" class="' + inp + '"></div>' +
+                '<div><label class="block text-[10px] text-gray-400 uppercase tracking-wider mb-1.5">End date</label><input id="wardrobe-trip-end" type="date" required value="' + esc(trip ? trip.endDate : '') + '" class="' + inp + '"></div>' +
+                '<div class="sm:col-span-2"><label class="block text-[10px] text-gray-400 uppercase tracking-wider mb-1.5">Trip notes (optional)</label><textarea id="wardrobe-trip-notes" rows="2" class="' + inp + '" placeholder="Meetings, events, reminders…">' + esc(trip ? trip.notes : '') + '</textarea></div></div>' +
+                '<div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeWardrobeModal()" class="px-4 py-2 rounded-lg text-xs text-gray-400 hover:text-white">Cancel</button><button type="submit" class="wardrobe-primary px-5 py-2 rounded-lg text-xs font-bold">' + (trip ? 'Save trip changes' : 'Create trip') + '</button></div></form>';
+            wardrobeOpenModal(trip ? 'Edit trip details' : 'Create a trip', html);
+        }
+        function saveWardrobeTrip(event) {
             event.preventDefault();
+            const id = document.getElementById('wardrobe-trip-edit-id').value;
             const startDate = document.getElementById('wardrobe-trip-start').value, endDate = document.getElementById('wardrobe-trip-end').value;
             if (endDate < startDate) { showToast('The trip end date cannot be before the start date.', 'warning'); return; }
             if (wardrobeTripDates({ startDate, endDate }).length > 60) { showToast('Please keep a trip to 60 days or fewer.', 'warning'); return; }
-            const trip = { id: wardrobeId('trip'), name: document.getElementById('wardrobe-trip-name').value.trim(), destination: document.getElementById('wardrobe-trip-destination').value.trim(), type: document.getElementById('wardrobe-trip-type').value, startDate, endDate, notes: '', plans: [], packedItemIds: [], essentials: [], status: 'active', createdAt: new Date().toISOString() };
-            wardrobeTripsDB.unshift(trip); document.getElementById('wardrobe-trip-form').reset(); renderWardrobeTrips(); openWardrobeTrip(trip.id); scheduleSave(); showToast('Trip created. Start planning your outfits.', 'success');
+            const current = id ? wardrobeTripsDB.find(t => t.id === id) : null;
+            if (id && !current) { showToast('This trip could not be found. Refresh the trip list.', 'error'); return; }
+            const tripData = { name: document.getElementById('wardrobe-trip-name').value.trim(), destination: document.getElementById('wardrobe-trip-destination').value.trim(), type: document.getElementById('wardrobe-trip-type').value, startDate, endDate, notes: document.getElementById('wardrobe-trip-notes').value.trim() };
+            const commit = () => {
+                if (current) { Object.assign(current, tripData, { updatedAt: new Date().toISOString() }); }
+                else { const trip = Object.assign({ id: wardrobeId('trip'), plans: [], packedItemIds: [], essentials: [], status: 'active', createdAt: new Date().toISOString() }, tripData); wardrobeTripsDB.unshift(trip); wardrobeActiveTripId = trip.id; }
+                closeWardrobeModal(); renderWardrobeTrips(); if (wardrobeActiveTripId) renderWardrobeTripDetail(); scheduleSave(); wardrobeUpdateStats();
+                showToast(current ? 'Trip details updated.' : 'Trip created. Start planning your outfits.', 'success');
+                if (!current) openWardrobeTrip(wardrobeActiveTripId);
+            };
+            if (current) {
+                const allowed = new Set(wardrobeTripDates({ startDate, endDate }));
+                const invalidPlans = (current.plans || []).filter(p => !allowed.has(p.date));
+                if (invalidPlans.length) {
+                    wardrobeAskConfirm('Adjust this trip’s dates?', 'Changing the dates will put ' + invalidPlans.length + ' planned outfit(s) outside the new travel window. Those itinerary entries will be removed if you continue. The rest of the trip, packing list and essentials will remain.', { confirmLabel: 'Save dates & remove plans', onConfirm: () => { current.plans = (current.plans || []).filter(p => allowed.has(p.date)); current.packedItemIds = (current.packedItemIds || []).filter(gid => (current.plans || []).some(p => { const o = wardrobeOutfitsDB.find(x => x.id === p.outfitId); return o && (o.garmentIds || []).includes(gid); })); commit(); } });
+                    return;
+                }
+            }
+            commit();
+        }
+        function createWardrobeTrip(event) { saveWardrobeTrip(event); }
+        function deleteWardrobeTrip(id) {
+            const trip = wardrobeTripsDB.find(t => t.id === id); if (!trip) return;
+            const planCount = (trip.plans || []).length;
+            wardrobeAskConfirm('Delete this trip?', '“' + trip.name + '” and its complete itinerary will be permanently deleted.' + (planCount ? ' This includes ' + planCount + ' planned outfit ' + (planCount === 1 ? 'entry' : 'entries') + ', packing progress and trip essentials.' : ' Its packing list and trip notes will also be removed.') + '\n\nYour saved garments and outfit combinations will remain in your wardrobe. Continue?', {
+                confirmLabel: 'Delete trip', onConfirm: () => {
+                    wardrobeTripsDB = wardrobeTripsDB.filter(t => t.id !== id);
+                    if (wardrobeActiveTripId === id) closeWardrobeTripDetail();
+                    renderWardrobeTrips(); wardrobeUpdateStats(); scheduleSave(); showToast('Trip deleted.', 'warning');
+                }
+            });
         }
         function renderWardrobeTrips() {
             const list = document.getElementById('wardrobe-trips-list'); if (!list) return;
-            if (!wardrobeTripsDB.length) { list.innerHTML = '<div class="col-span-full text-center text-sm text-gray-500 py-6">Your trips will appear here after you create one.</div>'; }
-            else list.innerHTML = wardrobeTripsDB.map(trip => '<article class="bg-corp-800 border border-corp-700 rounded-xl p-4"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><h4 class="font-bold text-white truncate">' + esc(trip.name) + '</h4><p class="text-xs text-gray-400 mt-1">' + esc(trip.destination || 'Destination not set') + ' · ' + esc(trip.type) + '</p></div><span class="text-[10px] rounded-full px-2 py-1 bg-corp-900 text-gray-400 border border-corp-700">' + (trip.status === 'archived' ? 'Archived' : 'Active') + '</span></div><p class="text-xs text-gray-500 mt-3">' + wardrobeDateLabel(trip.startDate) + ' – ' + wardrobeDateLabel(trip.endDate) + ' · ' + wardrobeTripDates(trip).length + ' days</p><div class="flex gap-2 mt-4"><button onclick="openWardrobeTrip(\'' + trip.id + '\')" class="bg-corp-600 hover:bg-corp-500 text-white text-xs font-semibold px-3 py-2 rounded-lg">Plan outfits</button><button onclick="wardrobeToggleTripArchive(\'' + trip.id + '\')" class="bg-corp-900 border border-corp-700 text-gray-300 text-xs px-3 py-2 rounded-lg">' + (trip.status === 'archived' ? 'Restore' : 'Archive') + '</button></div></article>').join('');
+            if (!wardrobeTripsDB.length) {
+                list.innerHTML = '<div class="col-span-full rounded-2xl border border-dashed border-corp-700 bg-corp-800/70 py-12 px-5 text-center"><div class="text-4xl mb-3">⌁</div><p class="text-lg text-white" style="font-family:Georgia,serif">No trips planned yet</p><p class="text-xs text-gray-400 mt-2 mb-4">Create a trip to start allocating outfits day by day.</p><button type="button" onclick="openWardrobeTripEditor()" class="wardrobe-primary rounded-xl text-xs font-bold px-4 py-2.5">＋ Plan your first trip</button></div>';
+            } else {
+                list.innerHTML = wardrobeTripsDB.map(trip => {
+                    const days = wardrobeTripDates(trip).length, planCount = (trip.plans || []).length, packedCount = (trip.packedItemIds || []).length;
+                    return '<article class="wardrobe-trip-card"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><p class="wardrobe-trip-date">' + esc(trip.type || 'Trip') + (trip.status === 'archived' ? ' · Archived' : '') + '</p><h4 class="text-lg text-white mt-1 truncate" style="font-family:Georgia,serif">' + esc(trip.name) + '</h4><p class="text-xs text-gray-400 mt-1 truncate">' + esc(trip.destination || 'Destination not set') + '</p></div><button type="button" onclick="openWardrobeTripEditor(\'' + trip.id + '\')" class="wardrobe-icon-button shrink-0" title="Edit trip" aria-label="Edit trip">✎</button></div>' +
+                        '<div class="mt-4 pt-3 border-t border-corp-700 flex items-center justify-between gap-2"><div><p class="text-xs text-gray-300">' + wardrobeDateLabel(trip.startDate) + ' – ' + wardrobeDateLabel(trip.endDate) + '</p><p class="text-[10px] text-gray-500 mt-1">' + days + ' days · ' + planCount + ' looks planned · ' + packedCount + ' pieces packed</p></div><span class="text-[9px] rounded-full px-2 py-1 border ' + (trip.status === 'archived' ? 'border-gray-600 text-gray-500' : 'border-green-700/60 text-green-400') + '">' + (trip.status === 'archived' ? 'ARCHIVED' : 'ACTIVE') + '</span></div>' +
+                        (trip.notes ? '<p class="text-[10px] text-gray-500 mt-3 line-clamp-2">' + esc(trip.notes) + '</p>' : '') +
+                        '<div class="grid grid-cols-2 gap-2 mt-4"><button type="button" onclick="openWardrobeTrip(\'' + trip.id + '\')" class="wardrobe-primary rounded-lg px-3 py-2.5 text-[11px] font-bold">Open itinerary →</button><button type="button" onclick="wardrobeToggleTripArchive(\'' + trip.id + '\')" class="wardrobe-mini-action">' + (trip.status === 'archived' ? 'Restore trip' : 'Archive') + '</button></div><div class="flex justify-between mt-3"><button type="button" onclick="openWardrobeTripEditor(\'' + trip.id + '\')" class="text-[10px] text-gray-400 hover:text-white">Edit details</button><button type="button" onclick="deleteWardrobeTrip(\'' + trip.id + '\')" class="text-[10px] text-red-300 hover:text-red-200">Delete trip</button></div></article>';
+                }).join('');
+            }
             if (wardrobeActiveTripId && wardrobeTripsDB.some(t => t.id === wardrobeActiveTripId)) renderWardrobeTripDetail();
+            wardrobeUpdateStats();
         }
-        function wardrobeToggleTripArchive(id) { const t = wardrobeTripsDB.find(x => x.id === id); if (!t) return; t.status = t.status === 'archived' ? 'active' : 'archived'; renderWardrobeTrips(); scheduleSave(); }
+        function wardrobeToggleTripArchive(id) {
+            const trip = wardrobeTripsDB.find(x => x.id === id); if (!trip) return;
+            if (trip.status === 'archived') { trip.status = 'active'; renderWardrobeTrips(); scheduleSave(); showToast('Trip restored.', 'success'); return; }
+            wardrobeAskConfirm('Archive this trip?', '“' + trip.name + '” will move out of your active trip list. Its itinerary, combinations and packing progress will be kept and can be restored later.', { confirmLabel: 'Archive trip', danger: false, onConfirm: () => { trip.status = 'archived'; renderWardrobeTrips(); scheduleSave(); showToast('Trip archived.', 'success'); } });
+        }
         function openWardrobeTrip(id) { wardrobeActiveTripId = id; renderWardrobeTrips(); renderWardrobeTripDetail(); }
         function renderWardrobeTripDetail() {
             const box = document.getElementById('wardrobe-trip-detail'); if (!box) return;
             const trip = wardrobeTripsDB.find(x => x.id === wardrobeActiveTripId); if (!trip) { box.classList.add('hidden'); return; }
             box.classList.remove('hidden');
-            const dates = wardrobeTripDates(trip); const outfits = wardrobeOutfitsDB;
-            const plans = trip.plans || []; const selectedIds = new Set(plans.flatMap(p => { const o = outfits.find(x => x.id === p.outfitId); return o ? o.garmentIds || [] : []; }));
+            const dates = wardrobeTripDates(trip), outfits = wardrobeOutfitsDB, plans = trip.plans || [];
+            const selectedIds = new Set(plans.flatMap(p => { const o = outfits.find(x => x.id === p.outfitId); return o ? o.garmentIds || [] : []; }));
             const items = [...selectedIds].map(id => wardrobeDB.find(x => x.id === id)).filter(Boolean);
             const packed = new Set(trip.packedItemIds || []);
-            const dayCards = dates.map((date, idx) => {
+            const dayCards = dates.map((date, i) => {
                 const dayPlans = plans.filter(p => p.date === date);
-                return '<div class="bg-corp-800 border border-corp-700 rounded-xl p-4"><div class="flex items-center justify-between gap-2 mb-3"><div><p class="text-[10px] uppercase tracking-wider text-corp-300 font-bold">Day ' + (idx + 1) + '</p><h4 class="font-semibold text-white text-sm">' + wardrobeDateLabel(date) + '</h4></div><span class="text-[11px] text-gray-500">' + dayPlans.length + ' planned</span></div>' + (dayPlans.length ? dayPlans.map(p => { const o = outfits.find(x => x.id === p.outfitId); const names = o ? (o.garmentIds || []).map(gid => { const g = wardrobeDB.find(x => x.id === gid); return g ? g.name : ''; }).filter(Boolean).join(' · ') : 'Outfit unavailable'; return '<div class="border-t border-corp-700 py-2"><p class="text-xs text-corp-300 font-medium">' + esc(p.slot || 'Outfit') + '</p><p class="text-sm text-white mt-0.5">' + esc(o ? o.name : 'Removed outfit') + '</p><p class="text-[11px] text-gray-500 mt-0.5">' + esc(names) + '</p><button onclick="wardrobeRemoveTripPlan(\'' + trip.id + '\',\'' + p.id + '\')" class="text-[10px] text-red-300 mt-1">Remove plan</button></div>'; }).join('') : '<p class="text-xs text-gray-500 border-t border-corp-700 pt-3">No outfit planned yet.</p>') + '</div>';
+                return '<div class="wardrobe-detail-panel"><div class="flex items-center justify-between gap-2 mb-3"><div><p class="wardrobe-trip-date">DAY ' + String(i+1).padStart(2,'0') + '</p><h4 class="text-sm font-semibold text-white mt-1">' + wardrobeDateLabel(date) + '</h4></div><span class="text-[10px] text-gray-500">' + dayPlans.length + ' planned</span></div>' +
+                    (dayPlans.length ? dayPlans.map(p => {
+                        const o = outfits.find(x => x.id === p.outfitId);
+                        const names = o ? (o.garmentIds || []).map(gid => { const g = wardrobeDB.find(x => x.id === gid); return g ? g.name : ''; }).filter(Boolean).join(' · ') : 'Outfit unavailable';
+                        return '<div class="border-t border-corp-700 py-3"><p class="text-[9px] text-amber-300 uppercase tracking-wider font-bold">' + esc(p.slot || 'Outfit') + '</p><p class="text-sm text-white mt-1">' + esc(o ? o.name : 'Removed outfit') + '</p><p class="text-[10px] text-gray-500 mt-1">' + esc(names) + '</p><div class="flex gap-3 mt-2"><button type="button" onclick="wardrobeEditTripPlan(\'' + trip.id + '\',\'' + p.id + '\')" class="text-[10px] text-amber-300 hover:text-white">Edit slot</button><button type="button" onclick="wardrobeRemoveTripPlan(\'' + trip.id + '\',\'' + p.id + '\')" class="text-[10px] text-red-300 hover:text-red-200">Remove</button></div></div>';
+                    }).join('') : '<p class="text-xs text-gray-500 border-t border-corp-700 pt-3">No outfit planned for this day.</p>') + '</div>';
             }).join('');
-            box.innerHTML = '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4"><div><h3 class="text-xl font-bold text-white">' + esc(trip.name) + '</h3><p class="text-xs text-gray-400 mt-1">' + esc(trip.destination || '') + ' · ' + esc(trip.type) + '</p></div><button onclick="closeWardrobeTripDetail()" class="text-xs text-gray-400 hover:text-white">Close trip details ×</button></div>' +
-                '<div class="bg-corp-800 border border-corp-700 rounded-xl p-4 mb-4"><h4 class="text-sm font-bold text-white mb-3">Allocate an outfit to a day</h4>' +
-                (outfits.length ? '<form onsubmit="wardrobeAddTripPlan(event)" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 items-end"><input type="hidden" id="wardrobe-plan-trip-id" value="' + trip.id + '"><div><label class="block text-xs text-gray-400 mb-1">Day</label><select id="wardrobe-plan-date" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white">' + dates.map((d,i) => '<option value="' + d + '">Day ' + (i+1) + ' · ' + wardrobeDateLabel(d) + '</option>').join('') + '</select></div><div><label class="block text-xs text-gray-400 mb-1">Occasion / time</label><input id="wardrobe-plan-slot" required placeholder="Travel, daytime, dinner..." class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white"></div><div><label class="block text-xs text-gray-400 mb-1">Saved outfit</label><select id="wardrobe-plan-outfit" required class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2.5 text-sm text-white">' + outfits.map(o => '<option value="' + o.id + '">' + esc(o.name) + '</option>').join('') + '</select></div><div><button type="submit" class="w-full bg-corp-600 hover:bg-corp-500 text-white px-4 py-2.5 rounded-lg text-sm font-semibold">Add to day</button></div></form>' : '<p class="text-xs text-gray-400">Create at least one outfit in Outfit Studio before allocating it to a trip day.</p>') + '</div>' +
-                '<div class="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-3 mb-5">' + dayCards + '</div>' +
-                '<div class="bg-corp-800 border border-corp-700 rounded-xl p-4"><div class="flex items-center justify-between gap-3 mb-3"><div><h4 class="font-bold text-white text-sm">Packing checklist</h4><p class="text-xs text-gray-400 mt-1">Unique garments used in your planned outfits.</p></div><span class="text-xs text-gray-400">' + packed.size + ' / ' + items.length + ' packed</span></div>' +
-                (items.length ? '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + items.map(item => '<label class="flex items-center gap-2 rounded-lg border border-corp-700 bg-corp-900 px-3 py-2.5 text-sm ' + (packed.has(item.id) ? 'text-gray-500' : 'text-gray-200') + '"><input type="checkbox" ' + (packed.has(item.id) ? 'checked' : '') + ' onchange="wardrobeTogglePacked(\'' + trip.id + '\',\'' + item.id + '\',this.checked)" class="accent-corp-500"><span class="min-w-0 flex-1 truncate">' + esc(item.name) + '</span><span class="text-[10px] text-gray-500">' + esc(item.category) + '</span></label>').join('') + '</div>' : '<p class="text-xs text-gray-500">Plan an outfit to generate your clothing packing list.</p>') +
-                '<div class="border-t border-corp-700 mt-4 pt-4"><form onsubmit="wardrobeAddTripEssential(event)" class="flex flex-col sm:flex-row gap-2"><input id="wardrobe-trip-essential" required placeholder="Add a non-clothing essential (e.g. charger, toiletries)" class="flex-1 min-w-0 bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white"><button class="bg-corp-900 border border-corp-700 text-gray-200 px-4 py-2 rounded-lg text-sm">Add essential</button></form>' + ((trip.essentials || []).length ? '<div class="flex flex-wrap gap-2 mt-3">' + trip.essentials.map((e,i) => '<label class="text-xs bg-corp-900 border border-corp-700 rounded-lg px-2.5 py-1.5 text-gray-300 flex items-center gap-2"><input type="checkbox" ' + (e.packed ? 'checked' : '') + ' onchange="wardrobeToggleEssential(\'' + trip.id + '\',' + i + ',this.checked)" class="accent-corp-500">' + esc(e.name) + '<button type="button" onclick="wardrobeRemoveEssential(\'' + trip.id + '\',' + i + ')" class="text-gray-500 hover:text-red-300">×</button></label>').join('') + '</div>' : '') + '</div></div>';
+            box.innerHTML = '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4"><div><p class="wardrobe-kicker">TRIP ITINERARY</p><h3 class="wardrobe-section-heading mt-1">' + esc(trip.name) + '</h3><p class="text-xs text-gray-400 mt-1">' + esc(trip.destination || 'Destination not set') + ' · ' + esc(trip.type) + ' · ' + wardrobeDateLabel(trip.startDate) + ' – ' + wardrobeDateLabel(trip.endDate) + '</p>' + (trip.notes ? '<p class="text-xs text-gray-500 mt-2">' + esc(trip.notes) + '</p>' : '') + '</div><div class="flex flex-wrap gap-2"><button type="button" onclick="openWardrobeTripEditor(\'' + trip.id + '\')" class="wardrobe-mini-action">Edit trip</button><button type="button" onclick="deleteWardrobeTrip(\'' + trip.id + '\')" class="wardrobe-mini-action text-red-300">Delete trip</button><button type="button" onclick="closeWardrobeTripDetail()" class="wardrobe-mini-action">Close ×</button></div></div>' +
+                '<div class="wardrobe-detail-panel mb-4"><div class="flex items-center justify-between gap-3 mb-3"><div><p class="wardrobe-kicker">LOOK SCHEDULER</p><h4 class="text-base text-white mt-1" style="font-family:Georgia,serif">Allocate an outfit</h4></div><span class="text-[10px] text-gray-500">' + dates.length + ' days</span></div>' +
+                (outfits.length ? '<form onsubmit="wardrobeAddTripPlan(event)" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 items-end"><input type="hidden" id="wardrobe-plan-trip-id" value="' + trip.id + '"><input type="hidden" id="wardrobe-plan-id" value=""><div><label class="block text-[10px] text-gray-400 mb-1">Day</label><select id="wardrobe-plan-date" class="wardrobe-field">' + dates.map((d,i) => '<option value="' + d + '">Day ' + (i+1) + ' · ' + wardrobeDateLabel(d) + '</option>').join('') + '</select></div><div><label class="block text-[10px] text-gray-400 mb-1">Occasion / time</label><input id="wardrobe-plan-slot" required placeholder="Travel, daytime, dinner…" class="wardrobe-field"></div><div><label class="block text-[10px] text-gray-400 mb-1">Saved outfit</label><select id="wardrobe-plan-outfit" required class="wardrobe-field">' + outfits.map(o => '<option value="' + o.id + '">' + esc(o.name) + '</option>').join('') + '</select></div><div class="flex gap-2"><button id="wardrobe-plan-submit" type="submit" class="wardrobe-primary flex-1 rounded-lg px-3 py-2.5 text-xs font-bold">Add to day</button><button id="wardrobe-plan-cancel" type="button" onclick="wardrobeCancelTripPlanEdit()" class="hidden wardrobe-mini-action">Cancel</button></div></form>' : '<p class="text-xs text-gray-400">Create at least one saved combination in Outfit Studio before allocating a look to this trip.</p>') + '</div>' +
+                '<div class="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-3 mb-4">' + dayCards + '</div>' +
+                '<div class="wardrobe-detail-panel"><div class="flex items-center justify-between gap-3 mb-3"><div><p class="wardrobe-kicker">BEFORE YOU GO</p><h4 class="text-base text-white mt-1" style="font-family:Georgia,serif">Packing checklist</h4><p class="text-[10px] text-gray-400 mt-1">Unique garments used across your planned looks.</p></div><span class="text-xs text-amber-300 font-semibold">' + packed.size + ' / ' + items.length + ' packed</span></div>' +
+                (items.length ? '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + items.map(item => '<label class="flex items-center gap-2.5 rounded-lg border border-corp-700 bg-corp-900/70 px-3 py-2.5 text-xs ' + (packed.has(item.id) ? 'text-gray-500' : 'text-gray-200') + '"><input type="checkbox" ' + (packed.has(item.id) ? 'checked' : '') + ' onchange="wardrobeTogglePacked(\'' + trip.id + '\',\'' + item.id + '\',this.checked)" class="accent-corp-500"><span class="min-w-0 flex-1 truncate">' + esc(item.name) + '</span><span class="text-[9px] text-gray-500">' + esc(item.category) + '</span></label>').join('') + '</div>' : '<p class="text-xs text-gray-500">Add outfits to the itinerary to generate your clothing packing list.</p>') +
+                '<div class="border-t border-corp-700 mt-4 pt-4"><form onsubmit="wardrobeAddTripEssential(event)" class="flex flex-col sm:flex-row gap-2"><input id="wardrobe-trip-essential" required placeholder="Add a non-clothing essential (charger, toiletries…)" class="wardrobe-field flex-1"><button class="wardrobe-mini-action px-4 py-2">＋ Add essential</button></form>' + ((trip.essentials || []).length ? '<div class="flex flex-wrap gap-2 mt-3">' + trip.essentials.map((e,i) => '<span class="text-[10px] bg-corp-900 border border-corp-700 rounded-lg px-2.5 py-1.5 text-gray-300 inline-flex items-center gap-2"><input type="checkbox" ' + (e.packed ? 'checked' : '') + ' onchange="wardrobeToggleEssential(\'' + trip.id + '\',' + i + ',this.checked)" class="accent-corp-500">' + esc(e.name) + '<button type="button" onclick="wardrobeRemoveEssential(\'' + trip.id + '\',' + i + ')" class="text-gray-500 hover:text-red-300">×</button></span>').join('') + '</div>' : '') + '</div></div>';
         }
         function closeWardrobeTripDetail() { wardrobeActiveTripId = null; const b = document.getElementById('wardrobe-trip-detail'); if (b) b.classList.add('hidden'); }
         function wardrobeAddTripPlan(event) {
-            event.preventDefault(); const trip = wardrobeTripsDB.find(x => x.id === document.getElementById('wardrobe-plan-trip-id').value); if (!trip) return;
-            trip.plans = trip.plans || []; trip.plans.push({ id: wardrobeId('plan'), date: document.getElementById('wardrobe-plan-date').value, slot: document.getElementById('wardrobe-plan-slot').value.trim(), outfitId: document.getElementById('wardrobe-plan-outfit').value });
-            renderWardrobeTripDetail(); renderWardrobeTrips(); scheduleSave(); showToast('Outfit allocated to your trip.', 'success');
+            event.preventDefault();
+            const trip = wardrobeTripsDB.find(x => x.id === document.getElementById('wardrobe-plan-trip-id').value); if (!trip) return;
+            const planId = document.getElementById('wardrobe-plan-id').value;
+            const data = { date: document.getElementById('wardrobe-plan-date').value, slot: document.getElementById('wardrobe-plan-slot').value.trim(), outfitId: document.getElementById('wardrobe-plan-outfit').value };
+            if (planId) {
+                const plan = (trip.plans || []).find(p => p.id === planId); if (!plan) { showToast('This itinerary entry could not be found.', 'error'); return; }
+                Object.assign(plan, data); showToast('Itinerary entry updated.', 'success');
+            } else { trip.plans = trip.plans || []; trip.plans.push(Object.assign({ id: wardrobeId('plan') }, data)); showToast('Outfit allocated to your trip.', 'success'); }
+            renderWardrobeTripDetail(); renderWardrobeTrips(); scheduleSave();
         }
-        function wardrobeRemoveTripPlan(tripId, planId) { const t = wardrobeTripsDB.find(x => x.id === tripId); if (!t) return; t.plans = (t.plans || []).filter(p => p.id !== planId); renderWardrobeTripDetail(); renderWardrobeTrips(); scheduleSave(); }
-        function wardrobeTogglePacked(tripId, itemId, checked) { const t = wardrobeTripsDB.find(x => x.id === tripId); if (!t) return; t.packedItemIds = t.packedItemIds || []; t.packedItemIds = checked ? [...new Set([...t.packedItemIds, itemId])] : t.packedItemIds.filter(x => x !== itemId); renderWardrobeTripDetail(); scheduleSave(); }
-        function wardrobeAddTripEssential(event) { event.preventDefault(); const t = wardrobeTripsDB.find(x => x.id === wardrobeActiveTripId); if (!t) return; const input = document.getElementById('wardrobe-trip-essential'); t.essentials = t.essentials || []; t.essentials.push({ name: input.value.trim(), packed: false }); renderWardrobeTripDetail(); scheduleSave(); }
+        function wardrobeEditTripPlan(tripId, planId) {
+            const trip = wardrobeTripsDB.find(x => x.id === tripId), plan = trip && (trip.plans || []).find(p => p.id === planId); if (!trip || !plan) return;
+            const id = document.getElementById('wardrobe-plan-id'), date = document.getElementById('wardrobe-plan-date'), slot = document.getElementById('wardrobe-plan-slot'), outfit = document.getElementById('wardrobe-plan-outfit'), submit = document.getElementById('wardrobe-plan-submit'), cancel = document.getElementById('wardrobe-plan-cancel');
+            if (!id || !date || !slot || !outfit) return;
+            id.value = plan.id; date.value = plan.date; slot.value = plan.slot; outfit.value = plan.outfitId;
+            submit.textContent = 'Save changes'; cancel.classList.remove('hidden');
+            date.scrollIntoView({ behavior: 'smooth', block: 'center' }); slot.focus();
+        }
+        function wardrobeCancelTripPlanEdit() {
+            const id = document.getElementById('wardrobe-plan-id'), slot = document.getElementById('wardrobe-plan-slot'), submit = document.getElementById('wardrobe-plan-submit'), cancel = document.getElementById('wardrobe-plan-cancel');
+            if (id) id.value = ''; if (slot) slot.value = ''; if (submit) submit.textContent = 'Add to day'; if (cancel) cancel.classList.add('hidden');
+        }
+        function wardrobeRemoveTripPlan(tripId, planId) {
+            const t = wardrobeTripsDB.find(x => x.id === tripId), plan = t && (t.plans || []).find(p => p.id === planId); if (!t || !plan) return;
+            wardrobeAskConfirm('Remove this planned outfit?', '“' + (plan.slot || 'This itinerary entry') + '” will be removed from ' + t.name + '. The saved outfit combination and its garments will remain in your wardrobe.', { confirmLabel: 'Remove from itinerary', onConfirm: () => { t.plans = (t.plans || []).filter(p => p.id !== planId); renderWardrobeTripDetail(); renderWardrobeTrips(); scheduleSave(); } });
+        }
+        function wardrobeTogglePacked(tripId, itemId, checked) {
+            const t = wardrobeTripsDB.find(x => x.id === tripId); if (!t) return;
+            t.packedItemIds = t.packedItemIds || []; t.packedItemIds = checked ? [...new Set([...t.packedItemIds, itemId])] : t.packedItemIds.filter(x => x !== itemId);
+            renderWardrobeTripDetail(); scheduleSave();
+        }
+        function wardrobeAddTripEssential(event) {
+            event.preventDefault(); const t = wardrobeTripsDB.find(x => x.id === wardrobeActiveTripId); if (!t) return;
+            const input = document.getElementById('wardrobe-trip-essential'), name = input.value.trim(); if (!name) return;
+            t.essentials = t.essentials || []; t.essentials.push({ name, packed: false }); renderWardrobeTripDetail(); scheduleSave();
+        }
         function wardrobeToggleEssential(tripId, index, checked) { const t = wardrobeTripsDB.find(x => x.id === tripId); if (!t || !t.essentials[index]) return; t.essentials[index].packed = checked; scheduleSave(); }
-        function wardrobeRemoveEssential(tripId, index) { const t = wardrobeTripsDB.find(x => x.id === tripId); if (!t) return; t.essentials.splice(index,1); renderWardrobeTripDetail(); scheduleSave(); }
+        function wardrobeRemoveEssential(tripId, index) {
+            const t = wardrobeTripsDB.find(x => x.id === tripId); if (!t || !t.essentials[index]) return;
+            const name = t.essentials[index].name;
+            wardrobeAskConfirm('Remove this packing essential?', '“' + name + '” will be removed from the packing checklist for ' + t.name + '.', { confirmLabel: 'Remove essential', onConfirm: () => { t.essentials.splice(index,1); renderWardrobeTripDetail(); scheduleSave(); } });
+        }
 
 
         // ==========================================================
