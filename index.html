@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Rishab OS</title>
-    <meta name="theme-color" content="#0A1128">
+    <meta name="theme-color" content="#F5F4EE">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -593,6 +593,166 @@
             #sidebar { box-shadow: 12px 0 35px rgba(0,0,0,.16); }
         }
 
+    
+
+        /* ============================================================
+           SIGNATURE REFINEMENT — Wealth, Transactions, Analytics,
+           Documents and Wardrobe. Display-only skin; existing data IDs
+           and action handlers are intentionally retained.
+           ============================================================ */
+        :root {
+            --sig-radius: 19px;
+            --sig-radius-sm: 13px;
+            --sig-panel-gradient: linear-gradient(145deg, var(--sig-surface), var(--sig-surface-2));
+        }
+        #main-app main > section.sig-finance-page,
+        #main-app main > section.sig-transactions-page,
+        #main-app main > section.sig-cashflow-page,
+        #main-app main > section.sig-documents-page { max-width: 1500px; }
+        .sig-page-head { padding: 2px 1px 4px; }
+        .sig-eyebrow { color: var(--sig-gold); font-size: 9px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; margin: 0 0 7px; }
+        .sig-page-head h2 { color: var(--sig-ink) !important; font-family: Georgia, "Times New Roman", serif; font-weight: 500 !important; letter-spacing: -.025em; }
+        .sig-page-subtitle { color: var(--sig-muted); font-size: 12px; line-height: 1.55; margin-top: 7px; }
+        .sig-live-note { display:inline-flex; align-items:center; gap:8px; color:var(--sig-muted); background:var(--sig-surface); border:1px solid var(--sig-line); border-radius:999px; padding:8px 12px; font-size:10px; font-weight:650; white-space:nowrap; }
+        .sig-live-dot { width:7px; height:7px; border-radius:50%; background:var(--sig-green); box-shadow:0 0 0 4px var(--sig-green-soft); }
+        .sig-kpi-card { position:relative; overflow:hidden; min-height:118px; border-radius:var(--sig-radius) !important; padding:22px 23px !important; background:linear-gradient(135deg,var(--sig-surface),var(--sig-surface-2)) !important; box-shadow:var(--sig-shadow-sm) !important; }
+        .sig-kpi-card:after { content:""; position:absolute; width:118px; height:118px; border-radius:50%; right:-44px; top:-48px; background:var(--sig-green-soft); opacity:.82; pointer-events:none; }
+        .sig-kpi-liabilities:after,.sig-tx-expense:after { background:var(--sig-red-soft); }
+        .sig-kpi-networth:after,.sig-tx-invest:after { background:var(--sig-gold-soft); }
+        .sig-kpi-mark { position:absolute; top:15px; right:17px; z-index:1; width:31px; height:31px; border:1px solid var(--sig-line); border-radius:10px; display:grid; place-items:center; color:var(--sig-green); font-size:16px; background:color-mix(in srgb,var(--sig-surface) 78%,transparent); }
+        .sig-kpi-liabilities .sig-kpi-mark,.sig-tx-expense .sig-kpi-mark { color:var(--sig-red); }
+        .sig-kpi-networth .sig-kpi-mark,.sig-tx-invest .sig-kpi-mark { color:var(--sig-gold); }
+        .sig-kpi-card h3,.sig-kpi-card p { position:relative; z-index:1; }
+        .sig-kpi-card h3 { letter-spacing:.08em; font-size:10px !important; }
+        .sig-kpi-card p { font-family:Georgia,"Times New Roman",serif; font-weight:500 !important; letter-spacing:-.025em; }
+        .sig-panel,.sig-ledger-panel,.sig-burn-card,.sig-budget-card,.sig-doc-entry-card,.sig-cashflow-chart,.sig-cashflow-breakdown { border-radius:var(--sig-radius) !important; box-shadow:var(--sig-shadow-sm) !important; }
+        .sig-account-entry { padding:21px 22px !important; background:var(--sig-surface) !important; }
+        .sig-panel-intro { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+        .sig-panel-intro h3 { color:var(--sig-ink) !important; }
+        .sig-panel-caption { color:var(--sig-muted); font-size:11px; line-height:1.5; margin-top:2px; }
+        .sig-panel-icon { flex:none; width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:19px; color:var(--sig-gold); background:var(--sig-gold-soft); border:1px solid color-mix(in srgb,var(--sig-gold) 20%,var(--sig-line)); }
+        .sig-ledger-heading { min-height:57px; display:flex; flex-direction:column; justify-content:center; gap:3px; background:var(--sig-surface-2) !important; color:var(--sig-ink) !important; font-size:12px !important; letter-spacing:.035em !important; }
+        .sig-ledger-heading span:first-child { color:var(--sig-green); font-size:8px; letter-spacing:.17em; }
+        .sig-ledger-panel table td { border-color:var(--sig-line); }
+        .sig-reimburse-panel .sig-panel-header { background:var(--sig-surface-2) !important; }
+        .sig-reimburse-panel #reimb-list > * { border-color:var(--sig-line); }
+        .sig-transactions-page .sig-kpi-card { min-height:125px; }
+        .sig-transactions-grid { align-items:flex-start; }
+        .sig-ledger-timeline-card { border-radius:var(--sig-radius) !important; box-shadow:var(--sig-shadow-sm) !important; }
+        .sig-ledger-timeline-card > div:first-child { background:var(--sig-surface-2) !important; border-color:var(--sig-line) !important; }
+        .sig-ledger-timeline-card > div:first-child .font-bold { color:var(--sig-ink) !important; }
+        .sig-burn-card,.sig-budget-card { background:var(--sig-surface) !important; }
+        .sig-burn-card .sig-panel-intro { margin-bottom:8px; }
+        .sig-burn-card .sig-panel-intro h3 { margin-bottom:0 !important; color:var(--sig-ink-2) !important; }
+        .sig-burn-card .flex.h-24 { height:142px; border-color:var(--sig-line) !important; padding:0 12px 8px; gap:20px; }
+        #bar-last-month { background:linear-gradient(180deg,var(--sig-green),color-mix(in srgb,var(--sig-green) 52%,var(--sig-surface-3))) !important; color:#fff !important; min-width:42px; border-radius:10px 10px 3px 3px !important; box-shadow:0 6px 14px color-mix(in srgb,var(--sig-green) 17%,transparent); }
+        #bar-curr-month { background:linear-gradient(180deg,var(--sig-red),color-mix(in srgb,var(--sig-red) 55%,var(--sig-gold))) !important; color:#fff !important; min-width:42px; border-radius:10px 10px 3px 3px !important; }
+        .sig-burn-card .flex.justify-between.text-xs span { color:var(--sig-muted) !important; }
+        .sig-budget-card h3 { color:var(--sig-ink) !important; margin-top:3px; }
+        .sig-budget-card button { background:var(--sig-green-soft) !important; color:var(--sig-green) !important; border:1px solid color-mix(in srgb,var(--sig-green) 22%,var(--sig-line)) !important; }
+        #ana-budget-list > div { padding:9px 0; border-bottom:1px solid var(--sig-line); }
+        #ana-budget-list > div:last-child { border-bottom:0; }
+        #ana-budget-list .bg-corp-900 { background:var(--sig-surface-3) !important; border-color:var(--sig-line) !important; }
+        .sig-cashflow-page { max-width:1500px !important; }
+        .sig-month-control { background:var(--sig-surface); border:1px solid var(--sig-line); padding:7px 10px 7px 13px; border-radius:13px; box-shadow:var(--sig-shadow-sm); }
+        .sig-month-control input { background:transparent !important; border:0 !important; box-shadow:none !important; min-height:34px; }
+        .sig-cashflow-tabs { border-radius:15px !important; padding:5px; gap:5px; background:var(--sig-surface) !important; box-shadow:var(--sig-shadow-sm) !important; }
+        .sig-cashflow-tabs button { border-radius:11px; color:var(--sig-muted); }
+        .sig-cashflow-tabs button.bg-corp-700 { background:var(--sig-green-soft) !important; color:var(--sig-green) !important; }
+        .sig-cashflow-chart { min-height:350px; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,var(--sig-surface),var(--sig-surface-2)) !important; }
+        .sig-cashflow-chart svg { filter:drop-shadow(0 8px 12px rgba(0,0,0,.06)); }
+        .sig-cashflow-chart .text-white { color:var(--sig-ink) !important; }
+        .sig-cashflow-chart .text-gray-400 { color:var(--sig-muted) !important; }
+        .sig-cashflow-breakdown { padding:20px; min-width:0; background:var(--sig-surface) !important; }
+        .sig-cashflow-breakdown .sig-panel-intro { margin-bottom:11px; }
+        #cf-legend > div { min-height:51px; background:var(--sig-surface-2) !important; border:1px solid var(--sig-line) !important; border-radius:12px !important; padding:11px 13px !important; }
+        #cf-legend > div:hover { border-color:var(--sig-green) !important; background:var(--sig-green-soft) !important; }
+        .sig-documents-page .sig-page-head { align-items:flex-end; }
+        .sig-doc-entry-card { padding:20px !important; background:var(--sig-surface) !important; }
+        .sig-doc-entry-card .sig-panel-intro { padding-bottom:14px; border-bottom:1px solid var(--sig-line); }
+        .sig-doc-summary-card { display:flex; align-items:center; gap:12px; padding:14px 16px; border:1px solid var(--sig-line); background:var(--sig-surface); border-radius:15px; box-shadow:var(--sig-shadow-sm); min-width:0; }
+        .sig-summary-icon { width:36px; height:36px; flex:none; display:grid; place-items:center; border-radius:11px; background:var(--sig-green-soft); color:var(--sig-green); font-size:17px; }
+        .sig-summary-amber { background:var(--sig-amber-soft); color:var(--sig-amber); }
+        .sig-summary-red { background:var(--sig-red-soft); color:var(--sig-red); }
+        .sig-summary-label { display:block; color:var(--sig-muted); font-size:9px; font-weight:750; text-transform:uppercase; letter-spacing:.09em; }
+        .sig-doc-summary-card strong { display:block; color:var(--sig-ink); font:500 21px Georgia,serif; margin-top:3px; }
+        .sig-doc-grid > div { min-height:172px; padding:18px !important; border-radius:16px !important; background:var(--sig-surface) !important; border-color:var(--sig-line) !important; box-shadow:var(--sig-shadow-sm) !important; transition:transform .18s,border-color .18s,box-shadow .18s; }
+        .sig-doc-grid > div:hover { transform:translateY(-2px); border-color:var(--sig-green) !important; box-shadow:var(--sig-shadow) !important; }
+        .sig-doc-grid h3 { color:var(--sig-ink) !important; }
+        .sig-doc-grid .text-corp-400 { color:var(--sig-green) !important; background:var(--sig-green-soft) !important; }
+        .sig-doc-grid a { background:var(--sig-surface-2) !important; color:var(--sig-ink-2) !important; border-color:var(--sig-line) !important; }
+        .sig-doc-grid a:hover { background:var(--sig-green-soft) !important; color:var(--sig-green) !important; border-color:var(--sig-green) !important; }
+        .sig-doc-grid .group button { color:var(--sig-muted) !important; }
+        .sig-doc-grid .group button:hover { color:var(--sig-ink) !important; }
+
+        /* Wardrobe Planner now shares the same Signature palette; no separate navy/gold mini-theme. */
+        #wardrobe.wardrobe-premium { --wardrobe-gold:var(--sig-gold); --wardrobe-gold-soft:var(--sig-gold-soft); --wardrobe-ink:var(--sig-ink); --wardrobe-panel:var(--sig-surface); --wardrobe-line:var(--sig-line); }
+        #wardrobe .wardrobe-hero { background:radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--sig-gold) 17%,transparent),transparent 37%),linear-gradient(125deg,var(--sig-surface-2),var(--sig-surface)) !important; border-color:var(--sig-line) !important; box-shadow:var(--sig-shadow) !important; }
+        #wardrobe .wardrobe-hero:after { border-color:color-mix(in srgb,var(--sig-gold) 23%,transparent); box-shadow:0 0 0 26px color-mix(in srgb,var(--sig-gold) 5%,transparent),0 0 0 54px color-mix(in srgb,var(--sig-gold) 4%,transparent),0 0 0 84px color-mix(in srgb,var(--sig-gold) 3%,transparent); }
+        #wardrobe .wardrobe-kicker { color:var(--sig-gold) !important; }
+        #wardrobe .wardrobe-title { color:var(--sig-ink) !important; }
+        #wardrobe .wardrobe-title span { color:var(--sig-gold) !important; }
+        #wardrobe .wardrobe-hero-copy { color:var(--sig-ink-2) !important; }
+        #wardrobe .wardrobe-stat { border-color:color-mix(in srgb,var(--sig-gold) 35%,var(--sig-line)) !important; }
+        #wardrobe .wardrobe-stat strong { color:var(--sig-ink) !important; }
+        #wardrobe .wardrobe-stat span { color:var(--sig-muted) !important; }
+        #wardrobe .wardrobe-primary { background:var(--sig-green) !important; border-color:var(--sig-green) !important; color:#fff !important; box-shadow:0 8px 20px color-mix(in srgb,var(--sig-green) 18%,transparent); }
+        [data-theme="dark"] #wardrobe .wardrobe-primary { background:var(--sig-green) !important; border-color:var(--sig-green) !important; color:#102017 !important; }
+        #wardrobe .wardrobe-primary:hover { filter:brightness(1.07); }
+        #wardrobe .wardrobe-secondary { background:var(--sig-surface) !important; color:var(--sig-ink) !important; border-color:var(--sig-line) !important; }
+        #wardrobe .wardrobe-secondary:hover { background:var(--sig-surface-2) !important; border-color:var(--sig-gold) !important; }
+        #wardrobe .wardrobe-tabbar { background:var(--sig-surface) !important; border-color:var(--sig-line) !important; box-shadow:var(--sig-shadow-sm); }
+        #wardrobe .wardrobe-tab { color:var(--sig-muted) !important; }
+        #wardrobe .wardrobe-tab.active { color:var(--sig-green) !important; background:var(--sig-green-soft) !important; box-shadow:inset 0 -2px var(--sig-green) !important; }
+        #wardrobe .wardrobe-section-heading { color:var(--sig-ink) !important; }
+        #wardrobe .wardrobe-section-sub { color:var(--sig-muted) !important; }
+        #wardrobe .wardrobe-toolbar,#wardrobe .wardrobe-card,#wardrobe .wardrobe-outfit-card,#wardrobe .wardrobe-trip-card,#wardrobe .wardrobe-modal-panel,#wardrobe .wardrobe-detail-panel,#wardrobe .wardrobe-confirm-panel { background:var(--sig-surface) !important; border-color:var(--sig-line) !important; box-shadow:var(--sig-shadow-sm); }
+        #wardrobe .wardrobe-field { background:var(--sig-surface-2) !important; border-color:var(--sig-line) !important; color:var(--sig-ink) !important; }
+        #wardrobe .wardrobe-field:focus { border-color:var(--sig-green) !important; box-shadow:0 0 0 3px var(--sig-green-soft) !important; }
+        #wardrobe .wardrobe-garment-visual { background:linear-gradient(145deg,var(--sig-surface-2),var(--sig-surface-3)) !important; }
+        #wardrobe .wardrobe-outfit-gallery { background:var(--sig-surface-2) !important; }
+        #wardrobe .wardrobe-outfit-gallery > div { background:var(--sig-surface) !important; }
+        #wardrobe .wardrobe-trip-date { color:var(--sig-gold) !important; }
+        #wardrobe .wardrobe-gold-rule { background:linear-gradient(90deg,var(--sig-gold),transparent) !important; }
+        #wardrobe .wardrobe-icon-button,#wardrobe .wardrobe-mini-action { background:var(--sig-surface-2) !important; border-color:var(--sig-line) !important; color:var(--sig-ink-2) !important; }
+        #wardrobe .wardrobe-icon-button:hover,#wardrobe .wardrobe-mini-action:hover { border-color:var(--sig-green) !important; color:var(--sig-ink) !important; }
+        #wardrobe .wardrobe-confirm-panel { border-color:color-mix(in srgb,var(--sig-gold) 35%,var(--sig-line)) !important; }
+        #wardrobe .wardrobe-danger { color:var(--sig-red) !important; background:var(--sig-red-soft) !important; border-color:color-mix(in srgb,var(--sig-red) 30%,var(--sig-line)) !important; }
+        #wardrobe .wardrobe-modal-panel .text-white { color:var(--sig-ink) !important; }
+        #wardrobe .wardrobe-modal-panel .text-gray-300,#wardrobe .wardrobe-modal-panel .text-gray-400 { color:var(--sig-ink-2) !important; }
+        #wardrobe .wardrobe-modal-panel .text-gray-500 { color:var(--sig-muted) !important; }
+        #wardrobe .wardrobe-modal-panel .border-corp-700 { border-color:var(--sig-line) !important; }
+        #wardrobe .wardrobe-modal-panel .bg-corp-800 { background:var(--sig-surface) !important; }
+        #wardrobe .wardrobe-modal-panel .bg-corp-900 { background:var(--sig-surface-2) !important; }
+        #wardrobe .wardrobe-confirm-backdrop { background:rgba(5,12,8,.78) !important; }
+        #wardrobe .wardrobe-confirm-panel h3 { color:var(--sig-ink) !important; }
+        #wardrobe .wardrobe-confirm-panel p { color:var(--sig-ink-2) !important; }
+
+        /* Mobile scrolling: one primary vertical scroller for the workspace.
+           Dynamic viewport sizing avoids the 100vh/address-bar pause on phones.
+           Nested ledger scrolling is disabled on phones so the page never gets
+           caught between two competing vertical scroll areas. */
+        html, body { height:100%; min-height:100%; overflow-x:hidden; }
+        body { height:100dvh !important; min-height:100dvh !important; overflow:hidden !important; }
+        #main-app { height:100dvh !important; min-height:0 !important; overflow:hidden !important; }
+        #main-app > main { flex:1 1 0% !important; height:100% !important; min-height:0 !important; min-width:0 !important; overflow-x:hidden !important; overflow-y:auto !important; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain; touch-action:pan-y; scroll-behavior:auto !important; }
+        #main-app > main > section { min-height:min-content; }
+        @media (max-width:767px) {
+            #main-app > main { padding-top:calc(60px + env(safe-area-inset-top)) !important; padding-bottom:calc(76px + env(safe-area-inset-bottom)) !important; }
+            #analytics-timeline { overflow:visible !important; flex:0 0 auto !important; max-height:none !important; }
+            .sig-ledger-timeline-card { min-height:0 !important; overflow:visible !important; }
+            .sig-transactions-grid { gap:14px !important; }
+            .sig-transactions-aside { width:100%; }
+            .sig-cashflow-layout { grid-template-columns:minmax(0,1fr) !important; }
+            .sig-cashflow-chart { min-height:300px; }
+            #wardrobe .wardrobe-hero { padding:20px !important; }
+            #wardrobe .wardrobe-modal-panel,#wardrobe .wardrobe-confirm-panel { max-height:calc(100dvh - 24px) !important; }
+        }
+        @media (max-width:380px) {
+            .sig-doc-summary { grid-template-columns:1fr !important; }
+            .sig-page-head .head-actions { width:100%; }
+        }
+
     </style>
     <script>
         // Apply the saved theme immediately so there is no flash of the wrong theme.
@@ -913,19 +1073,20 @@
                 </div>
             </section>
 
-            <section id="finance" class="hidden w-full max-w-6xl p-4 md:p-10 mx-auto">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Financial Dashboard</h2>
+            <section id="finance" class="hidden w-full max-w-[1500px] p-4 md:p-10 mx-auto sig-finance-page">
+                <div class="sig-page-head flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div><p class="sig-eyebrow">WEALTH OVERVIEW · YOUR FINANCIAL POSITION</p><h2 class="text-2xl md:text-3xl font-bold tracking-tight">Financial Dashboard</h2><p class="sig-page-subtitle">A considered view of what you own, what you owe and the balance in between.</p></div>
+                    <span class="sig-live-note"><span class="sig-live-dot"></span> Your ledger, at a glance</span>
                 </div>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                    <div class="bg-corp-800 p-6 rounded-xl border border-corp-700 shadow-lg"><h3 class="text-gray-400 text-sm font-semibold mb-1">Total Assets</h3><p id="calc-assets" class="text-2xl text-green-400 font-bold transition-all">₹ 0</p></div>
-                    <div class="bg-corp-800 p-6 rounded-xl border border-corp-700 shadow-lg"><h3 class="text-gray-400 text-sm font-semibold mb-1">Total Liabilities</h3><p id="calc-liabilities" class="text-2xl text-red-400 font-bold transition-all">₹ 0</p></div>
-                    <div class="bg-corp-800 p-6 rounded-xl border border-corp-500 shadow-lg"><h3 class="text-corp-400 text-sm font-bold mb-1">True Net Worth</h3><p id="calc-networth" class="text-3xl font-bold text-white transition-all">₹ 0</p></div>
+                    <div class="bg-corp-800 p-6 rounded-xl border border-corp-700 shadow-lg sig-kpi-card sig-kpi-assets"><span class="sig-kpi-mark">↗</span><h3 class="text-gray-400 text-sm font-semibold mb-1">Total Assets</h3><p id="calc-assets" class="text-2xl text-green-400 font-bold transition-all">₹ 0</p></div>
+                    <div class="bg-corp-800 p-6 rounded-xl border border-corp-700 shadow-lg sig-kpi-card sig-kpi-liabilities"><span class="sig-kpi-mark">↘</span><h3 class="text-gray-400 text-sm font-semibold mb-1">Total Liabilities</h3><p id="calc-liabilities" class="text-2xl text-red-400 font-bold transition-all">₹ 0</p></div>
+                    <div class="bg-corp-800 p-6 rounded-xl border border-corp-500 shadow-lg sig-kpi-card sig-kpi-networth"><span class="sig-kpi-mark">✦</span><h3 class="text-corp-400 text-sm font-bold mb-1">True Net Worth</h3><p id="calc-networth" class="text-3xl font-bold text-white transition-all">₹ 0</p></div>
                 </div>
 
-                <div class="bg-corp-800 rounded-xl p-5 border border-corp-700 mb-8 shadow-lg">
-                    <h3 class="text-lg font-semibold mb-3 text-white">Add Ledger Account</h3>
+                <div class="bg-corp-800 rounded-xl p-5 border border-corp-700 mb-8 shadow-lg sig-panel sig-account-entry">
+                    <div class="sig-panel-intro"><div><p class="sig-eyebrow">ACCOUNT MANAGEMENT</p><h3 class="text-lg font-semibold mb-1">Add Ledger Account</h3><p class="sig-panel-caption">Add a bank account, investment, asset, liability or reimbursement ledger.</p></div><span class="sig-panel-icon">＋</span></div>
                     <form onsubmit="addAccount(event)" class="flex flex-col sm:flex-row gap-4 items-end" id="finance-form">
                         <div class="flex-1 w-full"><label class="block text-xs text-gray-400 mb-1">Account Name</label><input type="text" id="acc-name" required class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"></div>
                         <div class="w-full sm:w-48"><label class="block text-xs text-gray-400 mb-1">Type</label><select id="acc-type" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"><optgroup label="Assets"><option value="bank">Bank account</option><option value="investment">Investment</option><option value="other_asset">Other asset</option></optgroup><optgroup label="Liabilities"><option value="credit_card">Credit card</option><option value="other_liability">Other liability</option></optgroup><optgroup label="Reimbursements"><option value="reimbursement">Person (reimbursement)</option></optgroup></select></div>
@@ -937,12 +1098,12 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg"><div class="bg-corp-900/50 p-4 border-b border-corp-700 font-bold text-green-400 tracking-wide text-sm uppercase">Assets & Bank Accounts</div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody id="asset-list" class="divide-y divide-corp-700"></tbody></table></div></div>
-                    <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg"><div class="bg-corp-900/50 p-4 border-b border-corp-700 font-bold text-red-400 tracking-wide text-sm uppercase">Liabilities & Credit Cards</div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody id="liability-list" class="divide-y divide-corp-700"></tbody></table></div></div>
+                    <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg sig-panel sig-ledger-panel"><div class="bg-corp-900/50 p-4 border-b border-corp-700 font-bold text-green-400 tracking-wide text-sm uppercase sig-ledger-heading"><span>ASSET POSITION</span><span>Assets &amp; Bank Accounts</span></div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody id="asset-list" class="divide-y divide-corp-700"></tbody></table></div></div>
+                    <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg sig-panel sig-ledger-panel"><div class="bg-corp-900/50 p-4 border-b border-corp-700 font-bold text-red-400 tracking-wide text-sm uppercase sig-ledger-heading"><span>LIABILITY POSITION</span><span>Liabilities &amp; Credit Cards</span></div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><tbody id="liability-list" class="divide-y divide-corp-700"></tbody></table></div></div>
                 </div>
 
-                <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg mt-6">
-                    <div class="bg-corp-900/50 p-4 border-b border-corp-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="bg-corp-800 rounded-xl border border-corp-700 overflow-hidden shadow-lg mt-6 sig-panel sig-reimburse-panel">
+                    <div class="bg-corp-900/50 p-4 border-b border-corp-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sig-panel-header">
                         <div>
                             <div class="font-bold text-corp-400 tracking-wide text-sm uppercase">🤝 Reimbursements</div>
                             <div id="reimb-summary" class="text-xs text-gray-400 mt-1"></div>
@@ -1053,9 +1214,9 @@
                 <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8 justify-items-center"></div>
             </section>
 
-            <section id="analytics" class="hidden w-full max-w-6xl p-4 md:p-10 mx-auto">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                    <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Transactions</h2>
+            <section id="analytics" class="hidden w-full max-w-[1500px] p-4 md:p-10 mx-auto sig-transactions-page">
+                <div class="sig-page-head flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
+                    <div><p class="sig-eyebrow">CASH MOVEMENT · LEDGER ACTIVITY</p><h2 class="text-2xl md:text-3xl font-bold tracking-tight">Transactions</h2><p class="sig-page-subtitle">Track your spending, income and investments with a clear view of the month.</p></div>
                     <div class="flex items-center gap-3">
                         <span class="text-sm text-gray-400">Timeframe:</span>
                         <input type="month" id="analytics-month" onchange="renderCashflowAnalytics()" class="bg-corp-800 border border-corp-700 rounded-lg px-3 py-1.5 text-sm text-white outline-none focus:border-corp-500 cursor-pointer transition">
@@ -1066,10 +1227,10 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                     <div class="col-span-1 md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div class="bg-corp-800 p-6 rounded-xl border border-corp-700 shadow-lg text-center"><h3 class="text-gray-400 text-sm font-semibold uppercase tracking-wider mb-2">Total Expenses</h3><p id="ana-expense" class="text-3xl font-bold text-red-400 transition-all">₹ 0</p></div>
-                        <div class="bg-corp-800 p-6 rounded-xl border border-corp-600 shadow-lg text-center"><h3 class="text-corp-400 text-sm font-semibold uppercase tracking-wider mb-2">Total Investments</h3><p id="ana-invest" class="text-3xl font-bold text-corp-300 transition-all">₹ 0</p></div>
+                        <div class="bg-corp-800 p-6 rounded-xl border border-corp-700 shadow-lg text-center sig-kpi-card sig-tx-expense"><span class="sig-kpi-mark">−</span><h3 class="text-gray-400 text-sm font-semibold uppercase tracking-wider mb-2">Total Expenses</h3><p id="ana-expense" class="text-3xl font-bold text-red-400 transition-all">₹ 0</p></div>
+                        <div class="bg-corp-800 p-6 rounded-xl border border-corp-600 shadow-lg text-center sig-kpi-card sig-tx-invest"><span class="sig-kpi-mark">↗</span><h3 class="text-corp-400 text-sm font-semibold uppercase tracking-wider mb-2">Total Investments</h3><p id="ana-invest" class="text-3xl font-bold text-corp-300 transition-all">₹ 0</p></div>
                     </div>
-                    <div class="col-span-1 bg-corp-800 rounded-xl border border-corp-700 shadow-lg flex flex-col justify-center items-center cursor-pointer hover:bg-corp-700 transition relative overflow-hidden h-32 md:h-auto" onclick="toggleIncomeVault()">
+                    <div class="col-span-1 bg-corp-800 rounded-xl border border-corp-700 shadow-lg flex flex-col justify-center items-center cursor-pointer hover:bg-corp-700 transition relative overflow-hidden h-32 md:h-auto sig-kpi-card sig-tx-income" onclick="toggleIncomeVault()">
                         <div id="ana-inc-shield" class="absolute inset-0 flex flex-col items-center justify-center z-10 bg-corp-800">
                             <span class="text-2xl mb-1">🔒</span>
                             <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Reveal Income</span>
@@ -1080,9 +1241,9 @@
                 </div>
 
 
-                <div class="flex gap-6 flex-col lg:flex-row">
+                <div class="flex gap-6 flex-col lg:flex-row sig-transactions-grid">
                     
-                    <div class="flex-[7] bg-corp-800 rounded-xl border border-corp-700 shadow-lg flex flex-col min-h-[500px] overflow-hidden">
+                    <div class="flex-[7] bg-corp-800 rounded-xl border border-corp-700 shadow-lg flex flex-col min-h-[500px] overflow-hidden sig-ledger-timeline-card">
                         <div class="bg-corp-900/50 p-4 border-b border-corp-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                             <div class="flex items-center gap-3">
                                 <span class="font-bold text-gray-200">Unified Ledger Timeline</span>
@@ -1092,9 +1253,9 @@
                         <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-8" id="analytics-timeline"></div>
                     </div>
                     
-                    <div class="flex-[3] flex flex-col gap-6">
-                        <div class="bg-corp-800 rounded-xl border border-corp-700 shadow-lg p-5">
-                            <h3 class="text-gray-400 text-sm font-semibold uppercase tracking-wider mb-4">Burn Rate Comparison</h3>
+                    <div class="flex-[3] flex flex-col gap-6 sig-transactions-aside">
+                        <div class="bg-corp-800 rounded-xl border border-corp-700 shadow-lg p-5 sig-burn-card">
+                            <div class="sig-panel-intro"><div><p class="sig-eyebrow">SPENDING PACE</p><h3 class="text-gray-400 text-sm font-semibold uppercase tracking-wider mb-4">Burn Rate Comparison</h3></div><span class="sig-panel-icon">⌁</span></div>
                             <div class="flex h-24 items-end gap-4 border-b border-corp-700 pb-2 mb-2 relative">
                                 <div id="bar-last-month" class="w-1/2 bg-corp-700 rounded-t flex items-end justify-center pb-2 text-xs text-gray-300 font-bold transition-all" style="height: 0%"></div>
                                 <div id="bar-curr-month" class="w-1/2 bg-red-500/80 rounded-t flex items-end justify-center pb-2 text-xs text-white font-bold transition-all" style="height: 0%"></div>
@@ -1105,9 +1266,9 @@
                             </div>
                         </div>
 
-                        <div class="bg-corp-800 rounded-xl border border-corp-700 shadow-lg p-5">
+                        <div class="bg-corp-800 rounded-xl border border-corp-700 shadow-lg p-5 sig-budget-card">
                             <div class="flex justify-between items-center mb-4">
-                                <h3 class="text-gray-400 text-sm font-semibold uppercase tracking-wider">Budget Limits</h3>
+                                <div><p class="sig-eyebrow">SPENDING GUARDRAILS</p><h3 class="text-gray-400 text-sm font-semibold uppercase tracking-wider">Budget Limits</h3></div>
                                 <button onclick="openBudgetManager()" class="text-xs bg-corp-700 hover:bg-corp-600 text-white px-3 py-1.5 rounded-lg transition border border-corp-600">⚙️ Manage</button>
                             </div>
                             <div id="ana-budget-list" class="space-y-4">
@@ -1117,20 +1278,19 @@
                 </div>
             </section>
 
-            <section id="cashflow" class="hidden w-full max-w-3xl p-4 md:p-10 mx-auto">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                    <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Cashflow Analytics</h2>
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm text-gray-400">Month:</span>
-                        <input type="month" id="cf-month" onchange="onCfMonthChange(this.value)" class="bg-corp-800 border border-corp-700 rounded-lg px-3 py-1.5 text-sm text-white outline-none focus:border-corp-500 cursor-pointer transition">
-                    </div>
+            <section id="cashflow" class="hidden w-full max-w-[1500px] p-4 md:p-10 mx-auto sig-cashflow-page">
+                <div class="sig-page-head flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
+                    <div><p class="sig-eyebrow">MONTHLY MONEY REVIEW · CATEGORY MIX</p><h2 class="text-2xl md:text-3xl font-bold tracking-tight">Cashflow Analytics</h2><p class="sig-page-subtitle">Understand where money came from and where it went, category by category.</p></div>
+                    <div class="sig-month-control flex items-center gap-3"><span class="text-sm text-gray-400">Month</span><input type="month" id="cf-month" onchange="onCfMonthChange(this.value)" class="bg-corp-800 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 cursor-pointer transition"></div>
                 </div>
-                <div class="flex bg-corp-800 border border-corp-700 rounded-xl overflow-hidden mb-6 shadow">
+                <div class="sig-cashflow-tabs flex bg-corp-800 border border-corp-700 rounded-xl overflow-hidden mb-6 shadow">
                     <button id="cf-tab-expense" onclick="setCfSide('expense')" class="flex-1 py-3 px-2 text-sm font-semibold transition flex flex-col items-center gap-0.5"><span>Expenses</span><span id="cf-tab-expense-amt" class="text-xs font-bold"></span></button>
                     <button id="cf-tab-income" onclick="setCfSide('income')" class="flex-1 py-3 px-2 text-sm font-semibold transition flex flex-col items-center gap-0.5"><span>Income</span><span id="cf-tab-income-amt" class="text-xs font-bold"></span></button>
                 </div>
-                <div id="cf-chart-wrap" class="bg-corp-800 border border-corp-700 rounded-2xl p-6 mb-6 shadow-lg"></div>
-                <div id="cf-legend" class="space-y-2"></div>
+                <div class="sig-cashflow-layout grid grid-cols-1 lg:grid-cols-[minmax(280px,.85fr)_minmax(0,1.35fr)] gap-5 items-stretch">
+                    <div id="cf-chart-wrap" class="bg-corp-800 border border-corp-700 rounded-2xl p-6 shadow-lg sig-cashflow-chart"></div>
+                    <div class="sig-cashflow-breakdown bg-corp-800 border border-corp-700 rounded-2xl p-5 shadow-lg"><div class="sig-panel-intro"><div><p class="sig-eyebrow">THE BREAKDOWN</p><h3 class="text-base font-semibold">Category distribution</h3></div><span class="sig-panel-icon">◔</span></div><div id="cf-legend" class="space-y-2"></div></div>
+                </div>
             </section>
 
             <section id="recurring" class="hidden w-full max-w-[95%] p-4 md:p-10 mx-auto">
@@ -1254,9 +1414,9 @@
                 </div>
             </section>
 
-            <section id="documents" class="hidden w-full max-w-6xl p-4 md:p-10 mx-auto">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                    <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Documents Vault</h2>
+            <section id="documents" class="hidden w-full max-w-[1500px] p-4 md:p-10 mx-auto sig-documents-page">
+                <div class="sig-page-head flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
+                    <div><p class="sig-eyebrow">PRIVATE RECORDS · YOUR DOCUMENT LIBRARY</p><h2 class="text-2xl md:text-3xl font-bold tracking-tight">Documents Vault</h2><p class="sig-page-subtitle">Keep important records organised, searchable and ahead of expiry dates.</p></div>
                     <div class="flex gap-4 items-center w-full sm:w-auto">
                         <div class="relative w-full sm:w-64">
                             <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">🔍</span>
@@ -1265,7 +1425,8 @@
                     </div>
                 </div>
 
-                <div class="bg-corp-800 rounded-xl p-5 border border-corp-700 mb-8 shadow-lg">
+                <div class="bg-corp-800 rounded-xl p-5 border border-corp-700 mb-5 shadow-lg sig-doc-entry-card">
+                    <div class="sig-panel-intro mb-4"><div><p class="sig-eyebrow">DOCUMENT ENTRY</p><h3 class="text-base font-semibold">Store a new document</h3><p class="sig-panel-caption">Add a document name, category, optional expiry date and its private Drive or cloud link.</p></div><span class="sig-panel-icon">＋</span></div>
                     <form id="doc-form" onsubmit="addDocument(event)" class="flex flex-col md:flex-row flex-wrap gap-4 items-end">
                         <div class="flex-1 w-full min-w-[200px]"><label class="block text-xs text-gray-400 mb-1">Document Name</label><input type="text" id="doc-name" required class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition" placeholder="e.g. PAN Card"></div>
                         <div class="w-full md:w-40"><label class="block text-xs text-gray-400 mb-1">Category</label><select id="doc-cat" class="w-full bg-corp-900 border border-corp-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-corp-500 transition"><option>Identity</option><option>Vehicle</option><option>Education</option><option>Health</option><option>Property</option><option>Office</option><option>Other</option></select></div>
@@ -1276,7 +1437,12 @@
                     </form>
                 </div>
 
-                <div id="docs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                <div class="sig-doc-summary grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5" aria-live="polite">
+                    <div class="sig-doc-summary-card"><span class="sig-summary-icon">▤</span><div><span class="sig-summary-label">Documents stored</span><strong id="docs-stat-total">0</strong></div></div>
+                    <div class="sig-doc-summary-card"><span class="sig-summary-icon sig-summary-amber">◷</span><div><span class="sig-summary-label">Expiring in 30 days</span><strong id="docs-stat-expiring">0</strong></div></div>
+                    <div class="sig-doc-summary-card"><span class="sig-summary-icon sig-summary-red">!</span><div><span class="sig-summary-label">Expired documents</span><strong id="docs-stat-expired">0</strong></div></div>
+                </div>
+                <div id="docs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sig-doc-grid"></div>
             </section>
 
             <section id="wardrobe" class="hidden w-full max-w-[1500px] p-3 sm:p-4 lg:p-8 mx-auto wardrobe-premium">
@@ -3957,6 +4123,21 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
             const grid = document.getElementById('docs-grid'); const filterText = (document.getElementById('doc-search').value || '').toLowerCase(); const todayStr = todayISO().split('T')[0];
             let filtered = docsDB.filter(d => d.name.toLowerCase().includes(filterText) || d.category.toLowerCase().includes(filterText) || (d.tags && d.tags.join(' ').toLowerCase().includes(filterText)));
             grid.innerHTML = '';
+            const day0 = new Date(todayStr + 'T00:00:00');
+            let expiringCount = 0, expiredCount = 0;
+            docsDB.forEach(doc => {
+                if (!doc.expiry) return;
+                const expiryDate = new Date(String(doc.expiry).slice(0,10) + 'T00:00:00');
+                const daysLeft = Math.round((expiryDate - day0) / 86400000);
+                if (daysLeft < 0) expiredCount++;
+                else if (daysLeft <= 30) expiringCount++;
+            });
+            const totalEl = document.getElementById('docs-stat-total');
+            const expiringEl = document.getElementById('docs-stat-expiring');
+            const expiredEl = document.getElementById('docs-stat-expired');
+            if (totalEl) totalEl.textContent = String(docsDB.length);
+            if (expiringEl) expiringEl.textContent = String(expiringCount);
+            if (expiredEl) expiredEl.textContent = String(expiredCount);
             if(filtered.length === 0) {
                 if (docsDB.length === 0) { grid.innerHTML = `<div class="col-span-full text-center mt-10 px-6"><div class="text-4xl mb-3 opacity-60">📁</div><p class="text-sm text-gray-400 font-medium mb-1">Your vault is empty</p><p class="text-xs text-gray-500">Add your first document above to keep identity, vehicle, and other papers in one place.</p></div>`; }
                 else { grid.innerHTML = `<p class="text-sm text-gray-500 italic col-span-full">No documents match your search.</p>`; }
