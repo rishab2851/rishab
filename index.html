@@ -685,6 +685,30 @@
         .sig-doc-grid .group button { color:var(--sig-muted) !important; }
         .sig-doc-grid .group button:hover { color:var(--sig-ink) !important; }
 
+        /* Full-screen garment gallery follows the active Signature theme. */
+        #wardrobe-viewer.wardrobe-gallery-viewer { background:var(--sig-bg); color:var(--sig-ink); padding:0; overscroll-behavior:contain; }
+        #wardrobe-viewer .wardrobe-gallery-shell { max-width:1600px; max-height:100dvh; }
+        #wardrobe-viewer .wardrobe-gallery-header { border-bottom:1px solid var(--sig-line); background:var(--sig-surface); }
+        #wardrobe-viewer #wardrobe-viewer-title { color:var(--sig-ink); font-size:15px; letter-spacing:.01em; }
+        #wardrobe-viewer #wardrobe-viewer-counter { color:var(--sig-muted); }
+        #wardrobe-viewer .wardrobe-gallery-close { width:42px;height:42px;border-radius:50%;font-size:29px;line-height:1;color:var(--sig-ink);background:var(--sig-surface-2);border:1px solid var(--sig-line); }
+        #wardrobe-viewer .wardrobe-gallery-stage { min-height:0; padding:12px 18px; touch-action:none; cursor:grab; }
+        #wardrobe-viewer .wardrobe-gallery-stage:active { cursor:grabbing; }
+        #wardrobe-viewer .wardrobe-gallery-image { display:block; max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;transform-origin:center center;transition:transform .22s ease,opacity .18s ease;will-change:transform; }
+        #wardrobe-viewer .wardrobe-gallery-image.gallery-slide-next { animation:wardrobeGalleryNext .28s ease both; }
+        #wardrobe-viewer .wardrobe-gallery-image.gallery-slide-prev { animation:wardrobeGalleryPrev .28s ease both; }
+        @keyframes wardrobeGalleryNext { from{opacity:.35;transform:translate3d(34px,0,0) scale(var(--gallery-scale,1))} to{opacity:1} }
+        @keyframes wardrobeGalleryPrev { from{opacity:.35;transform:translate3d(-34px,0,0) scale(var(--gallery-scale,1))} to{opacity:1} }
+        #wardrobe-viewer .wardrobe-gallery-footer { background:var(--sig-surface);border-top:1px solid var(--sig-line); }
+        #wardrobe-viewer .wardrobe-gallery-footer input[type=range] { accent-color:var(--sig-green); }
+        #wardrobe-viewer .wardrobe-gallery-control { width:34px;height:34px;border:1px solid var(--sig-line);border-radius:10px;background:var(--sig-surface-2);color:var(--sig-ink);font-size:20px;line-height:1; }
+        #wardrobe-viewer .wardrobe-gallery-zoom-label { font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--sig-muted); }
+        #wardrobe-viewer .wardrobe-gallery-reset { color:var(--sig-green);font-size:11px;font-weight:700;padding:7px 9px; }
+        #wardrobe-viewer .wardrobe-gallery-hint { text-align:center;color:var(--sig-muted);font-size:10px;margin-top:5px; }
+        #wardrobe-viewer #wardrobe-viewer-thumbnails button { border-color:var(--sig-line) !important;background:var(--sig-surface-2) !important; }
+        #wardrobe-viewer #wardrobe-viewer-thumbnails button.border-corp-400 { border-color:var(--sig-green) !important;opacity:1 !important; }
+        @media(max-width:640px) { #wardrobe-viewer .wardrobe-gallery-stage{padding:8px 10px;} #wardrobe-viewer .wardrobe-gallery-image{max-width:100%;max-height:100%;} #wardrobe-viewer .wardrobe-gallery-footer{padding-bottom:max(12px,env(safe-area-inset-bottom));} }
+
         /* Wardrobe Planner now shares the same Signature palette; no separate navy/gold mini-theme. */
         #wardrobe.wardrobe-premium { --wardrobe-gold:var(--sig-gold); --wardrobe-gold-soft:var(--sig-gold-soft); --wardrobe-ink:var(--sig-ink); --wardrobe-panel:var(--sig-surface); --wardrobe-line:var(--sig-line); }
         #wardrobe .wardrobe-hero { background:radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--sig-gold) 17%,transparent),transparent 37%),linear-gradient(125deg,var(--sig-surface-2),var(--sig-surface)) !important; border-color:var(--sig-line) !important; box-shadow:var(--sig-shadow) !important; }
@@ -1539,13 +1563,17 @@
                     </div>
                 </div>
 
-                <div id="wardrobe-viewer" class="hidden fixed inset-0 z-[200] bg-black/95 p-3 sm:p-6 flex items-center justify-center" onclick="if(event.target===this)closeWardrobeViewer()">
-                    <div class="w-full max-w-5xl h-full max-h-[94vh] flex flex-col">
-                        <div class="flex items-center justify-between gap-3 text-white mb-3"><div class="min-w-0"><h3 id="wardrobe-viewer-title" class="font-semibold truncate">Garment</h3><p id="wardrobe-viewer-counter" class="text-xs text-gray-400 mt-0.5"></p></div><button type="button" onclick="closeWardrobeViewer()" class="text-gray-300 hover:text-white text-3xl leading-none px-2">×</button></div>
-                        <div class="flex-1 min-h-0 flex items-center justify-center gap-2 sm:gap-4"><button type="button" onclick="wardrobeViewerMove(-1)" class="shrink-0 text-white bg-white/10 hover:bg-white/20 rounded-full w-9 h-9 sm:w-11 sm:h-11 text-2xl" aria-label="Previous photo">‹</button><div class="flex-1 min-w-0 h-full min-h-[220px] flex items-center justify-center overflow-hidden"><img id="wardrobe-viewer-image" alt="Garment photo" ondblclick="wardrobeViewerToggleZoom()" class="max-w-full max-h-full object-contain transition-transform duration-150" style="transform:scale(1)"></div><button type="button" onclick="wardrobeViewerMove(1)" class="shrink-0 text-white bg-white/10 hover:bg-white/20 rounded-full w-9 h-9 sm:w-11 sm:h-11 text-2xl" aria-label="Next photo">›</button></div>
-                        <div id="wardrobe-viewer-thumbnails" class="flex items-center justify-center gap-2 overflow-x-auto py-3"></div>
-                        <div class="flex items-center justify-center gap-3 pb-1"><span class="text-xs text-gray-400">Zoom</span><input id="wardrobe-viewer-zoom" aria-label="Zoom photo" type="range" min="1" max="3" step="0.1" value="1" oninput="wardrobeViewerSetZoom(this.value)" class="w-40 accent-corp-500"><button type="button" onclick="wardrobeViewerResetZoom()" class="text-xs text-gray-300 hover:text-white">Reset</button></div>
-                        <p class="text-[10px] text-center text-gray-500 mt-1">Double-click to toggle zoom. Use the arrows to view other photos of this garment.</p>
+                <div id="wardrobe-viewer" class="wardrobe-gallery-viewer hidden fixed inset-0 z-[200] flex items-center justify-center" onclick="if(event.target===this)closeWardrobeViewer()">
+                    <div class="wardrobe-gallery-shell w-full h-full flex flex-col">
+                        <div class="wardrobe-gallery-header flex items-center justify-between gap-3 px-4 sm:px-7 py-3 sm:py-4"><div class="min-w-0"><h3 id="wardrobe-viewer-title" class="font-semibold truncate">Garment</h3><p id="wardrobe-viewer-counter" class="text-xs mt-0.5"></p></div><button type="button" onclick="closeWardrobeViewer()" class="wardrobe-gallery-close" aria-label="Close photo viewer">×</button></div>
+                        <div id="wardrobe-viewer-stage" class="wardrobe-gallery-stage flex-1 min-h-0 flex items-center justify-center overflow-hidden" aria-label="Garment photo gallery. Swipe left or right to change photos; pinch or double tap to zoom.">
+                            <img id="wardrobe-viewer-image" alt="Garment photo" draggable="false" ondblclick="wardrobeViewerToggleZoom()" class="wardrobe-gallery-image" style="transform:translate3d(0,0,0) scale(1)">
+                        </div>
+                        <div class="wardrobe-gallery-footer px-3 sm:px-6 pb-3 sm:pb-5">
+                            <div id="wardrobe-viewer-thumbnails" class="flex items-center justify-center gap-2 overflow-x-auto py-2 sm:py-3"></div>
+                            <div class="flex items-center justify-center gap-2 sm:gap-3 pb-1"><button type="button" onclick="wardrobeViewerZoomBy(-0.25)" class="wardrobe-gallery-control" aria-label="Zoom out">−</button><span class="wardrobe-gallery-zoom-label">ZOOM</span><input id="wardrobe-viewer-zoom" aria-label="Zoom photo" type="range" min="1" max="3" step="0.1" value="1" oninput="wardrobeViewerSetZoom(this.value)" class="w-32 sm:w-44"><button type="button" onclick="wardrobeViewerZoomBy(0.25)" class="wardrobe-gallery-control" aria-label="Zoom in">+</button><button type="button" onclick="wardrobeViewerResetZoom()" class="wardrobe-gallery-reset">Reset</button></div>
+                            <p class="wardrobe-gallery-hint">Swipe to browse · Pinch or double-tap to zoom</p>
+                        </div>
                     </div>
                 </div>
 
@@ -6990,7 +7018,9 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         let wardrobeDB = [], wardrobeOutfitsDB = [], wardrobeTripsDB = [];
         let wardrobeView = 'closet', wardrobeActiveTripId = null, wardrobeOutfitFilterGarmentId = null;
         let wardrobeStagedPhotos = [], wardrobeRemovedPhotoIds = new Set();
-        let wardrobeCropState = null, wardrobeViewerState = { itemId: null, index: 0, zoom: 1 };
+        let wardrobeCropState = null, wardrobeViewerState = { itemId: null, index: 0, zoom: 1, panX: 0, panY: 0 };
+        let wardrobeGalleryGesture = { touches: [], startX: 0, startY: 0, lastX: 0, lastY: 0, pinchDistance: 0, pinchZoom: 1, moved: false, lastTap: 0, mouseDown: false, mouseStartX: 0, mouseStartY: 0, mouseLastX: 0, mouseLastY: 0 };
+        let wardrobeGalleryRenderToken = 0;
         let wardrobeAssetDBPromise = null;
         const wardrobeAssetMemory = new Map();
         const wardrobeObjectUrls = new Map();
@@ -7391,40 +7421,75 @@ ${balRows.length ? `<h2>Account balances</h2><table><thead><tr><th>Account</th><
         async function wardrobeOpenViewer(itemId, index) {
             const item = wardrobeDB.find(x => x.id === itemId); if (!item) return;
             const photos = wardrobeItemPhotos(item); if (!photos.length) { showToast('No garment photos are available.', 'info'); return; }
-            wardrobeViewerState = { itemId, index: Math.max(0, Math.min(photos.length - 1, Number(index) || 0)), zoom: 1 };
+            wardrobeViewerState = { itemId, index: Math.max(0, Math.min(photos.length - 1, Number(index) || 0)), zoom: 1, panX: 0, panY: 0 };
             const modal = document.getElementById('wardrobe-viewer'); if (!modal) return;
             modal.classList.remove('hidden'); document.body.classList.add('overflow-hidden');
-            await wardrobeViewerRender();
+            await wardrobeViewerRender(0);
         }
-        async function wardrobeViewerRender() {
-            const st = wardrobeViewerState, item = wardrobeDB.find(x => x.id === st.itemId); if (!item) return;
+        async function wardrobeViewerRender(direction) {
+            const token = ++wardrobeGalleryRenderToken, st = wardrobeViewerState, item = wardrobeDB.find(x => x.id === st.itemId); if (!item) return;
             const photos = wardrobeItemPhotos(item); if (!photos.length) return;
             st.index = Math.max(0, Math.min(photos.length - 1, st.index));
             const title = document.getElementById('wardrobe-viewer-title'); if (title) title.textContent = item.name || item.category || 'Garment';
-            const counter = document.getElementById('wardrobe-viewer-counter'); if (counter) counter.textContent = 'Photo ' + (st.index + 1) + ' of ' + photos.length;
+            const counter = document.getElementById('wardrobe-viewer-counter'); if (counter) counter.textContent = (st.index + 1) + ' / ' + photos.length;
             const slider = document.getElementById('wardrobe-viewer-zoom'); if (slider) slider.value = String(st.zoom);
             const img = document.getElementById('wardrobe-viewer-image');
             const blob = await wardrobeGetPhotoBlob(item, photos[st.index]);
-            if (img) {
-                const old = wardrobeObjectUrls.get('wardrobe-viewer-image'); if (old) URL.revokeObjectURL(old);
-                if (blob) { const url = URL.createObjectURL(blob); wardrobeObjectUrls.set('wardrobe-viewer-image', url); img.src = url; img.style.transform = 'scale(' + st.zoom + ')'; }
-                else { img.removeAttribute('src'); }
-            }
+            if (token !== wardrobeGalleryRenderToken || !img) return;
+            const old = wardrobeObjectUrls.get('wardrobe-viewer-image'); if (old) URL.revokeObjectURL(old);
+            if (blob) { const url = URL.createObjectURL(blob); wardrobeObjectUrls.set('wardrobe-viewer-image', url); img.src = url; }
+            else img.removeAttribute('src');
+            img.classList.remove('gallery-slide-next','gallery-slide-prev');
+            if (direction) { void img.offsetWidth; img.classList.add(direction > 0 ? 'gallery-slide-next' : 'gallery-slide-prev'); }
+            wardrobeViewerApplyTransform();
             const thumbs = document.getElementById('wardrobe-viewer-thumbnails');
             if (thumbs) {
-                thumbs.innerHTML = photos.map((p, i) => '<button type="button" id="wardrobe-viewer-thumb-' + i + '" onclick="wardrobeViewerGoTo(' + i + ')" class="w-12 h-14 sm:w-14 sm:h-16 shrink-0 rounded-md overflow-hidden border-2 ' + (i === st.index ? 'border-corp-400' : 'border-white/20 opacity-70') + ' bg-white"><span class="text-gray-500 text-[9px]">…</span></button>').join('');
+                thumbs.innerHTML = photos.map((p, i) => '<button type="button" id="wardrobe-viewer-thumb-' + i + '" onclick="wardrobeViewerGoTo(' + i + ')" class="w-11 h-14 sm:w-14 sm:h-16 shrink-0 rounded-md overflow-hidden border-2 ' + (i === st.index ? 'border-corp-400' : 'opacity-65') + ' bg-white"><span class="text-gray-500 text-[9px]">…</span></button>').join('');
                 for (let i = 0; i < photos.length; i++) {
-                    const b = await wardrobeGetPhotoBlob(item, photos[i]); const target = document.getElementById('wardrobe-viewer-thumb-' + i);
-                    if (b && target) { const key = 'wardrobe-viewer-thumb-url-' + i; const old = wardrobeObjectUrls.get(key); if (old) URL.revokeObjectURL(old); const url = URL.createObjectURL(b); wardrobeObjectUrls.set(key, url); target.innerHTML = '<img src="' + url + '" class="w-full h-full object-contain" alt="Photo ' + (i + 1) + '">'; }
+                    const b = await wardrobeGetPhotoBlob(item, photos[i]); if (token !== wardrobeGalleryRenderToken) return;
+                    const target = document.getElementById('wardrobe-viewer-thumb-' + i);
+                    if (b && target) { const key = 'wardrobe-viewer-thumb-url-' + i; const prev = wardrobeObjectUrls.get(key); if (prev) URL.revokeObjectURL(prev); const url = URL.createObjectURL(b); wardrobeObjectUrls.set(key, url); target.innerHTML = '<img src="' + url + '" class="w-full h-full object-contain" alt="Photo ' + (i + 1) + '">'; }
                 }
+                const activeThumb = document.getElementById('wardrobe-viewer-thumb-' + st.index); if (activeThumb) activeThumb.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
             }
         }
-        function wardrobeViewerMove(delta) { const photos = wardrobeItemPhotos(wardrobeDB.find(x => x.id === wardrobeViewerState.itemId)); if (!photos.length) return; wardrobeViewerState.index = (wardrobeViewerState.index + delta + photos.length) % photos.length; wardrobeViewerState.zoom = 1; wardrobeViewerRender(); }
-        function wardrobeViewerGoTo(index) { wardrobeViewerState.index = index; wardrobeViewerState.zoom = 1; wardrobeViewerRender(); }
-        function wardrobeViewerSetZoom(value) { wardrobeViewerState.zoom = Math.max(1, Math.min(3, Number(value) || 1)); const img = document.getElementById('wardrobe-viewer-image'); if (img) img.style.transform = 'scale(' + wardrobeViewerState.zoom + ')'; }
-        function wardrobeViewerResetZoom() { wardrobeViewerSetZoom(1); const slider = document.getElementById('wardrobe-viewer-zoom'); if (slider) slider.value = '1'; }
-        function wardrobeViewerToggleZoom() { const next = wardrobeViewerState.zoom > 1 ? 1 : 2; wardrobeViewerSetZoom(next); const slider = document.getElementById('wardrobe-viewer-zoom'); if (slider) slider.value = String(next); }
-        function closeWardrobeViewer() { const modal = document.getElementById('wardrobe-viewer'); if (modal) modal.classList.add('hidden'); wardrobeViewerState = { itemId: null, index: 0, zoom: 1 }; wardrobeMaybeUnlockScroll(); }
+        function wardrobeViewerApplyTransform() {
+            const img = document.getElementById('wardrobe-viewer-image'); if (!img) return;
+            img.style.setProperty('--gallery-scale', String(wardrobeViewerState.zoom));
+            img.style.transform = 'translate3d(' + wardrobeViewerState.panX + 'px,' + wardrobeViewerState.panY + 'px,0) scale(' + wardrobeViewerState.zoom + ')';
+            const slider = document.getElementById('wardrobe-viewer-zoom'); if (slider) slider.value = String(wardrobeViewerState.zoom);
+        }
+        function wardrobeViewerMove(delta) {
+            const photos = wardrobeItemPhotos(wardrobeDB.find(x => x.id === wardrobeViewerState.itemId)); if (!photos.length) return;
+            wardrobeViewerState.index = (wardrobeViewerState.index + delta + photos.length) % photos.length; wardrobeViewerState.zoom = 1; wardrobeViewerState.panX = 0; wardrobeViewerState.panY = 0; wardrobeViewerRender(delta);
+        }
+        function wardrobeViewerGoTo(index) { const dir = index > wardrobeViewerState.index ? 1 : -1; wardrobeViewerState.index = index; wardrobeViewerState.zoom = 1; wardrobeViewerState.panX = 0; wardrobeViewerState.panY = 0; wardrobeViewerRender(dir); }
+        function wardrobeViewerSetZoom(value) { wardrobeViewerState.zoom = Math.max(1, Math.min(3, Number(value) || 1)); if (wardrobeViewerState.zoom === 1) { wardrobeViewerState.panX = 0; wardrobeViewerState.panY = 0; } wardrobeViewerApplyTransform(); }
+        function wardrobeViewerZoomBy(delta) { wardrobeViewerSetZoom(wardrobeViewerState.zoom + delta); }
+        function wardrobeViewerResetZoom() { wardrobeViewerSetZoom(1); }
+        function wardrobeViewerToggleZoom() { wardrobeViewerSetZoom(wardrobeViewerState.zoom > 1.05 ? 1 : 2); }
+        function wardrobeViewerDistance(a,b) { const dx=a.clientX-b.clientX,dy=a.clientY-b.clientY; return Math.hypot(dx,dy); }
+        function wardrobeViewerTouchStart(e) {
+            const g=wardrobeGalleryGesture; g.touches=Array.from(e.touches); g.moved=false;
+            if (e.touches.length===2) { g.pinchDistance=wardrobeViewerDistance(e.touches[0],e.touches[1]); g.pinchZoom=wardrobeViewerState.zoom; }
+            else if (e.touches.length===1) { g.startX=g.lastX=e.touches[0].clientX; g.startY=g.lastY=e.touches[0].clientY; const now=Date.now(); if(now-g.lastTap<320) wardrobeViewerToggleZoom(); g.lastTap=now; }
+        }
+        function wardrobeViewerTouchMove(e) {
+            const g=wardrobeGalleryGesture;
+            if(e.touches.length===2) { e.preventDefault(); const d=wardrobeViewerDistance(e.touches[0],e.touches[1]); if(g.pinchDistance>0) wardrobeViewerSetZoom(g.pinchZoom*d/g.pinchDistance); g.moved=true; return; }
+            if(e.touches.length===1) { const t=e.touches[0],dx=t.clientX-g.lastX,dy=t.clientY-g.lastY; if(wardrobeViewerState.zoom>1.02) { e.preventDefault(); wardrobeViewerState.panX+=dx; wardrobeViewerState.panY+=dy; wardrobeViewerApplyTransform(); } else if(Math.abs(t.clientX-g.startX)>8) { e.preventDefault(); } g.lastX=t.clientX;g.lastY=t.clientY; if(Math.abs(t.clientX-g.startX)>8||Math.abs(t.clientY-g.startY)>8)g.moved=true; }
+        }
+        function wardrobeViewerTouchEnd(e) {
+            const g=wardrobeGalleryGesture;
+            if(g.touches.length===1 && e.changedTouches.length && wardrobeViewerState.zoom<=1.02) { const dx=e.changedTouches[0].clientX-g.startX,dy=e.changedTouches[0].clientY-g.startY; if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.15) wardrobeViewerMove(dx<0?1:-1); }
+            g.touches=Array.from(e.touches); if(e.touches.length<2)g.pinchDistance=0;
+        }
+        function wardrobeViewerMouseDown(e) { if(e.button!==0)return; const g=wardrobeGalleryGesture;g.mouseDown=true;g.mouseStartX=g.mouseLastX=e.clientX;g.mouseStartY=g.mouseLastY=e.clientY; }
+        function wardrobeViewerMouseMove(e) { const g=wardrobeGalleryGesture;if(!g.mouseDown)return;const dx=e.clientX-g.mouseLastX,dy=e.clientY-g.mouseLastY;if(wardrobeViewerState.zoom>1.02){wardrobeViewerState.panX+=dx;wardrobeViewerState.panY+=dy;wardrobeViewerApplyTransform();}g.mouseLastX=e.clientX;g.mouseLastY=e.clientY; }
+        function wardrobeViewerMouseUp(e) { const g=wardrobeGalleryGesture;if(!g.mouseDown)return;g.mouseDown=false;const dx=e.clientX-g.mouseStartX,dy=e.clientY-g.mouseStartY;if(wardrobeViewerState.zoom<=1.02&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.15)wardrobeViewerMove(dx<0?1:-1); }
+        function wardrobeViewerKeydown(e) { const modal=document.getElementById('wardrobe-viewer');if(!modal||modal.classList.contains('hidden'))return;if(e.key==='Escape')closeWardrobeViewer();else if(e.key==='ArrowLeft')wardrobeViewerMove(-1);else if(e.key==='ArrowRight')wardrobeViewerMove(1);else if(e.key==='+'||e.key==='=')wardrobeViewerZoomBy(.25);else if(e.key==='-')wardrobeViewerZoomBy(-.25); }
+        function closeWardrobeViewer() { const modal = document.getElementById('wardrobe-viewer'); if (modal) modal.classList.add('hidden'); const url=wardrobeObjectUrls.get('wardrobe-viewer-image');if(url)URL.revokeObjectURL(url);wardrobeObjectUrls.delete('wardrobe-viewer-image'); for(const [key,value] of wardrobeObjectUrls){if(key.startsWith('wardrobe-viewer-thumb-url-')){URL.revokeObjectURL(value);wardrobeObjectUrls.delete(key);}} wardrobeGalleryRenderToken++; wardrobeViewerState = { itemId: null, index: 0, zoom: 1, panX:0, panY:0 }; wardrobeMaybeUnlockScroll(); }
+        (function bindWardrobeGalleryGestures(){ const stage=document.getElementById('wardrobe-viewer-stage'); if(!stage||stage.dataset.galleryBound)return;stage.dataset.galleryBound='1';stage.addEventListener('touchstart',wardrobeViewerTouchStart,{passive:true});stage.addEventListener('touchmove',wardrobeViewerTouchMove,{passive:false});stage.addEventListener('touchend',wardrobeViewerTouchEnd,{passive:true});stage.addEventListener('touchcancel',wardrobeViewerTouchEnd,{passive:true});stage.addEventListener('mousedown',wardrobeViewerMouseDown);window.addEventListener('mousemove',wardrobeViewerMouseMove);window.addEventListener('mouseup',wardrobeViewerMouseUp);window.addEventListener('keydown',wardrobeViewerKeydown); })();
 
         function wardrobeToggleAvailability(id) {
             const item = wardrobeDB.find(x => x.id === id); if (!item) return;
